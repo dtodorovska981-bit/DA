@@ -37,17 +37,39 @@ CACHE = os.path.join(OUT, "cache")
 UA = "lead-finder/1.0"
 TODAY = dt.date.today()
 
-FIELDS = ["company", "sector", "signal", "likely_round", "score", "signal_date",
+FIELDS = ["tier", "fit", "segment", "offer", "why", "new", "company", "sector", "signal", "likely_round", "score", "signal_date",
           "company_linkedin", "founder_linkedin", "email", "email_status",
           "full_name", "first_name", "last_name", "title", "website",
           "location", "team_size", "description", "source", "source_url"]
+
+
+try:  # python.org builds on macOS ship without root certificates; use certifi when present
+    import ssl
+    import certifi
+    SSL_CTX = ssl.create_default_context(cafile=certifi.where())
+except Exception:  # noqa: BLE001
+    SSL_CTX = None
+
+
+def load_config():
+    try:
+        return json.load(open(os.path.join(HERE, "config.json"), encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+CONFIG = load_config()
+
+
+def sec_ua():
+    return os.environ.get("SEC_USER_AGENT") or CONFIG.get("sec_contact", "")
 
 
 def fetch(url, ua=UA, tries=3, timeout=40):
     for i in range(tries):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": ua, "Accept-Encoding": "identity"})
-            with urllib.request.urlopen(req, timeout=timeout) as r:
+            with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as r:
                 return r.read().decode("utf-8", "replace")
         except Exception as e:  # noqa: BLE001 - retry any network error
             if i == tries - 1:
@@ -321,7 +343,7 @@ def fetch_bytes(key, url, ua):
     path = os.path.join(CACHE, key)
     if not os.path.exists(path):
         req = urllib.request.Request(url, headers={"User-Agent": ua})
-        with urllib.request.urlopen(req, timeout=180) as r:
+        with urllib.request.urlopen(req, timeout=180, context=SSL_CTX) as r:
             open(path, "wb").write(r.read())
         time.sleep(0.2)
     return path
@@ -507,9 +529,9 @@ def sec_lead(recs):
 
 
 def sec_leads(args):
-    ua = os.environ.get("SEC_USER_AGENT", "")
+    ua = sec_ua()
     if not ua:
-        print("SEC Form D: skipped. Set SEC_USER_AGENT=\"Company Name email@domain\" to enable (SEC requires it).")
+        print("SEC Form D: skipped. Add \"sec_contact\" to config.json to enable (SEC requires it).")
         return []
     since = TODAY - dt.timedelta(days=args.sec_months * 30.4)
     print(f"SEC Form D: loading filings since {since}...")
@@ -683,7 +705,7 @@ def parse_form_c(xml_text):
 
 
 def crowdfunding_leads(args):
-    ua = os.environ.get("SEC_USER_AGENT", "")
+    ua = sec_ua()
     if not ua:
         return []
     start = TODAY - dt.timedelta(days=365)
@@ -778,6 +800,79 @@ def merge(leads):
     return out
 
 
+# ---------- categorization: who is a target client, and for what ----------
+# Target client (dnaproplans.com): founder/CEO of a US startup in AI, fintech or
+# energy/climate, 1 to 50 people, about to raise pre-seed, seed or Series A, who
+# needs an investor deck, financial model and business plan.
+
+TARGET_SECTORS = ("AI", "Fintech", "Energy & Climate")
+OFFERS = {
+    "Pre-seed": "Pitch deck + financial plan, delivered in a week",
+    "Seed": "Investor pitch deck + financial model, then a business plan for due diligence",
+    "Series A": "Data room readiness: business plan, driver-based financial model and Series A deck",
+}
+
+
+def categorize(lead):
+    sig, why = lead["signal"], []
+    if sig.startswith(("Round open now", "Raising now")) or "right now" in sig:
+        segment = "Raising now"
+        why.append("round is open or about to open")
+    elif lead["score"] >= 66:
+        segment = "Preparing next round"
+        why.append("in the window to prepare the next round")
+    else:
+        segment = "Recently funded"
+        why.append("raised recently, next round is some months away")
+
+    confirmed = [s for s in TARGET_SECTORS if s in lead["sector"]]
+    sector_pts = 25 if confirmed else 12
+    why.append(" and ".join(confirmed) + " is a target sector" if confirmed else "technology company, AI not confirmed")
+
+    reach = 0
+    if lead["full_name"]:
+        reach += 8
+    if "/in/" in lead["founder_linkedin"]:
+        reach += 7
+    if lead["email"]:
+        reach += 6
+    if lead["website"]:
+        reach += 4
+    why.append("decision maker and contact details known" if reach >= 18 else
+               "decision maker named, contact details to find" if reach >= 8 else "no named contact yet")
+    if lead["team_size"] not in ("", None):
+        why.append(f"{lead['team_size']} people")
+    if " + " in lead["source"]:
+        why.append("confirmed by more than one source")
+
+    fit = min(100, round(lead["score"] * 0.5) + sector_pts + reach)
+    tier = "A" if fit >= 78 else "B" if fit >= 62 else "C" if fit >= 48 else "D"
+    if tier == "A" and segment == "Recently funded":
+        tier = "B"  # well matched and reachable, but not raising soon
+    stage = "Series A" if "Series A" in lead["likely_round"] else lead["likely_round"]
+    offer = OFFERS.get(stage, OFFERS["Seed"])
+    lead.update(tier=tier, fit=fit, segment=segment, why="; ".join(why),
+                offer=offer if segment != "Recently funded" else "Keep warm. Later: " + offer)
+    return lead
+
+
+def mark_new(leads):
+    """Remember what earlier runs found, so each run can show what is new."""
+    path = os.path.join(OUT, "seen.json")
+    try:
+        seen = json.load(open(path, encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        seen = None
+    first_run = seen is None
+    seen = seen or {}
+    for lead in leads:
+        key = name_key(lead["company"]) + "|" + lead["signal_date"]
+        lead["new"] = "" if first_run or key in seen else "new"
+        seen.setdefault(key, TODAY.isoformat())
+    json.dump(seen, open(path, "w", encoding="utf-8"))
+    return sum(1 for lead in leads if lead["new"])
+
+
 # ---------- output ----------
 
 def main():
@@ -785,18 +880,21 @@ def main():
     ap.add_argument("--all-founders", action="store_true", help="one row per founder instead of CEO only")
     ap.add_argument("--sec-months", type=int, default=24, help="how far back to read Form D filings")
     ap.add_argument("--no-yc", action="store_true")
+    ap.add_argument("--open", action="store_true", help="open the dashboard in the browser when done")
     args = ap.parse_args()
     args.hunter_key = os.environ.get("HUNTER_API_KEY", "")
     os.makedirs(OUT, exist_ok=True)
 
     leads = merge(([] if args.no_yc else yc_leads(args)) + news_leads(args) + crowdfunding_leads(args) + sec_leads(args))
     seen, unique = set(), []
-    for lead in sorted(leads, key=lambda r: (-r["score"], r["company"].lower())):
+    leads = [categorize(lead) for lead in leads]
+    for lead in sorted(leads, key=lambda r: (-r["fit"], -r["score"], r["company"].lower())):
         key = (re.sub(r"\W", "", lead["company"].lower()), lead["full_name"].lower())
         if key not in seen:
             seen.add(key)
             unique.append(lead)
 
+    new_count = mark_new(unique)
     with open(os.path.join(OUT, "leads.csv"), "w", newline="", encoding="utf-8-sig") as f:
         w = csv.DictWriter(f, fieldnames=FIELDS)
         w.writeheader()
@@ -804,11 +902,19 @@ def main():
     payload = "[\n" + ",\n".join(json.dumps(r, ensure_ascii=False) for r in unique) + "\n]\n"
     open(os.path.join(OUT, "leads.json"), "w", encoding="utf-8").write(payload)
     template = open(os.path.join(HERE, "dashboard.html"), encoding="utf-8").read()
-    inline = f"<script>window.LEADS={payload.replace('</', '<\\/')};window.LEADS_UPDATED='{TODAY}'</script>\n"
+    safe = payload.replace("</", "<\\/")
+    inline = f"<script>window.LEADS={safe};window.LEADS_UPDATED='{TODAY}'</script>\n"
     open(os.path.join(OUT, "dashboard.html"), "w", encoding="utf-8").write('<meta charset="utf-8">\n' + inline + template)
     # page for hosting next to leads.json (data fetched instead of inlined)
     open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(template.replace("<script>\nconst PAGE", f"<script>window.LEADS_UPDATED='{TODAY}'</script>\n<script>\nconst PAGE", 1))
-    print(f"\n{len(unique)} leads -> {OUT}/leads.csv, leads.json, dashboard.html")
+    tiers = {t: sum(1 for r in unique if r["tier"] == t) for t in "ABCD"}
+    print(f"\n{len(unique)} leads ({new_count} new since last run). "
+          f"A: {tiers['A']}  B: {tiers['B']}  C: {tiers['C']}  D: {tiers['D']}")
+    print(f"Saved to {OUT}: dashboard.html (open in a browser) and leads.csv (Excel / Google Sheets)")
+    if args.open:
+        import webbrowser
+        from pathlib import Path
+        webbrowser.open(Path(OUT, "dashboard.html").resolve().as_uri())
 
 
 if __name__ == "__main__":

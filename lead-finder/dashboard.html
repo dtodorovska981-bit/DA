@@ -56,6 +56,10 @@ tr:last-child td { border-bottom: 0; }
 .email { font-family: var(--mono); font-size: 12.5px; user-select: all; overflow-wrap: anywhere; }
 .copy { font: inherit; font-size: 12px; cursor: pointer; color: var(--accent); background: none; border: 1px solid var(--line); border-radius: 6px; padding: 1px 7px; margin-left: 6px; }
 .links { display: flex; flex-direction: column; gap: 4px; white-space: nowrap; }
+.tier { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; font-size: 13px; font-weight: 700; margin-right: 8px; vertical-align: 1px; color: var(--muted); background: var(--tint); }
+.tier.tA { color: var(--accent-fg); background: var(--accent); } .tier.tB { color: var(--fg); background: var(--tint); border: 1px solid var(--accent); }
+.pill.seg { color: var(--fg); background: var(--tint); margin-left: 6px; }
+.offer { margin-top: 6px; font-size: 14px; }
 .score { font-weight: 700; font-variant-numeric: tabular-nums; font-size: 17px; }
 .meter { width: 44px; height: 4px; background: var(--tint); border-radius: 2px; margin-top: 4px; } .meter i { display: block; height: 100%; background: var(--accent); border-radius: 2px; }
 .pager { display: flex; gap: 12px; align-items: center; justify-content: center; }
@@ -74,13 +78,15 @@ tr:last-child td { border-bottom: 0; }
     </div>
     <dl class="stats">
       <div><dd id="s-total">0</dd><dt>Leads</dt></div>
-      <div><dd id="s-hot">0</dd><dt>Score 90+</dt></div>
+      <div><dd id="s-hot">0</dd><dt>A tier</dt></div>
       <div><dd id="s-upd">n/a</dd><dt>Data pulled</dt></div>
     </dl>
   </header>
 
   <div class="bar">
     <input type="search" id="q" placeholder="Search company, founder, signal, city" aria-label="Search">
+    <div class="chips" id="f-tier" role="group" aria-label="Tier"></div>
+    <div class="chips" id="f-segment" role="group" aria-label="Segment"></div>
     <div class="chips" id="f-sector" role="group" aria-label="Sector"></div>
     <div class="chips" id="f-round" role="group" aria-label="Likely round"></div>
     <select id="f-source" aria-label="Source"><option value="">All sources</option></select>
@@ -96,19 +102,20 @@ tr:last-child td { border-bottom: 0; }
         <th>Signal</th>
         <th><button type="button" data-sort="full_name">Founder / CEO</button></th>
         <th>LinkedIn</th>
-        <th><button type="button" data-sort="score">Score ▾</button></th>
+        <th><button type="button" data-sort="fit">Fit ▾</button></th>
       </tr></thead>
       <tbody id="rows"><tr><td colspan="5" class="empty">Loading leads…</td></tr></tbody>
     </table>
   </div>
   <div class="pager"><button id="prev" type="button">Previous</button><span class="count" id="page"></span><button id="next" type="button">Next</button></div>
 
+  <p class="note">Tiers. Fit (0 to 100) adds up timing of the raise, sector match and how reachable the decision maker is. A = contact now, B = good fit, C = worth nurturing, D = low priority. </p>
   <p class="note">How to read this. Four public sources feed this list: SEC Form D filings (private raises), SEC Form C filings (crowdfunding rounds open now), funding announcements, and the Y Combinator directory. "Round open now" and "Raising now" come straight from SEC filings; the "window" signals are timing estimates, so treat them as a reason to reach out, not proof of a raise. "Software / tech" means the SEC filing says technology but does not say whether it is AI. Emails marked "guess" follow the first@domain pattern and are not verified: run them through an email verifier before sending. LinkedIn links marked "search" open a LinkedIn search because no profile was published.</p>
 </div>
 
 <script>
-const PAGE = 50, COLS = ["company","signal","company_linkedin","founder_linkedin","email","full_name","first_name","last_name","title","likely_round","sector","score","website","location","team_size","email_status","source","source_url"];
-const st = { q: "", sector: "", round: "", source: "", sort: "score", dir: -1, page: 0 };
+const PAGE = 50, COLS = ["tier","fit","segment","offer","why","new","company","signal","company_linkedin","founder_linkedin","email","full_name","first_name","last_name","title","likely_round","sector","score","website","location","team_size","email_status","source","source_url"];
+const st = { q: "", tier: "", segment: "", sector: "", round: "", source: "", sort: "fit", dir: -1, page: 0 };
 let LEADS = [], view = [];
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -124,6 +131,8 @@ function chips(el, values, key) {
 function apply() {
   const q = st.q.toLowerCase();
   view = LEADS.filter(r =>
+    (!st.tier || (st.tier === "New" ? r.new : r.tier === st.tier[0])) &&
+    (!st.segment || r.segment === st.segment) &&
     (!st.sector || r.sector.includes(st.sector)) &&
     (!st.round || r.likely_round === st.round) &&
     (!st.source || r.source.includes(st.source)) &&
@@ -138,14 +147,15 @@ function render() {
   st.page = Math.min(st.page, pages - 1);
   const slice = view.slice(st.page * PAGE, st.page * PAGE + PAGE);
   $("rows").innerHTML = slice.length ? slice.map(r => `<tr>
-    <td><div class="co">${esc(r.company)}</div><div class="dim">${esc(r.description)}</div>
+    <td><div class="co"><span class="tier t${esc(r.tier)}">${esc(r.tier)}</span>${esc(r.company)}${r.new ? ' <span class="pill ext">New</span>' : ""}</div><div class="dim">${esc(r.description)}</div>
       <div class="dim">${esc(r.sector)}${r.team_size ? " · " + esc(r.team_size) + " people" : ""}${r.location ? " · " + esc(r.location) : ""}</div>
       <div class="dim">${link(r.website, "Website")}${r.website ? " · " : ""}${link(r.source_url, r.source)}</div></td>
-    <td class="sig"><span class="pill ${pillClass(r.likely_round)}">${esc(r.likely_round)}</span><div>${esc(r.signal)}</div></td>
+    <td class="sig"><span class="pill ${pillClass(r.likely_round)}">${esc(r.likely_round)}</span><span class="pill seg">${esc(r.segment)}</span><div>${esc(r.signal)}</div>
+      <div class="offer"><strong>Offer:</strong> ${esc(r.offer)}</div><div class="dim">Why: ${esc(r.why)}</div></td>
     <td><div><strong>${esc(r.full_name || "Not listed")}</strong></div><div class="dim">${esc(r.title)}</div>
       ${r.email ? `<div><span class="email">${esc(r.email)}</span><button class="copy" type="button" data-copy="${esc(r.email)}">Copy</button></div><div class="dim">${esc(r.email_status)}</div>` : `<div class="dim">No email found</div>`}</td>
     <td><div class="links">${link(r.company_linkedin, "Company")}${link(r.founder_linkedin, "Founder")}</div></td>
-    <td><div class="score">${r.score}</div><div class="meter"><i style="width:${r.score}%"></i></div></td>
+    <td><div class="score">${r.fit}</div><div class="meter"><i style="width:${r.fit}%"></i></div></td>
   </tr>`).join("") : `<tr><td colspan="5" class="empty">No leads match these filters. Clear the search or pick "All".</td></tr>`;
   $("count").textContent = `${view.length.toLocaleString()} of ${LEADS.length.toLocaleString()}`;
   $("page").textContent = `Page ${st.page + 1} of ${pages}`;
@@ -167,8 +177,10 @@ async function copyText(text, btn, done) {
 function start(data, updated) {
   LEADS = data;
   $("s-total").textContent = LEADS.length.toLocaleString();
-  $("s-hot").textContent = LEADS.filter(r => r.score >= 90).length.toLocaleString();
+  $("s-hot").textContent = LEADS.filter(r => r.tier === "A").length.toLocaleString();
   $("s-upd").textContent = updated || "n/a";
+  chips($("f-tier"), ["A tier", "B tier", "C tier", "D tier", ...(LEADS.some(r => r.new) ? ["New"] : [])], "tier");
+  chips($("f-segment"), ["Raising now", "Preparing next round", "Recently funded"], "segment");
   chips($("f-sector"), ["AI", "Fintech", "Energy & Climate", "Software / tech"], "sector");
   chips($("f-round"), [...new Set(LEADS.map(r => r.likely_round))].sort(), "round");
   $("f-source").innerHTML += [...new Set(LEADS.flatMap(r => r.source.split(" + ")))].sort().map(s => `<option>${esc(s)}</option>`).join("");
@@ -183,7 +195,7 @@ $("copy").onclick = e => copyText(toTsv(view), e.currentTarget, `Copied ${view.l
 $("rows").onclick = e => { const b = e.target.closest("[data-copy]"); if (b) copyText(b.dataset.copy, b, "Copied"); };
 document.querySelector("thead").onclick = e => {
   const b = e.target.closest("[data-sort]"); if (!b) return;
-  st.dir = st.sort === b.dataset.sort ? -st.dir : (b.dataset.sort === "score" ? -1 : 1); st.sort = b.dataset.sort; render();
+  st.dir = st.sort === b.dataset.sort ? -st.dir : (b.dataset.sort === "fit" ? -1 : 1); st.sort = b.dataset.sort; render();
 };
 
 if (window.LEADS) start(window.LEADS, window.LEADS_UPDATED);
