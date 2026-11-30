@@ -7,6 +7,4 @@ if ! command -v python3 >/dev/null 2>&1; then
   exit
 fi
 python3 -m pip install --quiet --user certifi >/dev/null 2>&1
-echo "Looking for leads. The first run takes about 10 minutes. Keep this window open."
-python3 find_leads.py --open
-read -r -p "Done. Press Enter to close."
+python3 "DNA Lead Bot.pyw" || read -r -p "The bot could not start. Press Enter to close."

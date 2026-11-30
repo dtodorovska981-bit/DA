@@ -14,9 +14,10 @@ Output goes to `lead-finder/out/` (not committed, not served by Netlify):
 
 ## Running it on your own computer
 
-Double-click `Start Lead Bot.bat` (Windows) or `Start Lead Bot.command` (Mac). It runs the
-finder, opens the dashboard in the browser and marks leads found since the previous run as "New".
-The SEC contact is read from `config.json`, so the environment variable is optional.
+Double-click `Start Lead Bot.bat` (Windows) or `Start Lead Bot.command` (Mac). This opens
+`DNA Lead Bot.pyw`, a desktop window with a sortable lead table, search, tier filter, per-lead
+status, and buttons to run a search, open the list in Excel and open the source page. Data is kept
+in `Documents/DNA Lead Bot`. The SEC contact is read from `config.json`.
 
 ## Categorization
 

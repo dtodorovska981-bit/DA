@@ -687,6 +687,7 @@ def parse_form_c(xml_text):
 
     def rank(s):
         return 0 if re.search(r"\bceo\b|chief executive", s[1], re.I) else 1 if re.search(r"founder|president", s[1], re.I) else 2
+    signers = [(re.sub(r"^/s/\s*", "", n, flags=re.I).strip(" ,.;"), t) for n, t in signers]
     signers = sorted([s for s in signers if len(s[0].split()) >= 2], key=rank)
     try:
         deadline = dt.datetime.strptime(_t(root, "formData/offeringInformation/deadlineDate"), "%m-%d-%Y").date()
@@ -739,7 +740,7 @@ def crowdfunding_leads(args):
         if c["employees"] is not None and c["employees"] > 50:
             continue
         sector = kw_sector(f"{c['name']} {domain_of(c['website'])}")
-        if not sector:
+        if not sector or re.search(r"energy drink|beverage|\bfund\b|estate|brew|coffee", c["name"], re.I):
             continue
         first, last = split_name(c["signer"][0].title() if c["signer"][0].isupper() or c["signer"][0].islower() else c["signer"][0])
         display = nice(c["name"])
@@ -895,14 +896,14 @@ def drop_accelerator_backed(leads):
 
 # ---------- output ----------
 
-def main():
+def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--all-founders", action="store_true", help="one row per founder instead of CEO only")
     ap.add_argument("--sec-months", type=int, default=24, help="how far back to read Form D filings")
     ap.add_argument("--include-accelerators", action="store_true",
                     help="also list Y Combinator companies (off by default: they get deck help in the programme)")
     ap.add_argument("--open", action="store_true", help="open the dashboard in the browser when done")
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
     args.hunter_key = os.environ.get("HUNTER_API_KEY", "")
     os.makedirs(OUT, exist_ok=True)
 
