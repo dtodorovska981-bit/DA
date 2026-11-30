@@ -3,8 +3,7 @@
 signs of an upcoming or open pre-seed / seed / Series A raise.
 
 Sources (public, free):
-  1. Y Combinator directory - batch timing is the signal; founders publish
-     their own names and LinkedIn profiles on their YC company page.
+  1. Funding announcements and SEC Form C crowdfunding offerings.
   2. SEC EDGAR Form D - the public record of a private raise. Finds startups
      with a round open now or a first round closed in the past two years.
      Needs SEC_USER_AGENT (SEC requires a declared contact).
@@ -873,19 +872,45 @@ def mark_new(leads):
     return sum(1 for lead in leads if lead["new"])
 
 
+ACCELERATOR_WORDS = re.compile(r"y combinator|\byc\b|techstars|accelerator|500 global|antler|alchemist|"
+                               r"plug and play|entrepreneur first|a16z speedrun|incubator", re.I)
+
+
+def drop_accelerator_backed(leads):
+    """Accelerator companies get deck and fundraising help in the programme, so they are not target clients."""
+    try:
+        yc = json.loads(fetch("https://yc-oss.github.io/api/companies/all.json") or "[]")
+    except ValueError:
+        yc = []
+    names = set()
+    for c in yc:
+        for n in [c.get("name", "")] + (c.get("former_names") or []):
+            if len(name_key(n)) >= 4:  # very short names collide with unrelated companies
+                names.add(name_key(n))
+    kept = [l for l in leads if name_key(l["company"]) not in names
+            and not ACCELERATOR_WORDS.search(l["description"] + " " + l["signal"])]
+    print(f"Accelerators: removed {len(leads) - len(kept)} accelerator-backed companies.")
+    return kept
+
+
 # ---------- output ----------
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--all-founders", action="store_true", help="one row per founder instead of CEO only")
     ap.add_argument("--sec-months", type=int, default=24, help="how far back to read Form D filings")
-    ap.add_argument("--no-yc", action="store_true")
+    ap.add_argument("--include-accelerators", action="store_true",
+                    help="also list Y Combinator companies (off by default: they get deck help in the programme)")
     ap.add_argument("--open", action="store_true", help="open the dashboard in the browser when done")
     args = ap.parse_args()
     args.hunter_key = os.environ.get("HUNTER_API_KEY", "")
     os.makedirs(OUT, exist_ok=True)
 
-    leads = merge(([] if args.no_yc else yc_leads(args)) + news_leads(args) + crowdfunding_leads(args) + sec_leads(args))
+    leads = merge(news_leads(args) + crowdfunding_leads(args) + sec_leads(args))
+    if args.include_accelerators:
+        leads = merge(yc_leads(args) + leads)
+    else:
+        leads = drop_accelerator_backed(leads)
     seen, unique = set(), []
     leads = [categorize(lead) for lead in leads]
     for lead in sorted(leads, key=lambda r: (-r["fit"], -r["score"], r["company"].lower())):

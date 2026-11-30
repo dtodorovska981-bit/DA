@@ -5,6 +5,7 @@ What it does
   Finds US startups in AI, fintech and energy/climate that are raising money
   now or raised their first round in the past two years, sorts them into
   tiers A to D, and suggests which DNA Pro Plans offer fits each one.
+  Accelerator companies (Y Combinator and similar) are left out.
 
 How to run it
   Windows:  double-click "Start Lead Bot.bat"

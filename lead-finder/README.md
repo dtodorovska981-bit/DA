@@ -33,16 +33,15 @@ DNA Pro Plans offer that fits its stage.
 | SEC Form D | Round open now (money still unsold), or a pre-seed/seed round closed in the past 24 months, which puts the next round in reach | Executive officer name; LinkedIn is a search link; no website or email |
 | SEC Form C | Crowdfunding round open now, with deadline and target | CEO/founder name and title, website, employee count, guessed email |
 | Funding news (VC News Daily) | Announced pre-seed or seed round in the past 24 months | Company and city; founder name only when the article quotes one |
-| Y Combinator directory | In the current batch (seed raise at Demo Day) or 12 to 24 months post-batch (Series A window) | Founder name, title, founder and company LinkedIn, guessed email |
+
+Accelerator-backed companies are removed: any lead whose name matches the Y Combinator directory, or whose announcement mentions an accelerator, is dropped, because those founders get deck help in the programme. `--include-accelerators` adds Y Combinator companies back.
 
 A company found in several sources becomes one row with all its signals and a higher score.
 Without `SEC_USER_AGENT` both SEC sources are skipped: the SEC rejects requests that do not declare a contact.
 
 ## Options
 
-- `--all-founders`: one row per YC founder instead of the CEO only.
 - `--sec-months 24`: how far back to read Form D filings.
-- `HUNTER_API_KEY=...`: replaces guessed emails with Hunter.io lookups for YC rows (untested).
 
 ## Emails
 
