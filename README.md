@@ -18,6 +18,8 @@ Static site for dnaproplans.com, served by the Cloudflare Worker `throbbing-king
 - `services.html` – scope, pricing and samples for every service
 - `pitch-deck-services.html`, `financial-modeling-services.html`, `business-plan-services.html`,
   `sba-business-plan-services.html` – one page per service
+- `franchise-business-plan-services.html`, `investment-fund-pitch-deck-services.html`,
+  `market-research-services.html`, `franchise-pitch-deck-services.html` – buyer-focused service pages
 - `case-studies.html`, `case-study-haraz.html`, `case-study-custel.html` – client work
 - `contact.html` – inquiry form (Pipefy) and optional booking (Calendly)
 - `thank-you.html` – inquiry confirmation, not indexed

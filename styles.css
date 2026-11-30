@@ -853,3 +853,21 @@ main { padding-top: var(--nav-h); }
   .consent__actions { margin-top: 12px; }
   .consent__btn { min-height: 44px; }
 }
+
+/* links inside copy, related-service lists and the buyer-focused service pages */
+.inlinks a, .hero__aside .squares a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--blue); }
+.inlinks a:hover, .hero__aside .squares a:hover { color: var(--blue); }
+.hero__label--gap { margin-top: 22px; }
+.case-services { margin-top: 18px; font-size: 16px; color: var(--muted); }
+.related { padding: 72px 0; border-top: 1px solid var(--line); }
+.related__in { display: grid; grid-template-columns: minmax(0, 440fr) minmax(0, 700fr); column-gap: 60px; align-items: start; }
+.related h2 { font-weight: 500; font-size: clamp(24px, 2.2vw, 32px); letter-spacing: -.02em; }
+.related ul { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 32px; }
+.offer--copy { padding: 64px 0; }
+.offer--copy .offer__side { position: static; }
+.offer--copy h2 { margin-top: 0; font-size: clamp(24px, 2.2vw, 32px); }
+.copy p { font-size: 18px; line-height: 1.6; color: var(--muted); max-width: 640px; }
+.example .h2 { font-size: clamp(28px, 2.9vw, 42px); max-width: 760px; }
+.svc-hero__side .squares a { color: var(--ink); }
+@media (max-width: 960px) { .related__in { grid-template-columns: minmax(0, 1fr); row-gap: 24px; } .related { padding: 56px 0; } .offer--copy { padding: 44px 0; } }
+@media (max-width: 600px) { .related ul { grid-template-columns: 1fr; } }

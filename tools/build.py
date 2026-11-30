@@ -9,7 +9,7 @@ import re, sys, pathlib, json
 
 OUT = pathlib.Path(sys.argv[1])
 SITE = "https://dnaproplans.com"
-BUILD = "2026-11-22.3"  # shown in <meta name="dna-build"> and /version.txt; change on every release
+BUILD = "2026-11-30.1"  # shown in <meta name="dna-build"> and /version.txt; change on every release
 CAL = "https://calendly.com/draganatodorovskajaneva/30min"
 FORM = "https://app.pipefy.com/public/form/WjXLnOMX"
 GA_ID = "G-HCBH87S9EE"  # Google tag in the shared head; analytics cookies only after the visitor accepts
@@ -358,7 +358,7 @@ home = f"""  <main id="main">
         <div class="hero__grid">
           <div>
             <h1 class="h1 hero__h1" data-reveal style="--d:4">Investor pitch decks, business plans and financial models built on research.</h1>
-            <p class="hero__sub" data-reveal style="--d:6">I help founders turn their business, market and numbers into clear materials for investors, lenders and partners. Research, financial modeling, copy and presentation design are developed together.</p>
+            <p class="hero__sub" data-reveal style="--d:6">I write business plans, build financial models, and develop pitch decks and custom market research reports. I work with founders preparing to raise capital, franchisors planning new franchisee locations, and investment teams preparing materials for limited partners and investment committees.</p>
             <div class="hero__actions" data-reveal style="--d:8">
               <a href="contact.html" class="btn" data-cta="request_quote" data-loc="hero">Request a project quote</a>
               <a href="#work" class="btn btn--ghost" data-cta="view_work" data-loc="hero">View relevant work</a>
@@ -374,10 +374,15 @@ home = f"""  <main id="main">
             <hr>
             <p class="hero__label">What we build</p>
             <ul class="squares">
-              <li>Investor pitch decks and sales decks</li>
-              <li>Business plans and financial models</li>
-              <li>Market research papers</li>
-              <li>Graphic design</li>
+              <li><a href="pitch-deck-services.html">Investor pitch decks</a></li>
+              <li><a href="business-plan-services.html">Business plans</a></li>
+              <li><a href="financial-modeling-services.html">Financial models</a></li>
+              <li><a href="market-research-services.html">Custom market research</a></li>
+            </ul>
+            <p class="hero__label hero__label--gap">Who we work with</p>
+            <ul class="squares">
+              <li><a href="franchise-business-plan-services.html">For franchise groups</a></li>
+              <li><a href="investment-fund-pitch-deck-services.html">For investment funds</a></li>
             </ul>
           </aside>
         </div>
@@ -481,7 +486,7 @@ ld = faq_ld(FAQS) + """
   {"@context":"https://schema.org","@type":"ProfessionalService","name":"DNA Pro Plans","url":"https://dnaproplans.com/","description":"Research-led business plans, investor pitch decks and financial models for founders and business owners.","email":"office@dnaproplans.com","founder":{"@type":"Person","name":"Dragana Todorovska Janeva","jobTitle":"Founder & Principal Business Consultant","sameAs":"https://www.linkedin.com/in/dragana-todorovska-j-054314176/"},"sameAs":["https://www.linkedin.com/company/106128983/"],"areaServed":"Worldwide"}
   </script>"""
 page("index.html", "Pitch Decks, Business Plans and Financial Models | DNA Pro Plans",
-     "Research-led business plans, investor pitch decks and financial models for founders and business owners. Explore work samples and request a project quote.",
+     "Business plans, pitch decks, financial models and custom market research for founders, franchise groups and investment funds. Request a project quote.",
      home, extra=ld)
 
 
@@ -502,6 +507,7 @@ def case_page(c):
             <p>{c['challenge']}</p>
             <h2>Our approach</h2>
             <p>{c['approach']}</p>
+            <p class="inlinks case-services">Services used: {c['services']}.</p>
           </div>
         </div>
       </div>
@@ -550,6 +556,7 @@ HARAZ = dict(
     facts=[("Client", "Haraz Coffee House"), ("Industry", "Specialty coffee, franchising"), ("Deliverable", "Franchise opportunity deck, 23 slides"),
            ("Audience", "Prospective franchisees and investors"), ("Versions", "Light and dark")],
     challenge="Haraz needed to present a fast-growing café brand to prospective franchisees. The deck had to carry the heritage story, prove the network’s growth and unit performance, and lay out the investment clearly enough for a serious buyer to evaluate in one sitting.",
+    services='<a href="franchise-pitch-deck-services.html">franchise pitch deck design</a>',
     approach="We structured the deck in three chapters, Overview, Opportunity and Franchise, so each section answers one question a franchisee asks. Growth, unit sales and location performance became a single data story, and the design uses the brand’s warm gold palette with editorial photography. Delivered in light and dark versions.",
     stack=[("haraz-chapter", "Chapter slide: Opportunity"), ("haraz-location", "Slide: Location makes the difference"), ("haraz-median", "Slide: median franchised café sales")],
     light_label="From growth to opening day",
@@ -569,6 +576,7 @@ CUSTEL = dict(
     facts=[("Client", "Custel"), ("Industry", "Fintech, corporate cards and spend control"), ("Deliverables", "Market research report, financial plan, pitch deck"),
            ("Audience", "Seed investors"), ("Deck", "14 slides and a 6-slide appendix")],
     challenge="Custel is building corporate cards and spend control for Türkiye’s field teams. To raise, they had to size a market no one had published numbers for, prove the unit economics, and explain why neither banks nor expense software already solve the problem.",
+    services='<a href="market-research-services.html">custom market research</a>, <a href="financial-modeling-services.html">five-year financial model</a>, <a href="pitch-deck-services.html">investor pitch deck</a>',
     approach="We started with a market research report on Türkiye’s corporate card market, then built a financial plan with four market scenarios. Both became a 14-slide pitch deck with an appendix for due diligence, so every figure in the deck traces back to the research and the model.",
     stack=[("custel-problem", "Slide: the problem"), ("custel-solution", "Slide: the solution"), ("custel-how", "Slide: how it works")],
     light_label="Scenarios and competition",
@@ -630,7 +638,8 @@ def facts(rows):
 
 
 def offer(anchor, eyebrow, title, lead, price_html, need, right, more=None):
-    more_html = f'<p class="offer__more"><a class="ulink" href="{more[0]}">{more[1]}</a></p>' if more else ""
+    more = [more] if isinstance(more, tuple) else (more or [])
+    more_html = "".join(f'<p class="offer__more"><a class="ulink" href="{h}">{t}</a></p>' for h, t in more)
     return f"""
     <section class="offer" id="{anchor}">
       <div class="wrap offer__grid">
@@ -762,7 +771,7 @@ services_body = f"""  <main id="main">
 {offer("business-plan", "Business plans", "A written plan built for investors, banks and visa programs.",
        "Built on the financial plan, so every number in the text matches the model behind it.",
        price("$900", "Written plan. Final price depends on scope."), "Business plan", contents("What you get", BP) + SPEC["business-plan"],
-       more=("business-plan-services.html", "More about business plans"))}
+       more=[("business-plan-services.html", "More about business plans"), ("sba-business-plan-services.html", "SBA business plan writing services"), ("franchise-business-plan-services.html", "Franchise business plans for new locations")])}
 
 {sample_sec("sample", "Sample business plan", "See what a finished plan looks like.", "Six pages from a 24-page plan for Fieldhouse Workspace, a fictional coworking company asking for an SBA loan. Swipe or drag to look through it.", reel, "Sample plan for a fictional company, prepared by DNA Pro Plans. All figures are illustrative.")}
 {offer("financial-plan", "Financial plans", "An Excel financial model in four scenarios based on market factors.",
@@ -776,7 +785,7 @@ services_body = f"""  <main id="main">
                                  ("Sales and partnership decks", "For partners, distributors and large clients."),
                                  ("Appendix for due diligence", "Scenarios, assumptions and supporting data."),
                                  ("Editable files", "Figma and PowerPoint, in light and dark where needed.")]) + SPEC["pitch-decks"],
-       more=("pitch-deck-services.html", "More about pitch decks"))}
+       more=[("pitch-deck-services.html", "More about investor pitch decks"), ("investment-fund-pitch-deck-services.html", "Investment fund and LP decks"), ("franchise-pitch-deck-services.html", "Franchise pitch decks and sales decks")])}
 {deck_gallery()}
 {offer("market-research", "Market research papers", "Market sizing, demand and competitor intelligence.",
        "Evidence from sources the reader can verify. Estimates are labelled as estimates.",
@@ -784,7 +793,8 @@ services_body = f"""  <main id="main">
        contents("What you get", [("Market size", "Sized from public sources, with the method shown."),
                                  ("Customer segments and demand", "Who buys, how many there are and what they pay."),
                                  ("Competitor intelligence", "Revenue, clients, funding and the strategies they use."),
-                                 ("Sources", "Every figure cited, every estimate labelled.")]) + SPEC["market-research"])}
+                                 ("Sources", "Every figure cited, every estimate labelled.")]) + SPEC["market-research"],
+       more=("market-research-services.html", "More about custom market research"))}
 {sample_sec("research-sample", "Sample market research report", "See what a research report looks like.", "Six pages from a 32-page report on EV charging for apartment and multifamily buildings in the United States: market size, demand, competition and where to enter first.", research_reel, "Sample report with illustrative figures, prepared by DNA Pro Plans for a fictional client.")}
 {offer("graphic-design", "Graphic design", "Brand identity and designed materials that match your documents.",
        "The same story your plan and deck tell, carried into how the company looks: identity, guidelines, reports, one-pagers and web pages.",
@@ -814,6 +824,14 @@ def bullets(items):
     return '<ul class="squares">' + "".join(f"<li>{x}</li>" for x in items) + "</ul>"
 
 
+def related_html(items, heading="Related services"):
+    lis = "".join(f'<li><a class="ulink" href="{h}">{t}</a></li>' for h, t in items)
+    return f"""
+    <section class="related">
+      <div class="wrap related__in"><h2>{heading}</h2><ul>{lis}</ul></div>
+    </section>"""
+
+
 def service_page(file, eyebrow, h1, lead, price_html, who, get_label, get_items, spec, middle, faqs, title, desc, loc):
     body = f"""  <main id="main">
     <section class="page-head page-head--svc">
@@ -821,7 +839,7 @@ def service_page(file, eyebrow, h1, lead, price_html, who, get_label, get_items,
         <div>
           <p class="eyebrow" data-reveal="fade"><a href="services.html">Services</a> / {eyebrow}</p>
           <h1 class="h1" data-reveal style="--d:1">{h1}</h1>
-          <p class="lead" data-reveal style="--d:3">{lead}</p>
+          <p class="lead inlinks" data-reveal style="--d:3">{lead}</p>
           <div data-reveal style="--d:4">{quote_cta(loc + "_top")}</div>
         </div>
         <aside class="svc-hero__side" data-reveal style="--d:3">
@@ -878,7 +896,8 @@ SCENARIO_EXAMPLE = """
       </div>
     </section>"""
 
-DECK_SLIDES = [("The core deck", "Cover, problem, solution, how it works, market, business model, unit economics, competition, go-to-market, traction and roadmap, financials, the ask, founders and closing."),
+DECK_SLIDES = [("Pitch deck with financial model", "The deck and the Excel model are built together, so the market, unit economics, financials and the ask on the slides match the numbers behind them."),
+               ("The core deck", "Cover, problem, solution, how it works, market, business model, unit economics, competition, go-to-market, traction and roadmap, financials, the ask, founders and closing."),
                ("Appendix for due diligence", "Vision and exit, team and organisation, scenarios, risks and mitigations, and key assumptions, so follow-up questions have an answer ready."),
                ("Sales and partnership decks", "The same approach for partners, distributors and large clients: what you offer, why it works and what you are asking them to do."),
                ("Light and dark versions", "Where needed, one version for screens and one for print and in-person meetings."),
@@ -891,48 +910,48 @@ service_page(
     QUOTE,
     ["Founders raising a seed or later round", "Owners and brokers presenting an investment or property opportunity", "Companies approaching partners, distributors or large clients"],
     "What a pitch deck engagement includes", DECK_SLIDES, SPEC["pitch-decks"],
-    deck_gallery(),
+    deck_gallery() + related_html([("case-study-custel.html", "Custel: research, financial model and investor deck"), ("investment-fund-pitch-deck-services.html", "Raising a fund? Investment fund and LP decks"), ("franchise-pitch-deck-services.html", "Franchise pitch decks and sales decks"), ("financial-modeling-services.html", "Financial models")], "See also"),
     [("How many slides is an investor deck?", "It depends on the reader. Recent seed decks ran from 13 to 15 slides, some with an appendix for due diligence, and franchise and investment decks ran longer. We agree the structure with you before design starts."),
      ("I have a deck already. Do I still need a business plan?", "If you are raising money or applying for a loan, usually yes. The deck opens the door and the plan gets the approval: due diligence asks for the model behind the deck."),
      ("Can you write the deck, or only design it?", "Both. Research, financial modeling, copy and presentation design are developed together, so you do not need finished text."),
      ("Can you rework the deck I have?", "Yes. Send it with your inquiry and we will tell you what can be kept and what needs rebuilding."),
      ("What files do I get?", "A PowerPoint export your team can edit, and the Figma source. The exact formats are listed in your quote."),
      FAQS[5], FAQS[4]],
-    "Investor Pitch Deck Services | DNA Pro Plans",
+    "Investor Pitch Deck Writing and Design | DNA Pro Plans",
     "Investor pitch decks and sales decks built on market research and a financial model. See overviews of recent decks and request a project quote.",
     "pitch")
 
 service_page(
     "financial-modeling-services.html", "Financial models",
     "Financial models in four scenarios, built in Excel.",
-    "Instead of one fixed five-year forecast, your model shows how the business performs across four futures driven by real market factors: Base, Upside, Downside and Stress.",
+    "A five-year financial plan for your business, built as an editable Excel model. It shows cash runway, break-even and how the business performs across four scenarios driven by real market factors: Base, Upside, Downside and Stress.",
     price("$360", "Excel model. Final price depends on scope."),
     ["Founders preparing a raise who need the numbers behind the deck", "Owners applying for a bank or SBA loan", "Teams that need a planning model they can keep updating"],
     "What the Excel model contains", FP, SPEC["financial-plan"],
-    SCENARIO_EXAMPLE,
+    SCENARIO_EXAMPLE + related_html([("business-plan-services.html", "Business plans"), ("sba-business-plan-services.html", "SBA business plans"), ("franchise-business-plan-services.html", "Franchise location plans and projections"), ("pitch-deck-services.html", "Investor pitch decks")]),
     [("Why four scenarios instead of one forecast?", "Because the reader will ask what happens if things go worse than planned. Four cases, switched with one input, show how revenue, break-even and the funding need move when the market does."),
      ("Is the model editable?", "Yes. It is an Excel workbook with live formulas. Change an assumption and the monthly and annual statements update."),
      ("Which statements and metrics are included?", "All three statements, P&amp;L, cash flow and balance sheet, monthly and annual, plus investor metrics: NPV, IRR, payback period, ROI, break-even month, DSCR, gross margin, EBITDA margin, cash runway and peak funding need."),
      ("What do you need from me to build it?", "Prices and sales assumptions, team and salaries, operating costs, start-up costs and the funding you are looking for. A full input list for your project follows after your inquiry."),
      ("Can you fix or extend a model I already have?", "Yes. Send it with your inquiry and we will tell you what can be kept and what needs rebuilding."),
      FAQS[5], FAQS[6]],
-    "Financial Modeling Services in Excel | DNA Pro Plans",
+    "Startup Financial Modeling and Business Projections | DNA Pro Plans",
     "Editable Excel financial models from $360: five-year projections in Base, Upside, Downside and Stress scenarios with three statements and investor metrics.",
     "model")
 
 service_page(
     "business-plan-services.html", "Business plans",
     "Business plans written for investors, banks and visa programs.",
-    "A written plan built on a financial plan, so every number in the text matches the model behind it. Research, writing, numbers and design are done as one piece of work.",
+    "A written plan built on a financial plan, so every number in the text matches the model behind it. Research, writing, numbers and design are done as one piece of work. Your quote states whether the editable Excel model is included.",
     price("$900", "Written plan. Final price depends on scope."),
-    ["Founders raising money: due diligence asks for the model behind the deck", "Owners applying to banks and the SBA: lenders need projections that prove repayment", "Applicants to visa programs that require a complete, credible business plan"],
+    ["Founders raising money: due diligence asks for the model behind the deck", 'Owners applying to banks and the SBA: lenders need projections that prove repayment. See <a href="sba-business-plan-services.html">SBA business plan writing services</a>', "Applicants to visa programs that require a complete, credible business plan"],
     "The nine sections of the plan", BP, SPEC["business-plan"],
-    sample_sec("sample", "Sample business plan", "See what a finished plan looks like.", "Six pages from a 24-page plan for Fieldhouse Workspace, a fictional coworking company asking for an SBA loan. Swipe or drag to look through it.", reel, "Sample plan for a fictional company, prepared by DNA Pro Plans. All figures are illustrative."),
+    sample_sec("sample", "Sample business plan", "See what a finished plan looks like.", "Six pages from a 24-page plan for Fieldhouse Workspace, a fictional coworking company asking for an SBA loan. Swipe or drag to look through it.", reel, "Sample plan for a fictional company, prepared by DNA Pro Plans. All figures are illustrative.") + related_html([("sba-business-plan-services.html", "SBA business plan writing services"), ("franchise-business-plan-services.html", "Franchise business plans for new locations"), ("financial-modeling-services.html", "Financial models"), ("market-research-services.html", "Custom market research")]),
     [("Does the $900 starting price include the financial model?", "The plan is always built on a financial plan, so the numbers in the text match a model. Your quote states whether the editable Excel model is included in your price or quoted alongside it. Financial models on their own start from $360."),
      ("I already have a pitch deck. Why would I need a plan?", "The deck opens the door, the plan gets the approval. Investors ask for the model behind the deck, lenders need projections that prove repayment, and visa programs require a complete plan."),
      ("Where does the market data come from?", "From public sources the reader can verify: market size, trends and growth, and competitors analysed from public data and financials. Estimates are labelled as estimates."),
      FAQS[0], FAQS[1], FAQS[5], FAQS[6]],
-    "Business Plan Services | DNA Pro Plans",
+    "Business Plan Writing Services | DNA Pro Plans",
     "Research-led business plans from $900, built on a four-scenario financial plan. See the nine sections, a sample plan and how to request a quote.",
     "plan")
 
@@ -945,20 +964,127 @@ SBA_GET = [("Funding request and use of funds", "How much you are asking for and
 service_page(
     "sba-business-plan-services.html", "SBA business plans",
     "Business plans for SBA and bank loan applications.",
-    "Lenders need projections that prove repayment. We write the plan and build the financial plan behind it, with a Downside and a Stress case, so the lender can see the loan is still serviced when things go worse than planned.",
+    "Lenders need projections that prove repayment. We write the plan and build the financial plan behind it, with a Downside and a Stress case, so the lender can see the loan is still serviced when things go worse than planned. See the <a href=\"#sample\">sample SBA plan</a> for a fictional company and the <a href=\"#example\">funding and break-even example</a>.",
     '<p class="price"><small>plan from</small><strong>$900</strong></p><p class="price__note">Financial models start from $360. Your quote states what is included. Final price depends on scope.</p>',
     ["Owners applying for an SBA or bank loan to open, expand or buy a business", "Founders whose lender has asked for a business plan and projections", "Advisors who need a lender-ready plan for a client"],
     "What a lender-ready plan covers", SBA_GET, SPEC["business-plan"],
-    sample_sec("sample", "Sample SBA loan plan", "A sample plan for an SBA 7(a) loan request.", "Six pages from a 24-page plan for Fieldhouse Workspace, a fictional coworking company asking for a $420,000 SBA 7(a) loan to open a second location. Swipe or drag to look through it.", reel, "Sample plan for a fictional company, prepared by DNA Pro Plans. All figures are illustrative.") + SCENARIO_EXAMPLE,
+    sample_sec("sample", "Sample SBA loan plan", "A sample plan for an SBA 7(a) loan request.", "Six pages from a 24-page plan for Fieldhouse Workspace, a fictional coworking company asking for a $420,000 SBA 7(a) loan to open a second location. Swipe or drag to look through it.", reel, "Sample plan for a fictional company, prepared by DNA Pro Plans. All figures are illustrative.") + SCENARIO_EXAMPLE + related_html([("business-plan-services.html", "Business plans"), ("financial-modeling-services.html", "Financial models"), ("franchise-business-plan-services.html", "Franchise business plans for new locations")]),
     [("Do you guarantee the loan will be approved?", "No. We make your case clear and check that the numbers hold. The lender decides."),
      ("Why does the plan include Downside and Stress cases?", "Because a lender wants to know the loan is repaid even when sales come in below plan. In the illustrative example on this page, the Downside case is the number to fund."),
      ("Which loan programs do you write plans for?", "Bank loans and SBA loans. The sample on this page is written for an SBA 7(a) request. Your lender’s own checklist decides what the plan must contain, so send it with your inquiry if you have one."),
      ("What do you need from me?", "The amount you want to borrow and what it is for, your existing financials if the business is already trading, and your lender’s checklist if you have one. A full input list follows after your inquiry."),
      ("Can you work from my existing plan or projections?", "Yes. Send what you have with your inquiry and we will tell you what can be kept and what needs rebuilding."),
      FAQS[5], FAQS[4]],
-    "SBA Business Plan Services | DNA Pro Plans",
+    "SBA Business Plan Writing Services | DNA Pro Plans",
     "Lender-ready business plans for SBA and bank loans, with projections in four scenarios and a debt service view. See a sample SBA 7(a) plan and request a quote.",
     "sba")
+
+
+def topic_page(file, crumb, h1, intro, sections, example, start, cta, proof, rel, title, desc, loc):
+    """Buyer-focused page: intro, sections, one worked or real example, how to start."""
+    secs = "".join(f"""
+    <section class="offer offer--copy">
+      <div class="wrap offer__grid">
+        <div class="offer__side" data-reveal><h2>{h}</h2></div>
+        <div class="copy inlinks" data-reveal style="--d:2"><p>{t}</p></div>
+      </div>
+    </section>""" for h, t in sections)
+    proof_html = '<p class="offer__k" style="margin-top:26px">See the work</p><ul class="squares inlinks">' + "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in proof) + "</ul>"
+    body = f"""  <main id="main">
+    <section class="page-head page-head--svc">
+      <div class="wrap svc-hero">
+        <div>
+          <p class="eyebrow" data-reveal="fade"><a href="services.html">Services</a> / {crumb}</p>
+          <h1 class="h1" data-reveal style="--d:1">{h1}</h1>
+          <p class="lead" data-reveal style="--d:3">{intro}</p>
+          <div data-reveal style="--d:4">{quote_cta(loc + "_top", primary=cta)}</div>
+        </div>
+        <aside class="svc-hero__side" data-reveal style="--d:3">
+          {QUOTE}
+          {proof_html}
+        </aside>
+      </div>
+    </section>
+{secs}
+    <section class="example band" id="example">
+      <div class="wrap">
+        <h2 class="h2" data-reveal>{example[0]}</h2>
+        <p class="example__take inlinks" data-reveal style="--d:2">{example[1]}</p>
+      </div>
+    </section>
+{related_html(rel)}
+
+    <section class="cta-plain">
+      <div class="wrap">
+        <h2 class="lines"><span class="line"><span>How to start</span></span></h2>
+        <p data-reveal style="--d:2">{start}</p>
+        <div data-reveal style="--d:3">{quote_cta(loc + "_bottom", primary=cta, dark=True)}</div>
+      </div>
+    </section>
+  </main>
+"""
+    page(file, title, desc, body, current="services")
+
+
+topic_page(
+    "franchise-business-plan-services.html", "Franchise business plans",
+    "Franchise Business Plans and Financial Projections for New Locations",
+    "When a franchisee is ready to open, the lender wants to understand that location. I work with your franchise development team and the operator to build a business plan and an editable Excel model using the proposed lease, opening budget, local market and staffing plan.",
+    [("One planning partner across your franchise network", "For the first location, we agree on the brand information and assumptions your team can reuse. For each new site, I update rent, build-out, local wages, opening dates, sales assumptions and funding needs. Your team gets a consistent format across the network, and each operator gets numbers they can explain."),
+     ("What the franchisor and franchisee receive", 'The written plan covers the operator, trade area, local competition, launch plan and funding request. The <a href="financial-modeling-services.html">financial model</a> connects startup costs, royalties, staffing and working capital to monthly cash flow, break-even sales and debt repayment. Your team can test the effect of a later opening or a slower sales ramp. If a lender is involved, see <a href="sba-business-plan-services.html">SBA business plan writing services</a>.')],
+    ("A question to answer before signing a lease", "Suppose one site costs $2,000 more per month in rent. At an assumed 60% contribution margin after variable costs, it needs about $3,333 in additional monthly sales to cover the difference. This illustrative calculation shows how a location model can make a lease decision easier to evaluate."),
+    "Share the brand, proposed market, expected opening date and number of locations in your pipeline. If a lender is involved, include its requested format. We can scope the first location and agree how your team will brief subsequent openings.",
+    "Discuss a franchise planning partnership",
+    [("case-study-haraz.html", "Haraz Coffee House franchise deck"), ("services.html#sample", "Sample business plan (fictional company)")],
+    [("sba-business-plan-services.html", "SBA business plan writing services"), ("financial-modeling-services.html", "Excel financial models"), ("franchise-pitch-deck-services.html", "Franchise pitch decks and sales decks"), ("business-plan-services.html", "Business plans")],
+    "Franchise Business Plan Writing Services | DNA Pro Plans",
+    "Business plans and Excel financial projections for new franchise locations. Hire a planning partner for one franchisee or a pipeline of openings.",
+    "franchise_plan")
+
+topic_page(
+    "investment-fund-pitch-deck-services.html", "Investment fund decks",
+    "Investment Fund Pitch Decks for Managers Raising Capital from Limited Partners",
+    "I work with fund managers and their investment teams to turn a fund strategy into a presentation for limited partners. The deck explains which opportunities the fund will pursue, why the team is equipped to identify them and how the portfolio will be built.",
+    [("Preparing the LP deck", "We start with the fund thesis, target size, investment criteria, portfolio construction and team background. I organize these into an investor narrative, design the slides and show how check sizes and follow-on reserves fit the strategy. Track-record figures and case studies use information your team has approved for that audience."),
+     ("Ongoing support for fund associates", 'An associate can brief me on a fund deck update, an LP presentation, a one-page fund overview or <a href="market-research-services.html">research</a> for an investment committee memo. For a deal review, the brief centers on the company, market, competitors and assumptions your committee needs to assess. We agree on the reviewer, source files and deadline for each assignment.')],
+    ("A sample of how portfolio construction is presented", "An illustrative $30 million pool available for investment could allocate $18 million to 20 initial investments of $900,000 and retain $12 million for follow-ons. The slide would show the initial allocation and 40% reserve side by side. The example uses hypothetical figures for the investable pool after fees and expenses."),
+    "Send your fund stage, intended audience and existing materials. If you need ongoing support, include your next LP or committee deadline and the documents your team updates most often.",
+    "Discuss an investment fund project",
+    [("services.html#deck-examples", "Pitch deck examples")],
+    [("pitch-deck-services.html", "Investor pitch decks for founders"), ("market-research-services.html", "Custom market research"), ("financial-modeling-services.html", "Financial models")],
+    "Investment Fund and LP Pitch Deck Services | DNA Pro Plans",
+    "Fund pitch deck writing and design for VC managers and investment teams. Present your thesis, track record and portfolio strategy to limited partners.",
+    "fund_deck")
+
+topic_page(
+    "market-research-services.html", "Custom market research",
+    "Custom Market Research Reports for Business and Investment Decisions",
+    "If you are deciding where to expand, how to size a market for investors or which competitors matter, the report should answer that question directly. I scope the research around your product, customer, geography and decision, then deliver the findings in a document your team can use.",
+    [("What the report covers", "Market sizing sets out the relevant customer population, spending assumptions and calculation method. The customer analysis identifies who buys, what drives adoption and where evidence is thin. The competitive review compares named companies on the factors that matter for your decision, such as pricing, customer segment or distribution."),
+     ("How the research is documented", 'Each material estimate includes its source or the inputs used to calculate it. Where sources use different definitions, the report explains which definition fits your business. For a <a href="pitch-deck-services.html">pitch deck</a> or investment memo, the findings can be condensed into exhibits while preserving the underlying assumptions.')],
+    ("See the work", 'For <a href="case-study-custel.html">Custel</a>, we researched the corporate card market in Türkiye and used the findings in a five-year financial model and seed pitch deck. A separate <a href="services.html#research-sample">illustrative report on U.S. apartment and multifamily EV charging</a> shows how market size, customer demand and market-entry priorities appear in a finished document.'),
+    "Send the question the report should answer, the geographic scope, the customer segment and your deadline. Include any source data or competitor names you want us to investigate.",
+    "Request a custom research report",
+    [("case-study-custel.html", "Custel case study"), ("services.html#research-sample", "Illustrative EV charging sample report")],
+    [("pitch-deck-services.html", "Investor pitch decks"), ("financial-modeling-services.html", "Financial models"), ("business-plan-services.html", "Business plans"), ("investment-fund-pitch-deck-services.html", "Research support for investment funds")],
+    "Custom Market Research Services and Reports | DNA Pro Plans",
+    "Commission a custom market research report on market size, customers, demand and competitors. Get cited findings for investment or expansion decisions.",
+    "research")
+
+topic_page(
+    "franchise-pitch-deck-services.html", "Franchise pitch decks",
+    "Franchise Pitch Decks for Franchisee Recruitment and Site Expansion",
+    "A prospective franchisee wants to understand the investment, the operating model and the support they will receive. A landlord wants to know why your brand, operator and concept fit a particular property. I write and design the presentation around the decision the reader needs to make.",
+    [("For franchise development teams", "The franchise sales deck introduces the concept, customer demand, network footprint, operator profile and path to opening. Your team supplies the approved investment information and any performance figures available for use. The finished deck gives development managers an editable presentation for candidate conversations."),
+     ("For landlords and leasing teams", "A site presentation can show the brand experience, operator background, customer profile, space requirements and fit with the surrounding tenants. For multiple leasing conversations, the core brand story stays consistent while the local information and site-specific slides change.")],
+    ("A franchise deck in practice", 'For <a href="case-study-haraz.html">Haraz Coffee House</a>, we developed a 23-slide franchise opportunity deck for prospective franchisees and investors. The deck organized the brand story, network growth and investment information into three chapters and included an editable PowerPoint export.'),
+    "Tell me whether the reader is a franchise candidate or landlord. Share the current brand materials, approved figures, proposed market and the date of your next conversation.",
+    "Request a franchise deck quote",
+    [("case-study-haraz.html", "Haraz Coffee House case study")],
+    [("franchise-business-plan-services.html", "Franchise business plans for new locations"), ("pitch-deck-services.html", "Investor pitch decks"), ("market-research-services.html", "Custom market research")],
+    "Franchise Pitch Deck and Sales Deck Design | DNA Pro Plans",
+    "Franchise sales decks for recruiting franchisees and landlord presentations for new sites. Explore the Haraz Coffee House deck and request a quote.",
+    "franchise_deck")
 
 # ------------------------------------------------------------------ CONTACT
 page("contact.html", "Request a Project Quote | DNA Pro Plans",
