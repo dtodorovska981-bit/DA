@@ -1449,7 +1449,7 @@ page("events.html", "December in Miami: two events for family offices and dealma
 import math
 CIR_STEPS = [
     ("Investor targeting and curation", "We identify and invite investors whose investment focus, stage preferences, sector expertise and capital profile align with your financing objectives."),
-    ("Private investor dinner", "We organize an invitation-only dinner with selected qualified investors, chosen for relevance and potential fit."),
+    ("Private investor dinner", "We organize an invitation-only dinner with approximately 8 to 10 qualified investors, selected for relevance and potential fit."),
     ("Company positioning and preparation", "We work with your leadership team to prepare the company briefing, so invited investors understand the opportunity ahead of the dinner."),
     ("Introductions and follow-up", "We facilitate introductions, coordinate post-dinner follow-up and help track investor engagement and potential next steps."),
 ]
@@ -1468,7 +1468,7 @@ CIR_WHY = [
 ]
 CIR_FAQ = [
     ("What is Circle?", "Circle is EPL Group's private investor dinner program. It connects Seed, Series A and Series B companies with qualified investors through invitation-only dinners."),
-    ("Who attends each dinner?", "Selected qualified investors, chosen for relevance and potential fit."),
+    ("How many investors attend each dinner?", "Approximately 8 to 10 qualified investors, selected for relevance and potential fit."),
     ("Which companies can take part?", "Ambitious companies seeking institutional and private investment, from Seed-stage companies preparing a first institutional financing to Series B and later-stage companies seeking growth capital."),
     ("Which types of investors are invited?", "The network may include venture capital firms, family offices, high-net-worth investors, private investment groups and strategic investors, chosen to match your sector, stage and financing objectives."),
     ("How does my company prepare?", "We work with your leadership team to prepare the company briefing, so invited investors understand the opportunity before the dinner."),
@@ -1573,12 +1573,12 @@ CIRCLE = f'''    <section class="cir-hero" aria-labelledby="cir-title">
             <h2 class="display r" style="--d:1">What is <strong>Circle?</strong></h2>
           </div>
           <div>
-            <p class="definition r">Circle is EPL Group's private investor dinner program for Seed, Series A and Series B companies. Each dinner brings together selected qualified investors, chosen for relevance and potential fit with your financing objectives.</p>
+            <p class="definition r">Circle is EPL Group's private investor dinner program for Seed, Series A and Series B companies. Each dinner brings together approximately 8 to 10 qualified investors, selected for relevance and potential fit with your financing objectives.</p>
             <p class="lead r" style="--d:1">It is a focused investor engagement, not a traditional networking event or a large-scale pitch session.</p>
           </div>
         </div>
         <div class="ab-stats cir-stats r" style="--d:1">
-          <div><b>Selected</b><span>Qualified investors at each dinner</span></div>
+          <div><b>8 to 10</b><span>Qualified investors at each dinner</span></div>
           <div><b>Seed to B</b><span>Seed, Series A and Series B companies</span></div>
           <div><b>3 cities</b><span>Miami, New York and San Francisco</span></div>
         </div>
@@ -1667,12 +1667,12 @@ CIRCLE = f'''    <section class="cir-hero" aria-labelledby="cir-title">
     </section>
 '''
 CIR_TITLE = "Circle by EPL Group | Private Investor Dinners"
-CIR_DESC = "Circle by EPL Group hosts invitation-only dinners with selected qualified investors for Seed to Series B companies in Miami, New York and San Francisco."
+CIR_DESC = "Circle by EPL Group hosts invitation-only dinners with 8 to 10 qualified investors for Seed to Series B companies in Miami, New York and San Francisco."
 OG_TITLES["circle.html"] = "Circle by EPL Group: Private Investor Dinners"
 page("circle.html", CIR_TITLE, CIR_DESC, "circle.html", CIRCLE, closing=False,
      jsonld=ld(webpage("circle.html", CIR_TITLE, CIR_DESC),
                {"@type": "Service", "@id": clean_url("circle.html") + "#service", "name": "Circle", "alternateName": ["EPL Circle", "Circle by EPL Group"],
-                "description": "Circle is EPL Group's private investor dinner program for Seed, Series A and Series B companies, bringing selected qualified investors together at an invitation-only dinner.",
+                "description": "Circle is EPL Group's private investor dinner program for Seed, Series A and Series B companies, bringing approximately 8 to 10 qualified investors together at an invitation-only dinner.",
                 "url": clean_url("circle.html"), "provider": {"@type": "Organization", "@id": SITE + "/#org", "name": "EPL Group", "url": SITE},
                 "areaServed": [{"@type": "City", "name": c} for c in ("Miami", "New York", "San Francisco")],
                 "audience": {"@type": "BusinessAudience", "audienceType": "Seed, Series A and Series B companies"}},
