@@ -60,7 +60,7 @@
       revealer.unobserve(e.target);
     });
   }, { threshold: 0.2 });
-  document.querySelectorAll('.reveal, .metrics, .failure-num, .network-count').forEach(function (el) {
+  document.querySelectorAll('.reveal, .metrics, .failure-num, .network-count, .potential, .person').forEach(function (el) {
     revealer.observe(el);
   });
 
@@ -133,10 +133,10 @@
   var PINS = [
     { x: 362.7, y: 302.9, label: 'California HQ', hq: true },
     { x: 448.9, y: 333.8, label: 'Texas HQ', hq: true },
-    { x: 369.1, y: 246.4, label: 'Vancouver' },
+    { x: 369.1, y: 246.4, label: 'Washington' },
     { x: 404.0, y: 227.0, label: 'Calgary' },
     { x: 561.3, y: 291.6, label: 'Washington, D.C.' },
-    { x: 583.3, y: 277.3, label: 'New York' },
+    { x: 583.3, y: 277.3, label: 'Connecticut' },
     { x: 907.3, y: 211.3, label: 'United Kingdom' },
     { x: 940.5, y: 219.9, label: 'Amsterdam' },
     { x: 965.6, y: 226.4, label: 'Germany' },
@@ -150,7 +150,9 @@
   ];
   var mapWrap = document.getElementById('mapWrap');
   var pinLayer = document.getElementById('mapPins');
-  if (mapWrap && pinLayer) {
+  var mapCanvas = document.getElementById('mapCanvas');
+  if (mapWrap && pinLayer && mapCanvas && window.S2LLines && window.S2L_MAP_RUNS) {
+    var mapScene = S2LLines.map(mapCanvas, window.S2L_MAP_RUNS, { hoverTarget: mapWrap });
     PINS.forEach(function (p) {
       var b = document.createElement('button');
       b.type = 'button';
@@ -162,38 +164,63 @@
       tip.className = 'tip';
       tip.textContent = p.label;
       b.appendChild(tip);
+      function focusPin() {
+        var r = mapWrap.getBoundingClientRect(), e = b.getBoundingClientRect();
+        mapScene.focus(e.left + e.width / 2 - r.left, e.top + e.height / 2 - r.top);
+      }
       b.addEventListener('click', function () {
         var wasOn = b.classList.contains('show');
         pinLayer.querySelectorAll('.pin.show').forEach(function (o) { o.classList.remove('show'); });
-        if (!wasOn) b.classList.add('show');
+        if (!wasOn) { b.classList.add('show'); focusPin(); }
       });
-      b.addEventListener('focus', function () { spotlightAt(b); });
-      b.addEventListener('mouseenter', function () { spotlightAt(b); });
+      b.addEventListener('focus', focusPin);
+      b.addEventListener('blur', function () { mapScene.blur(); });
       pinLayer.appendChild(b);
-    });
-    function spotlightAt(el) {
-      var r = mapWrap.getBoundingClientRect(), e = el.getBoundingClientRect();
-      mapWrap.style.setProperty('--mx', (e.left + e.width / 2 - r.left) + 'px');
-      mapWrap.style.setProperty('--my', (e.top + e.height / 2 - r.top) + 'px');
-    }
-    mapWrap.addEventListener('pointermove', function (ev) {
-      var r = mapWrap.getBoundingClientRect();
-      mapWrap.style.setProperty('--mx', (ev.clientX - r.left) + 'px');
-      mapWrap.style.setProperty('--my', (ev.clientY - r.top) + 'px');
-    });
-    mapWrap.addEventListener('pointerleave', function () {
-      mapWrap.style.setProperty('--mx', '-999px');
-      mapWrap.style.setProperty('--my', '-999px');
     });
   }
 
   /* ---------- how we work: services swap the visual ---------- */
   var services = Array.prototype.slice.call(document.querySelectorAll('#serviceItems .service'));
-  var visuals = Array.prototype.slice.call(document.querySelectorAll('.service-visuals img'));
+  var visuals = Array.prototype.slice.call(document.querySelectorAll('#serviceVisuals canvas'));
+  var svcScenes = visuals.map(function (c) {
+    return window.S2LLines ? S2LLines.art(c, { src: c.dataset.src, pitch: 3.4, paperBg: !!c.dataset.paper, manual: true, boost: 1.1 }) : null;
+  });
+  var current = 0, cycleStart = performance.now(), paused = false, CYCLE = 7000;
+  function playVisual(idx) {
+    var sc = svcScenes[idx]; if (!sc) return;
+    var t0 = performance.now();
+    (function tick(t) {
+      sc.reveal = Math.min(1, (t - t0) / 1300);
+      sc.draw();
+      if (sc.reveal < 1) requestAnimationFrame(tick);
+    })(t0);
+  }
   function activate(idx) {
-    services.forEach(function (s, k) { s.classList.toggle('is-active', k === idx); });
+    if (idx !== current) playVisual(idx);
+    current = idx; cycleStart = performance.now();
+    services.forEach(function (s, k) { s.classList.toggle('is-active', k === idx); s.style.setProperty('--p', 0); });
     visuals.forEach(function (v, k) { v.classList.toggle('is-active', k === idx); });
   }
+  var svcGrid = document.querySelector('.service-grid');
+  var svcVisible = false;
+  if (svcGrid) {
+    new IntersectionObserver(function (e) {
+      svcVisible = e[0].isIntersecting;
+      if (svcVisible && !svcGrid.__played) { svcGrid.__played = true; playVisual(0); cycleStart = performance.now(); }
+    }, { threshold: 0.3 }).observe(svcGrid);
+    svcGrid.addEventListener('pointerenter', function () { paused = true; });
+    svcGrid.addEventListener('pointerleave', function () { paused = false; cycleStart = performance.now() - (parseFloat(services[current].style.getPropertyValue('--p')) || 0) * CYCLE; });
+  }
+  (function cycle(t) {
+    if (svcVisible && !paused && !reduced) {
+      var p = Math.min(1, (t - cycleStart) / CYCLE);
+      services[current].style.setProperty('--p', p.toFixed(4));
+      if (p >= 1) activate((current + 1) % services.length);
+    } else if (paused || reduced) {
+      services[current].style.setProperty('--p', 1);
+    }
+    requestAnimationFrame(cycle);
+  })(performance.now());
   services.forEach(function (s, idx) {
     s.addEventListener('mouseenter', function () { if (window.matchMedia('(hover: hover)').matches) activate(idx); });
     s.addEventListener('click', function () { activate(idx); });
@@ -201,6 +228,84 @@
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(idx); }
     });
   });
+
+  /* ---------- live line illustrations: hero + pinned valley scene ---------- */
+  if (window.S2LLines) {
+    var hero = document.getElementById('heroCanvas');
+    if (hero) S2LLines.art(hero, { src: hero.dataset.src, pitch: 4.2, boost: 1.8, align: 'right', hoverTarget: document.querySelector('.hero') });
+
+    var valley = document.getElementById('valleyCanvas');
+    var story = document.getElementById('story');
+    var pin = document.getElementById('storyPin');
+    var steps = Array.prototype.slice.call(document.querySelectorAll('#steps .step'));
+    var tlProgress = document.getElementById('tlProgress');
+    if (valley && story && pin) {
+      var vScene = S2LLines.art(valley, {
+        src: valley.dataset.src, pitch: 4.6, manual: true, boost: 1.1,
+        route: [[0.12, 0.54], [0.35, 0.52], [0.6, 0.5], [0.86, 0.47], [1, 0.45]]
+      });
+      var desktop = window.matchMedia('(min-width: 961px)');
+      var measure = function () {
+        var h = pin.offsetHeight;
+        story.style.setProperty('--pin-h', h + 'px');
+        story.style.setProperty('--pin-top', Math.min(70, window.innerHeight - h - 10) + 'px');
+      };
+      var setProgress = function (reveal, beam) {
+        vScene.reveal = reveal; vScene.beam = beam;
+        var b = Math.max(0, beam);
+        if (tlProgress) tlProgress.style.setProperty('--p', b.toFixed(4));
+        steps.forEach(function (s, k) { s.classList.toggle('on', beam >= 0 && b >= k / steps.length + 0.02); });
+        vScene.draw();
+      };
+      var onScroll = function () {
+        if (!vScene.ready) return;
+        if (reduced) { setProgress(1, 1); return; }
+        var r = story.getBoundingClientRect();
+        if (desktop.matches) {
+          // Before the pin: lines draw in as the picture rises. While pinned: the beam crosses the bridge.
+          var vr = valley.getBoundingClientRect();
+          var reveal = Math.min(1, Math.max(0, (window.innerHeight - vr.top) / (vr.height * 0.9)));
+          var total = story.offsetHeight - pin.offsetHeight;
+          var pinned = Math.min(1, Math.max(0, (-r.top + (parseFloat(getComputedStyle(pin).top) || 0)) / Math.max(1, total)));
+          setProgress(Math.max(reveal, pinned > 0 ? 1 : 0), pinned > 0 ? pinned : -1);
+        } else {
+          var p = Math.min(1, Math.max(0, (window.innerHeight * 0.95 - r.top) / (r.height + window.innerHeight * 0.3)));
+          setProgress(Math.min(1, p * 2), p > 0.45 ? (p - 0.45) / 0.55 : -1);
+        }
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', function () { measure(); onScroll(); });
+      var waitReady = function () { if (vScene.ready) { measure(); onScroll(); } else setTimeout(waitReady, 100); };
+      waitReady();
+    }
+  }
+
+  /* ---------- "What we do": words fill with colour as the section scrolls in ---------- */
+  var fills = document.querySelectorAll('.fill-words');
+  fills.forEach(function (el) {
+    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    var nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (n) {
+      var frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(function (part) {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+        var sp = document.createElement('span'); sp.className = 'w'; sp.textContent = part; frag.appendChild(sp);
+      });
+      n.parentNode.replaceChild(frag, n);
+    });
+  });
+  var fillWords = function () {
+    fills.forEach(function (el) {
+      var words = el.querySelectorAll('.w');
+      var r = el.getBoundingClientRect();
+      var p = reduced ? 1 : Math.min(1, Math.max(0, (window.innerHeight * 0.92 - r.top) / (window.innerHeight * 0.5)));
+      var n = Math.round(p * words.length);
+      words.forEach(function (w, k) { w.classList.toggle('on', k < n); });
+    });
+  };
+  window.addEventListener('scroll', fillWords, { passive: true });
+  fillWords();
 
   /* ---------- packaging form ---------- */
   var form = document.getElementById('packageForm');

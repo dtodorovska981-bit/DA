@@ -28,7 +28,7 @@
 
   <!-- HERO -->
   <section class="hero">
-    <div class="hero-art" aria-hidden="true"><img src="assets/hero-refinery.png" alt=""></div>
+    <div class="hero-art" aria-hidden="true"><canvas class="line-canvas" id="heroCanvas" data-src="assets/hero-refinery.png"></canvas></div>
     <div class="hero-copy">
       <p class="eyebrow">Commercializing the future of energy</p>
       <h1 class="hero-title"><span class="line">Move the</span><span class="line">technology</span><span class="line accent">forward.</span></h1>
@@ -53,21 +53,24 @@
       </div>
       <p class="intro-side reveal">Different technologies stall for different reasons. We build the model around the opportunity in front of us.</p>
     </div>
-    <div class="solution-story">
-      <div class="potential"><span>Potential</span><span class="arrow">→</span><span>Traction</span></div>
-      <div class="journey">
-        <img class="valley" src="assets/valley.png" alt="Illustration of a bridge spanning a mountain valley toward an industrial skyline">
-        <div class="timeline">
-          <div class="tl-end">From research</div>
-          <div class="tl-brand"><img src="assets/logo.svg" alt="Search2light" width="195" height="23"></div>
-          <div class="tl-end">To real-world impact</div>
-        </div>
-        <div class="steps">
-          <article class="step reveal"><span class="num">01</span><h3>Technical proof</h3><p>Validate the science and performance.</p></article>
-          <article class="step reveal"><span class="num">02</span><h3>Pilot</h3><p>De-risk with real-world demonstrations.</p></article>
-          <article class="step reveal"><span class="num">03</span><h3>Customer</h3><p>Prove value with early adopters.</p></article>
-          <article class="step reveal"><span class="num">04</span><h3>Capital</h3><p>Align investors, partners and incentives.</p></article>
-          <article class="step reveal"><span class="num">05</span><h3>Scale</h3><p>Bring to market and create lasting impact.</p></article>
+    <div class="potential" id="potential"><span class="pt-l">Potential</span><span class="arrow">→</span><span class="pt-r">Traction</span></div>
+    <div class="solution-story" id="story">
+      <div class="story-pin" id="storyPin">
+        <div class="journey">
+          <canvas class="line-canvas valley" id="valleyCanvas" data-src="assets/valley.png" role="img" aria-label="Line illustration of a bridge spanning a mountain valley toward an industrial skyline"></canvas>
+          <div class="timeline" id="timeline">
+            <span class="tl-progress" id="tlProgress"></span>
+            <div class="tl-end">From research</div>
+            <div class="tl-brand"><img src="assets/logo.svg" alt="Search2light" width="195" height="23"></div>
+            <div class="tl-end">To real-world impact</div>
+          </div>
+          <div class="steps" id="steps">
+            <article class="step"><span class="num">01</span><h3>Technical proof</h3><p>Validate the science and performance.</p></article>
+            <article class="step"><span class="num">02</span><h3>Pilot</h3><p>De-risk with real-world demonstrations.</p></article>
+            <article class="step"><span class="num">03</span><h3>Customer</h3><p>Prove value with early adopters.</p></article>
+            <article class="step"><span class="num">04</span><h3>Capital</h3><p>Align investors, partners and incentives.</p></article>
+            <article class="step"><span class="num">05</span><h3>Scale</h3><p>Bring to market and create lasting impact.</p></article>
+          </div>
         </div>
       </div>
     </div>
@@ -87,8 +90,8 @@
         <p class="science">The science can be right (very right) but the opportunity can still stall.</p>
         <div class="accordion" id="problemAccordion">
           <details open><summary><span class="idx">01</span><span class="q">The commercial case is unclear.</span><span class="sign"></span></summary><p>We clarify where the value sits, who captures it and what must be true for the opportunity to scale.</p></details>
-          <details><summary><span class="idx">02</span><span class="q">The real-world fit is unresolved.</span><span class="sign"></span></summary><p>We test the technology against real operating conditions, customers and infrastructure so the fit is proven, not assumed.</p></details>
-          <details><summary><span class="idx">03</span><span class="q">The path forward is fragmented.</span><span class="sign"></span></summary><p>We connect the technical, commercial and capital workstreams into one clear plan with the next decision in focus.</p></details>
+          <details><summary><span class="idx">02</span><span class="q">The real-world fit is unresolved.</span><span class="sign"></span></summary><p>We test the proposition against customers, operations and the constraints of energy systems.</p></details>
+          <details><summary><span class="idx">03</span><span class="q">The path forward is fragmented.</span><span class="sign"></span></summary><p>We turn disconnected initiatives into a focused commercialization roadmap.</p></details>
           <details><summary><span class="idx">04</span><span class="q">The right people are not yet at the table.</span><span class="sign"></span></summary><p>We convene operators, funders, customers and technical partners around the same outcome.</p></details>
         </div>
       </div>
@@ -99,11 +102,11 @@
   <section class="what" id="what">
     <div class="what-primary">
       <p class="eyebrow">What we do</p>
-      <h2 class="h2 what-title reveal">Breakthrough technology<br>needs <strong>a clear path</strong> to<br>commercial adoption.</h2>
+      <h2 class="h2 what-title fill-words">Breakthrough technology<br>needs <strong>a clear path</strong> to<br>commercial adoption.</h2>
       <p class="what-copy">Search2light works where breakthrough technology meets the real world. We bring the right people around the opportunity, resolve what is holding it back, and help move it toward adoption.</p>
     </div>
     <div class="what-secondary">
-      <h3 class="reveal">Different starting points with one shared challenge: moving breakthrough technology from promise to real-world traction.</h3>
+      <h3 class="fill-words">Different starting points with one shared challenge: moving breakthrough technology from promise to real-world traction.</h3>
       <a href="#packaging" class="link-cta link-cta-light">Bring us the opportunity <b>→</b></a>
     </div>
   </section>
@@ -144,9 +147,9 @@
       <h2 class="h2 reveal">Different backgrounds<br>with one instinct: get it moving.</h2>
       <p class="team-intro">We combine deep operating experience, a trusted network,<br class="br-lg"> and the flexibility to build around the opportunity in front of us.</p>
       <div class="people">
-        <article class="person reveal"><img src="assets/derek-stoops.png" alt="Portrait of Derek Stoops" loading="lazy"><div><span class="n">01 /</span><h3>Derek Stoops</h3><p>Commercialization, venture execution, market development, partnerships, and company building.</p></div></article>
-        <article class="person reveal"><img src="assets/ivor-john.png" alt="Portrait of Dr. Ivor John" loading="lazy"><div><span class="n">02 /</span><h3>Dr. Ivor John</h3><p>Energy systems, technical and commercial risk, industrial integration, validation, and deployment.</p></div></article>
-        <article class="person reveal"><img src="assets/alan-lloyd.png" alt="Portrait of Dr. Alan Lloyd" loading="lazy"><div><span class="n">03 /</span><h3>Dr. Alan Lloyd</h3><p>Policy, hydrogen, transportation, and the government-to-market interface.</p></div></article>
+        <article class="person"><div class="split" role="img" aria-label="Portrait of Derek Stoops"><img src="assets/derek-stoops.png" alt=""><img src="assets/derek-stoops.png" alt=""></div><div><span class="n">01 /</span><h3>Derek Stoops</h3><p>Commercialization, venture execution, market development, partnerships, and company building.</p></div></article>
+        <article class="person"><div class="split" role="img" aria-label="Portrait of Dr. Ivor John"><img src="assets/ivor-john.png" alt=""><img src="assets/ivor-john.png" alt=""></div><div><span class="n">02 /</span><h3>Dr. Ivor John</h3><p>Energy systems, technical and commercial risk, industrial integration, validation, and deployment.</p></div></article>
+        <article class="person"><div class="split" role="img" aria-label="Portrait of Dr. Alan Lloyd"><img src="assets/alan-lloyd.png" alt=""><img src="assets/alan-lloyd.png" alt=""></div><div><span class="n">03 /</span><h3>Dr. Alan Lloyd</h3><p>Policy, hydrogen, transportation, and the government-to-market interface.</p></div></article>
       </div>
       <p class="team-note">Sometimes that means advisory. Sometimes operating alongside the team. Sometimes fee, equity, or a true strategic partnership.<br class="br-lg"> The model can change but the objective is always the same: get the right people around the table and move the technology forward.</p>
     </div>
@@ -165,8 +168,7 @@
       </div>
     </div>
     <div class="map-wrap" id="mapWrap" aria-label="Partner locations across North America, Europe, Asia and South America">
-      <img class="map-base" src="assets/world-map.svg" alt="">
-      <img class="map-glow" src="assets/world-map.svg" alt="" aria-hidden="true">
+      <canvas class="map-canvas" id="mapCanvas" aria-hidden="true"></canvas>
       <div class="map-pins" id="mapPins"></div>
     </div>
     <div class="regions">
@@ -183,10 +185,10 @@
     <p class="eyebrow">How we work</p>
     <h2 class="h2 reveal">One objective.<br>Different ways in.</h2>
     <div class="service-grid">
-      <figure class="service-visuals" aria-hidden="true">
-        <img src="assets/service-sharpen.png" alt="" class="is-active">
-        <img src="assets/hero-refinery.png" alt="" class="sv-build">
-        <img src="assets/hero-refinery.png" alt="" class="sv-deploy">
+      <figure class="service-visuals" id="serviceVisuals" aria-hidden="true">
+        <canvas class="line-canvas is-active" data-src="assets/service-sharpen.png" data-paper="1"></canvas>
+        <canvas class="line-canvas" data-src="assets/valley.png"></canvas>
+        <canvas class="line-canvas" data-src="assets/hero-refinery.png"></canvas>
       </figure>
       <div class="service-items" id="serviceItems">
         <article class="service is-active" tabindex="0">
@@ -197,7 +199,7 @@
         <article class="service" tabindex="0">
           <p class="kicker">02 — Venture Building</p>
           <h3>Build</h3>
-          <div class="detail"><div><p>Stand up the venture around the technology: the team, the operating model, the capital plan and the partnerships it needs to move.</p><p class="tags">Venture formation · Leadership · Business model · Fundraising · Governance · Go-to-market</p></div></div>
+          <div class="detail"><div><p>Shape the venture around the strongest commercial case, team and path to capital.</p><p class="tags">Venture design · Business model · Team formation · Capital strategy · Partner development</p></div></div>
         </article>
         <article class="service" tabindex="0">
           <p class="kicker">03 — Systems Integration + Deployment</p>
@@ -298,6 +300,8 @@
   </div>
 </main>
 
+<script src="assets/map-lines-data.js"></script>
+<script src="lines.js"></script>
 <script src="main.js"></script>
 </body>
 </html>
