@@ -60,7 +60,7 @@
       revealer.unobserve(e.target);
     });
   }, { threshold: 0.2 });
-  document.querySelectorAll('.reveal, .metrics, .failure-num, .network-count, .potential, .person').forEach(function (el) {
+  document.querySelectorAll('.reveal, .metrics, .failure-num, .network-count, .potential').forEach(function (el) {
     revealer.observe(el);
   });
 
@@ -183,7 +183,7 @@
   var services = Array.prototype.slice.call(document.querySelectorAll('#serviceItems .service'));
   var visuals = Array.prototype.slice.call(document.querySelectorAll('#serviceVisuals canvas'));
   var svcScenes = visuals.map(function (c) {
-    return window.S2LLines ? S2LLines.art(c, { src: c.dataset.src, pitch: 3.4, paperBg: !!c.dataset.paper, manual: true, boost: 1.1 }) : null;
+    return window.S2LLines ? S2LLines.art(c, { src: c.dataset.src, paperBg: !!c.dataset.paper, manual: true, boost: 1.1 }) : null;
   });
   var current = 0, cycleStart = performance.now(), paused = false, CYCLE = 7000;
   function playVisual(idx) {
@@ -232,7 +232,7 @@
   /* ---------- live line illustrations: hero + pinned valley scene ---------- */
   if (window.S2LLines) {
     var hero = document.getElementById('heroCanvas');
-    if (hero) S2LLines.art(hero, { src: hero.dataset.src, pitch: 4.2, boost: 1.8, align: 'right', hoverTarget: document.querySelector('.hero') });
+    if (hero) S2LLines.art(hero, { src: hero.dataset.src, align: 'right', hoverTarget: document.querySelector('.hero') });
 
     var valley = document.getElementById('valleyCanvas');
     var story = document.getElementById('story');
@@ -241,7 +241,7 @@
     var tlProgress = document.getElementById('tlProgress');
     if (valley && story && pin) {
       var vScene = S2LLines.art(valley, {
-        src: valley.dataset.src, pitch: 4.6, manual: true, boost: 1.1,
+        src: valley.dataset.src, manual: true,
         route: [[0.12, 0.54], [0.35, 0.52], [0.6, 0.5], [0.86, 0.47], [1, 0.45]]
       });
       var desktop = window.matchMedia('(min-width: 961px)');

@@ -89,7 +89,7 @@ button, input, textarea { font: inherit; }
 /* ---------- hero ---------- */
 .hero { position: relative; min-height: 905px; padding: 0 var(--gutter); }
 .hero-art {
-  position: absolute; right: 0; top: 56px; width: min(1459px, 76.6vw); aspect-ratio: 1459 / 663;
+  position: absolute; right: 0; top: 56px; width: 76.6vw; aspect-ratio: 1459 / 663;
   pointer-events: auto;
 }
 .line-canvas { display: block; width: 100%; height: 100%; }
@@ -252,18 +252,11 @@ button, input, textarea { font: inherit; }
 .team-intro { font-size: 16px; line-height: 1.55; }
 .people { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding-top: 17px; }
 .person { border-left: 1px solid #d7dad4; }
-.split { position: relative; aspect-ratio: 1; overflow: hidden; }
-.split img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.3s var(--ease), filter .4s; filter: grayscale(.15); }
-.split img:first-child { clip-path: inset(0 0 50% 0); transform: translateY(-52%); }
-.split img:last-child { clip-path: inset(50% 0 0 0); transform: translateY(52%); }
-.person.in .split img { transform: none; }
-.person:hover .split img { filter: none; }
-.people .person:nth-child(2) .split img { transition-delay: .12s; } .people .person:nth-child(3) .split img { transition-delay: .24s; }
+.person > img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
 .person > div { padding: 33px 16px 0; display: flex; flex-direction: column; gap: 17px; }
 .person .n { font-size: 12px; font-weight: 500; letter-spacing: .08em; color: var(--teal); }
 .person h3 { font-size: 26px; font-weight: 500; letter-spacing: -.01em; line-height: 1.25; }
 .person p { color: #414141; }
-
 .team-note { padding-top: 19px; }
 
 /* ---------- partner network ---------- */
@@ -276,7 +269,7 @@ button, input, textarea { font: inherit; }
 .network-count small { font-size: 28px; }
 .network-count > span { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
 
-.map-wrap { position: relative; margin-top: 48px; aspect-ratio: 1837 / 855; overflow: hidden; --mx: -999px; --my: -999px; }
+.map-wrap { position: relative; margin-top: 48px; aspect-ratio: 1837 / 855; --mx: -999px; --my: -999px; }
 .map-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .map-pins { position: absolute; inset: 0; }
 .pin::before { content: ""; position: absolute; inset: 9px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 2px rgba(1,25,25,.9); transition: transform .2s; }

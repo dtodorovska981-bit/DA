@@ -51,11 +51,14 @@
     canvas.__scene = scene;
     scenes.push(scene);
     io.observe(canvas);
-    var t;
-    window.addEventListener('resize', function () {
+    var t, lw = 0, lh = 0;
+    new ResizeObserver(function () {
+      var r = canvas.getBoundingClientRect();
+      if (Math.abs(r.width - lw) < 1 && Math.abs(r.height - lh) < 1) return;
+      lw = r.width; lh = r.height;
       clearTimeout(t);
-      t = setTimeout(function () { scene.layout(); kick(); }, 120);
-    });
+      t = setTimeout(function () { scene.layout(); kick(); }, 80);
+    }).observe(canvas);
   }
 
   function pointerTracker(canvas, target) {
@@ -69,155 +72,124 @@
     return p;
   }
 
-  /* ---------------- engraved art ---------------- */
+  /* ---------------- engraved art ----------------
+     The picture itself is drawn exactly as supplied. Motion is layered on top:
+     rows draw in left to right, lines thicken around the pointer (the picture is
+     re-stamped a little above and below inside a soft spot), and an optional gold
+     beam tints the lines along a route. */
+  function toAlpha(img) {
+    // Opaque picture on paper -> transparent background, so lines can be thickened by overdrawing.
+    var c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+    var x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0);
+    var f = x.getImageData(0, 0, c.width, c.height), d = f.data, P = [248, 247, 240];
+    for (var i = 0; i < d.length; i += 4) {
+      var diff = Math.max(Math.abs(d[i] - P[0]), Math.abs(d[i + 1] - P[1]), Math.abs(d[i + 2] - P[2]));
+      var a = clamp(diff / 70, 0, 1);
+      if (a > 0.02) for (var k = 0; k < 3; k++) d[i + k] = clamp(P[k] + (d[i + k] - P[k]) / a, 0, 255);
+      d[i + 3] = Math.round(a * 255);
+    }
+    x.putImageData(f, 0, 0);
+    return c;
+  }
+
   function art(canvas, opts) {
     opts = opts || {};
-    var pitch = opts.pitch || 4.4;          // CSS px between lines
-    var step = 3;                           // CSS px between samples along a line
-    var boost = opts.boost == null ? 1.3 : opts.boost;
     var S = { visible: false, ready: false, reveal: 0, revealStart: null, beam: -1, manual: !!opts.manual };
-    var src, rows = [], W = 0, H = 0, ctx;
+    var src, W = 0, H = 0, ctx, ox = 0, oy = 0, dw = 0, dh = 0, dirty = true;
     var ptr = pointerTracker(canvas, opts.hoverTarget);
-    var lastDraw = 0;
+    var glow = 0;                                   // eased 0..1 hover strength
+    var tmp = document.createElement('canvas'), tctx = tmp.getContext('2d');
+    var boost = opts.boost == null ? 1 : opts.boost;
 
     S.layout = function () {
       if (!src) return;
       var d = sizeCanvas(canvas); W = d.w; H = d.h; ctx = d.ctx;
-      // Fit the image inside the canvas (contain), anchored per opts.align.
       var scale = Math.min(W / src.width, H / src.height);
-      var dw = src.width * scale, dh = src.height * scale;
-      var ox = opts.align === 'right' ? W - dw : (W - dw) / 2, oy = H - dh;
-      var off = document.createElement('canvas');
-      off.width = Math.max(1, Math.round(W)); off.height = Math.max(1, Math.round(H));
-      var o = off.getContext('2d', { willReadFrequently: true });
-      o.drawImage(src, ox, oy, dw, dh);
-      var data = o.getImageData(0, 0, off.width, off.height).data;
-      var n = Math.ceil(W / step) + 1;
-      rows = [];
-      var count = Math.floor(H / pitch);
-      for (var r = 0; r < count; r++) {
-        var y0 = Math.floor(r * pitch), y1 = Math.min(off.height - 1, Math.floor((r + 1) * pitch));
-        var dark = new Float32Array(n), cls = new Uint8Array(n), any = false;
-        for (var i = 0; i < n; i++) {
-          var x = Math.min(off.width - 1, Math.round(i * step));
-          var a = 0, lum = 0, rr = 0, gg = 0, cnt = 0;
-          for (var y = y0; y <= y1; y++) {
-            var k = (y * off.width + x) * 4;
-            var al = data[k + 3] / 255;
-            var l = (data[k] * 0.3 + data[k + 1] * 0.59 + data[k + 2] * 0.11);
-            if (opts.paperBg) al *= clamp((246 - l) / 150, 0, 1);  // opaque image on paper
-            a += al; if (al > 0.05) { lum += l * al; rr += data[k] * al; gg += data[k + 1] * al; cnt += al; }
-          }
-          var dv = a / (y1 - y0 + 1);
-          dark[i] = clamp(dv * 1.25, 0, 1);
-          if (dark[i] > 0.03) any = true;
-          if (cnt > 0) {
-            var L = lum / cnt;
-            cls[i] = (rr / cnt > gg / cnt + 6) ? 2 : (L < (opts.inkCut || 118) ? 0 : 1);
-          }
-        }
-        // Majority-smooth colour classes so lines keep long clean runs.
-        var sm = new Uint8Array(n);
-        for (i = 0; i < n; i++) {
-          var c0 = 0, c1 = 0, c2 = 0;
-          for (var j = Math.max(0, i - 3); j <= Math.min(n - 1, i + 3); j++) {
-            if (dark[j] < 0.03) continue;
-            if (cls[j] === 0) c0++; else if (cls[j] === 1) c1++; else c2++;
-          }
-          sm[i] = c2 > c0 && c2 > c1 ? 2 : (c1 > c0 ? 1 : 0);
-        }
-        if (any) rows.push({ y: (r + 0.5) * pitch, dark: dark, cls: sm, seed: Math.random() * 6.28, tail: Math.random() });
-      }
-      S.n = n;
-      S.ready = true;
-      draw(performance.now(), true);
+      dw = src.width * scale; dh = src.height * scale;
+      ox = opts.align === 'right' ? W - dw : (W - dw) / 2; oy = (H - dh) / 2;
+      S.ready = true; dirty = true;
+      draw(performance.now());
     };
+    S.onShow = function () { if (S.revealStart == null && !S.manual) S.revealStart = performance.now(); dirty = true; };
 
-    S.replay = function () { S.revealStart = null; S.reveal = 0; kick(); };
-    S.onShow = function () { if (S.revealStart == null && !S.manual) S.revealStart = performance.now(); };
-
-    function routeY(x) {
-      var pts = opts.route; if (!pts) return -1;
-      var fx = x / W;
+    function routeY(fx) {
+      var pts = opts.route;
       for (var i = 1; i < pts.length; i++) {
         if (fx <= pts[i][0]) {
-          var a = pts[i - 1], b = pts[i], t = (fx - a[0]) / (b[0] - a[0]);
-          return (a[1] + (b[1] - a[1]) * t) * H;
+          var a = pts[i - 1], b = pts[i];
+          return a[1] + (b[1] - a[1]) * (fx - a[0]) / (b[0] - a[0]);
         }
       }
-      return pts[pts.length - 1][1] * H;
+      return pts[pts.length - 1][1];
     }
 
-    function draw(t, force) {
+    function draw(t) {
       if (!ctx) return;
-      var interactive = ptr.active || S.beam >= 0;
-      if (!force && !interactive && S.reveal >= 1 && t - lastDraw < 33) return; // idle: ~30fps
-      lastDraw = t;
       if (!S.manual) {
+        var before = S.reveal;
         if (S.revealStart == null) S.reveal = reduced ? 1 : 0;
         else S.reveal = reduced ? 1 : clamp((t - S.revealStart) / (opts.introMs || 1700), 0, 1);
+        if (S.reveal !== before) dirty = true;
       }
+      var target = ptr.active && S.reveal >= 1 ? 1 : 0;
+      if (Math.abs(target - glow) > 0.01) { glow += (target - glow) * 0.14; dirty = true; } else glow = target;
+      if (ptr.active && (ptr.x !== S._px || ptr.y !== S._py)) { S._px = ptr.x; S._py = ptr.y; dirty = true; }
+      if (!dirty) return;
+      dirty = false;
       ctx.clearRect(0, 0, W, H);
-      var rx = W * 0.13, ry = Math.max(70, H * 0.16);
-      var bandX = ((t / 9000) % 1.6 - 0.3) * W;           // ambient sweep
-      var nRows = rows.length, half = pitch * 0.5;
-      var beamX = S.beam >= 0 ? S.beam * W : -1e4;
-      var colors = [INK, TEAL, GOLD, GOLD];
-      for (var r = 0; r < nRows; r++) {
-        var row = rows[r];
-        // Intro: each row draws left->right a little after the previous one.
-        var rp = clamp(S.reveal * 1.6 - (r / nRows) * 0.6, 0, 1);
-        if (rp <= 0) continue;
-        var xmax = ease(rp) * W;
-        var breathe = reduced ? 1 : 1 + 0.05 * Math.sin(t / 1400 + row.seed);
-        var dy = (row.y - ptr.y) / ry;
-        var ry2 = ptr.active ? dy * dy : 99;
-        var prevCls = -1, pts = [];
-        var flush = function (cl) {
-          if (pts.length > 3) {
-            ctx.fillStyle = colors[cl];
-            ctx.beginPath();
-            var m = pts.length / 3;
-            for (var a = 0; a < m; a++) { var px = pts[a * 3], ph = pts[a * 3 + 1]; a ? ctx.lineTo(px, row.y - ph) : ctx.moveTo(px, row.y - ph); }
-            for (a = m - 1; a >= 0; a--) ctx.lineTo(pts[a * 3], row.y + pts[a * 3 + 1]);
-            ctx.closePath(); ctx.fill();
-          }
-          pts = [];
-        };
-        for (var i = 0; i < S.n; i++) {
-          var x = i * step;
-          var d = row.dark[i];
-          if (x > xmax || d < 0.03) { if (pts.length) flush(prevCls); prevCls = -1; continue; }
-          var lift = breathe;
-          if (!reduced) {
-            var bx = (x - bandX - row.y * 0.35) / (W * 0.09);
-            lift += 0.35 * Math.exp(-bx * bx);
-          }
-          if (ptr.active) {
-            var dx = (x - ptr.x) / rx;
-            lift += boost * Math.exp(-(dx * dx + ry2) * 1.6);
-          }
-          var cl = row.cls[i];
-          if (S.beam >= 0 && opts.route) {
-            var ryv = routeY(x);
-            if (Math.abs(row.y - ryv) < pitch * 2.2 && x <= beamX && x > beamX - W * 0.22) {
-              cl = 3; lift += 0.9 * (1 - (beamX - x) / (W * 0.22));
-            }
-          }
-          var h = clamp(d * half * 0.92 * lift, 0.35, half * 0.98);
-          // Lines thin to a point where the reveal front is.
-          if (x > xmax - 40) h *= clamp((xmax - x) / 40, 0.1, 1);
-          if (cl !== prevCls && pts.length) { pts.push(x, h, 0); flush(prevCls); }
-          prevCls = cl;
-          pts.push(x, h, 0);
+      if (S.reveal >= 1) {
+        ctx.drawImage(src, ox, oy, dw, dh);
+      } else if (S.reveal > 0) {
+        // Each row draws in from the left, a little after the row above it.
+        var rowH = 5, n = Math.ceil(dh / rowH), k = src.height / dh;
+        for (var r = 0; r < n; r++) {
+          var f = ease(clamp(S.reveal * 1.6 - (r / n) * 0.6, 0, 1));
+          if (f <= 0) continue;
+          var sy = r * rowH * k, sh = Math.min(rowH * k, src.height - sy);
+          if (sh <= 0) continue;
+          ctx.drawImage(src, 0, sy, src.width * f, sh, ox, oy + r * rowH, dw * f, sh / k);
         }
-        if (pts.length) flush(prevCls);
+      }
+      if (glow > 0.01 && !reduced) {
+        var rx = Math.max(90, W * 0.12), ry = Math.max(70, H * 0.2);
+        var tw = Math.ceil(rx * 2 * DPR), th = Math.ceil(ry * 2 * DPR);
+        if (tmp.width !== tw || tmp.height !== th) { tmp.width = tw; tmp.height = th; }
+        tctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+        tctx.globalCompositeOperation = 'source-over';
+        tctx.clearRect(0, 0, rx * 2, ry * 2);
+        var lx = ox - (ptr.x - rx), ly = oy - (ptr.y - ry), sp = 1.25 * boost;
+        [-sp, sp, -sp * 0.5, sp * 0.5].forEach(function (dy) { tctx.drawImage(src, lx, ly + dy, dw, dh); });
+        tctx.globalCompositeOperation = 'destination-in';
+        tctx.save(); tctx.translate(rx, ry); tctx.scale(rx, ry);
+        var g = tctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+        g.addColorStop(0, 'rgba(0,0,0,' + glow.toFixed(3) + ')');
+        g.addColorStop(0.45, 'rgba(0,0,0,' + (glow * 0.75).toFixed(3) + ')');
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        tctx.fillStyle = g; tctx.fillRect(-1, -1, 2, 2); tctx.restore();
+        ctx.drawImage(tmp, ptr.x - rx, ptr.y - ry, rx * 2, ry * 2);
+      }
+      if (S.beam > 0 && opts.route) {
+        // Gold pulse travelling along the route; only existing lines take the colour.
+        var x1 = ox + dw * S.beam, x0 = Math.max(ox + dw * opts.route[0][0], x1 - dw * 0.24);
+        if (x1 > x0) {
+          ctx.save();
+          ctx.globalCompositeOperation = 'source-atop';
+          var lg = ctx.createLinearGradient(x0, 0, x1, 0);
+          lg.addColorStop(0, 'rgba(198,160,75,0)'); lg.addColorStop(1, 'rgba(198,160,75,1)');
+          ctx.strokeStyle = lg; ctx.lineWidth = Math.max(8, dh * 0.022); ctx.lineCap = 'round';
+          ctx.beginPath();
+          for (var x = x0; x <= x1; x += 6) {
+            var fx = (x - ox) / dw, y = oy + dh * routeY(fx);
+            x === x0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+          }
+          ctx.stroke(); ctx.restore();
+        }
       }
     }
     S.frame = draw;
-    S.draw = function () { draw(performance.now(), true); };
+    S.draw = function () { dirty = true; draw(performance.now()); };
     register(canvas, S);
-    loadImage(opts.src, function (img) { src = img; S.layout(); kick(); });
+    loadImage(opts.src, function (img) { src = opts.paperBg ? toAlpha(img) : img; S.layout(); kick(); });
     return S;
   }
 
