@@ -83,4 +83,31 @@
     });
     viewport.addEventListener('pointercancel', function () { startX = null; });
   }
+
+  /* Scroll reveal: content fades up as it enters the viewport */
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var groups = [
+      '.hero__intro > *', '.glance .kicker', '.tile', '.glance__note', '.brands__title', '.carousel',
+      '.why .kicker', '.why__head > *', '.map-card', '.step',
+      '.services .label', '.services__title', '.service', '.quote__card', '.statement',
+      '.network__content > *', '.network__photos',
+      '.about .label', '.about__lede', '.about__title', '.partner', '.about__base',
+      '.faq__title', '.faq__item', '.cta__photo', '.cta__body > *', '.lockup', '.footer__links'
+    ];
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-in');
+        io.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    groups.forEach(function (sel) {
+      Array.prototype.forEach.call(document.querySelectorAll(sel), function (el, i) {
+        if (el.closest('[aria-hidden="true"]')) return;
+        el.classList.add('reveal');
+        el.style.setProperty('--d', Math.min(i, 4) * 90 + 'ms');
+        io.observe(el);
+      });
+    });
+  }
 })();
