@@ -113,7 +113,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
 }
 .menu.is-open { clip-path: inset(0); visibility: visible; transition: clip-path .7s cubic-bezier(.76, 0, .24, 1), visibility 0s; }
 .menu__inner {
-  max-width: var(--page); min-height: 100%; margin: 0 auto; padding: 150px 96px 64px;
+  max-width: var(--page); min-height: 100%; margin: 0 auto; padding: 200px 96px 64px;
   display: grid; grid-template-columns: 1.4fr 1fr; gap: 64px; align-items: center;
 }
 .menu__links li { overflow: hidden; }
@@ -140,7 +140,11 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
 .sbtn--light { --a: var(--navy); --b: var(--sand); background: var(--sand); border-color: var(--sand); color: var(--navy); }
 .menu-open .menu-toggle span { background: var(--off-white); }
 .menu-open .brand { color: var(--off-white); }
-.menu-open .brand img { filter: brightness(0) invert(1); }
+.menu-open .brand img, .menu-open .header.is-scrolled .brand img { filter: brightness(0) invert(1); width: 68px; height: 68px; }
+.menu-open .brand, .menu-open .header.is-scrolled .brand { gap: 16px; }
+.menu-open .brand span, .menu-open .header.is-scrolled .brand span { font-size: 32px; }
+.menu-open .header__bar, .menu-open .header.is-scrolled .header__bar { height: 176px; }
+.menu-open .menu-toggle { align-self: flex-start; margin-top: 34px; }
 .menu-open .header::before { opacity: 0; }
 .menu-open .header__actions { opacity: 0; visibility: hidden; }
 html.menu-open { overflow: hidden; }
@@ -370,7 +374,7 @@ html.menu-open { overflow: hidden; }
 }
 
 @media (max-width: 1024px) {
-  .menu__inner { grid-template-columns: 1fr; gap: 48px; align-items: start; padding: 140px 48px 56px; }
+  .menu__inner { grid-template-columns: 1fr; gap: 48px; align-items: start; padding: 200px 48px 56px; }
   .menu__aside { justify-self: start; }
   .menu__lead { font-size: 32px; }
   .menu__tag { margin-top: 32px; }
@@ -400,7 +404,12 @@ html.menu-open { overflow: hidden; }
   html { scroll-padding-top: 84px; }
   .header__bar { height: 84px; padding: 0 20px; }
   .header.is-scrolled .header__bar { height: 68px; }
-  .menu__inner { padding: 110px 24px 40px; }
+  .menu__inner { padding: 150px 24px 40px; }
+  .menu-open .brand img, .menu-open .header.is-scrolled .brand img { width: 48px; height: 48px; }
+  .menu-open .brand span, .menu-open .header.is-scrolled .brand span { font-size: 21px; }
+  .menu-open .brand, .menu-open .header.is-scrolled .brand { gap: 10px; }
+  .menu-open .header__bar, .menu-open .header.is-scrolled .header__bar { height: 130px; }
+  .menu-open .menu-toggle { margin-top: 22px; }
   .brand { gap: 6px; }
   .brand img { width: 32px; height: 32px; }
   .brand span { font-size: 16px; }
