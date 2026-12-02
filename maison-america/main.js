@@ -134,15 +134,15 @@
     // North American cities (the last three) arrive after the routes have crossed.
     Array.prototype.forEach.call(map.querySelectorAll('.map__pin, .map__dot, .map__city'), function (el) {
       var i = +el.style.getPropertyValue('--i');
-      if (i >= 3) el.style.setProperty('--t', (2.9 + (i - 3) * 0.14) + 's');
+      if (i >= 3) el.style.setProperty('--t', (1.25 + (i - 3) * 0.07) + 's');
     });
     map.classList.add('is-armed');
     var mapIO = new IntersectionObserver(function (entries) {
       if (!entries[0].isIntersecting) return;
       map.classList.add('is-live');
-      setTimeout(function () { map.classList.add('is-done'); }, 4200);
+      setTimeout(function () { map.classList.add('is-done'); }, 2000);
       mapIO.disconnect();
-    }, { threshold: 0.35 });
+    }, { threshold: 0.12 });
     mapIO.observe(map);
   }
 
