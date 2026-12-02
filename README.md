@@ -20,6 +20,8 @@ Static site for dnaproplans.com, served by the Cloudflare Worker `throbbing-king
   `sba-business-plan-services.html` – one page per service
 - `franchise-business-plan-services.html`, `investment-fund-pitch-deck-services.html`,
   `market-research-services.html`, `franchise-pitch-deck-services.html` – buyer-focused service pages
+- `ready-to-raise.html` and one page per issue – the Ready to Raise newsletter. To publish an issue, add an
+  entry to `ISSUES` in `tools/build.py` (newest first) and run the build.
 - `case-studies.html`, `case-study-haraz.html`, `case-study-custel.html` – client work
 - `contact.html` – inquiry form (Pipefy) and optional booking (Calendly)
 - `thank-you.html` – inquiry confirmation, not indexed

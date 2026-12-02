@@ -9,7 +9,7 @@ import re, sys, pathlib, json
 
 OUT = pathlib.Path(sys.argv[1])
 SITE = "https://dnaproplans.com"
-BUILD = "2026-11-30.1"  # shown in <meta name="dna-build"> and /version.txt; change on every release
+BUILD = "2026-12-02.1"  # shown in <meta name="dna-build"> and /version.txt; change on every release
 CAL = "https://calendly.com/draganatodorovskajaneva/30min"
 FORM = "https://app.pipefy.com/public/form/WjXLnOMX"
 GA_ID = "G-HCBH87S9EE"  # Google tag in the shared head; analytics cookies only after the visitor accepts
@@ -90,6 +90,7 @@ def nav(current=""):
         <a href="case-studies.html"{cur('cases')}>Work</a>
         <a href="index.html#approach">Approach</a>
         <a href="index.html#founder">Founder</a>
+        <a href="ready-to-raise.html"{cur('news')}>Newsletter</a>
         <a href="index.html#faq">FAQ</a>
         <a class="nav__only-menu" href="contact.html#book" data-cta="book_call" data-loc="menu">Book a call</a>
       </nav>
@@ -113,6 +114,7 @@ def footer(note=""):
       <nav class="footer__links" aria-label="Footer">
         <a href="services.html">Services</a>
         <a href="case-studies.html">Work</a>
+        <a href="ready-to-raise.html">Newsletter</a>
         <a href="contact.html" data-cta="request_quote" data-loc="footer">Request a quote</a>
         <a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a>
         <a href="privacy.html">Privacy</a>
@@ -1085,6 +1087,105 @@ topic_page(
     "Franchise Pitch Deck and Sales Deck Design | DNA Pro Plans",
     "Franchise sales decks for recruiting franchisees and landlord presentations for new sites. Explore the Haraz Coffee House deck and request a quote.",
     "franchise_deck")
+
+# ------------------------------------------------------------------ NEWSLETTER: READY TO RAISE
+# To publish an issue: add a dict to ISSUES (newest first) and run the build.
+ISSUES = [
+    dict(
+        n=1, file="startup-budget-what-10000-really-costs.html", date="2026-12-02", date_text="2 December 2026", read="5 min read",
+        h1="What $10,000 really costs you: how to budget the money you put into a startup",
+        title="How to Budget $10,000 for a Startup | Ready to Raise",
+        desc="How much of your own money should you put into a startup? Three ways to measure $10,000, five budgeting rules and what lenders and investors ask for first.",
+        teaser="$10,000 is never just $10,000. Three ways to measure the money you put into a startup, and five rules for spending it in the right order.",
+        body="""
+        <p>A professor of mine once said that $10,000 is never just $10,000. If it took you five years of work to save it, putting it into a new business means something very different than if you earned it in a few months.</p>
+        <p>I have thought about that sentence many times since, because the same rule applies to how much you have right now. If you have $100,000 saved and put $10,000 into your startup, you are risking 10% of your cushion. If you have $12,000 and put in $10,000, you are risking more than 80% of everything you own. Same amount, completely different decision.</p>
+        <h2>Three ways to measure the money you invest in your business</h2>
+        <p><strong>Time.</strong> How long did it take you to earn it? That tells you how long it would take to earn it back if the business doesn’t work.</p>
+        <p><strong>Share.</strong> What part of your savings does it represent? That decides how much risk you can actually carry, and how calm you will be when things take longer than planned. They usually do.</p>
+        <p><strong>Runway.</strong> How many months does it keep the business alive? $10,000 can mean twelve months for a lean service business and six weeks for a product company with stock and staff.</p>
+        <h2>Why startup budgeting matters more today</h2>
+        <p>Starting a business has never been easier to begin and never been harder to fund. Tools are cheaper and faster, so anyone can launch something in a weekend. That also means investors and lenders see more ideas than ever, and they expect more proof before they say yes.</p>
+        <p>Founders feel this pressure in their budget. They need a <a href="business-plan-services.html">business plan</a>, a <a href="financial-modeling-services.html">financial model</a>, <a href="market-research-services.html">market research</a>, a competitor analysis, a <a href="pitch-deck-services.html">pitch deck</a>, an investor teaser, a brand, brand guidelines, a website and materials for lenders and partners. Ten things, often bought from ten different people, at ten different prices, with ten different versions of the story.</p>
+        <h2>How to budget your startup money: five rules</h2>
+        <ol>
+          <li><strong>Know your loss limit before you spend.</strong> Decide the amount you could lose without changing your life. That number is your real budget, whatever the total you have saved.</li>
+          <li><strong>Spend in stages.</strong> Tie each payment to a milestone: validate the idea, prove the numbers, then build the brand and raise. Each stage should earn you the right to spend on the next.</li>
+          <li><strong>Pay first for what unlocks money.</strong> A business plan and financial model are what banks and investors ask for first. A beautiful logo without the numbers behind it won’t open a door.</li>
+          <li><strong>Keep a buffer.</strong> Plans slip. Openings get delayed and equipment costs more. Leave room in the budget for the months you didn’t plan for.</li>
+          <li><strong>Avoid paying twice.</strong> The most expensive mistake I see is rework. The deck doesn’t match the plan, the model uses a different price, the website tells another story, and someone has to redo it all before the investor meeting.</li>
+        </ol>
+        <h2>Ten things, one expert</h2>
+        <p>This is why I built my work around one client group and the full range of what they need. I cover strategy, finance and design, with a system of trusted partners behind me. The research shapes the plan, the plan drives the numbers and the numbers lead the deck, the brand and the website.</p>
+        <p>For the founder, that means explaining the business once, every piece telling the same story, and a far better price than hiring ten different people. When your $10,000 represents years of work or most of your savings, that difference matters.</p>
+        <h2>Five questions to ask before you spend your first dollar</h2>
+        <ol>
+          <li>How long did this money take me to earn?</li>
+          <li>What share of my savings is it?</li>
+          <li>How many months of runway does it buy?</li>
+          <li>What is the first thing a lender or investor will ask me for?</li>
+          <li>Who will make sure every document tells the same story?</li>
+        </ol>
+        <p><em>Next issue: the questions investors ask in every first meeting, and how to have the answers ready.</em></p>
+        <p>See <a href="services.html">what each service includes</a> and <a href="case-studies.html">examples of plans, models and decks</a>.</p>
+        <p>Dragana</p>"""),
+]
+
+for it in ISSUES:
+    ld_article = {"@context": "https://schema.org", "@type": "Article", "headline": it["h1"], "description": it["desc"],
+                  "datePublished": it["date"], "dateModified": it["date"], "image": f"{SITE}/images/og.png",
+                  "mainEntityOfPage": f"{SITE}/{clean(it['file'])}",
+                  "author": {"@type": "Person", "name": "Dragana Todorovska Janeva", "url": LINKEDIN_FOUNDER},
+                  "publisher": {"@type": "Organization", "name": "DNA Pro Plans", "url": SITE + "/"},
+                  "isPartOf": {"@type": "Periodical", "name": "Ready to Raise", "url": f"{SITE}/ready-to-raise"}}
+    page(it["file"], it["title"], it["desc"], f"""  <main id="main">
+    <article class="wrap">
+      <div class="prose post inlinks">
+        <p class="eyebrow"><a href="ready-to-raise.html">Ready to Raise</a> · Issue {it['n']}</p>
+        <h1 class="h1">{it['h1']}</h1>
+        <p class="post__meta">By <a href="index.html#founder">Dragana Todorovska Janeva</a> · <time datetime="{it['date']}">{it['date_text']}</time> · {it['read']}</p>{it['body']}
+      </div>
+    </article>
+
+    <section class="cta-plain">
+      <div class="wrap">
+        <h2 class="lines"><span class="line"><span>Raising or borrowing soon?</span></span></h2>
+        <p data-reveal style="--d:2">Tell us who has to say yes and by when. We reply with what they need to see and a quote.</p>
+        <div data-reveal style="--d:3">{quote_cta("newsletter_issue", dark=True)}</div>
+      </div>
+    </section>
+  </main>
+""", current="news", extra='\n  <script type="application/ld+json">' + json.dumps(ld_article, ensure_ascii=False) + "</script>")
+
+issue_cards = "".join(f"""
+        <article class="issue" data-reveal>
+          <p class="eyebrow">Issue {it['n']} · <time datetime="{it['date']}">{it['date_text']}</time></p>
+          <h2><a href="{it['file']}">{it['h1']}</a></h2>
+          <p>{it['teaser']}</p>
+          <a class="ulink" href="{it['file']}">Read issue {it['n']}</a>
+        </article>""" for it in ISSUES)
+page("ready-to-raise.html", "Ready to Raise: Fundraising Newsletter for Founders | DNA Pro Plans",
+     "Ready to Raise is a newsletter for founders preparing to raise capital or borrow: budgeting, business plans, financial models, pitch decks and investor questions.",
+     f"""  <main id="main">
+    <section class="page-head">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal="fade">Newsletter</p>
+        <h1 class="h1" data-reveal style="--d:1">Ready to Raise</h1>
+        <p class="lead" data-reveal style="--d:3">Short, practical notes for founders preparing to raise capital or borrow: what to budget, what lenders and investors ask for, and how to keep the plan, the numbers and the deck telling one story. Written by Dragana Todorovska Janeva.</p>
+        <p class="lead inlinks" data-reveal style="--d:4">New issues are announced on <a href="{LINKEDIN_FOUNDER}" target="_blank" rel="noopener">LinkedIn</a>.</p>
+      </div>
+    </section>
+    <section class="wrap issues">{issue_cards}
+    </section>
+    <section class="cta-plain">
+      <div class="wrap">
+        <h2 class="lines"><span class="line"><span>Raising or borrowing soon?</span></span></h2>
+        <p data-reveal style="--d:2">Tell us who has to say yes and by when. We reply with what they need to see and a quote.</p>
+        <div data-reveal style="--d:3">{quote_cta("newsletter", dark=True)}</div>
+      </div>
+    </section>
+  </main>
+""", current="news")
 
 # ------------------------------------------------------------------ CONTACT
 page("contact.html", "Request a Project Quote | DNA Pro Plans",
