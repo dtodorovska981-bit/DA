@@ -13,7 +13,7 @@
   <link rel="icon" href="assets/logo-symbol.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Inter:wght@400;500&family=Jost&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -24,7 +24,7 @@
     <div class="header__bar">
       <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
       <a class="brand" href="#top" aria-label="Maison America home">
-        <img src="assets/logo-symbol.svg" width="40" height="40" alt="">
+        <img src="assets/logo-symbol.svg" width="46" height="46" alt="">
         <span>MAISON AMERICA</span>
       </a>
       <div class="header__actions">
@@ -35,8 +35,8 @@
     <nav class="menu" id="menu" aria-label="Main" aria-hidden="true">
       <div class="menu__inner">
         <ol class="menu__links">
-          <li><a href="#glance"><span>01</span>At a Glance</a></li>
-          <li><a href="#brands"><span>02</span>Brand Formats</a></li>
+          <li><a href="#brands"><span>01</span>Brand Formats</a></li>
+          <li><a href="#glance"><span>02</span>At a Glance</a></li>
           <li><a href="#why"><span>03</span>Why Maison America</a></li>
           <li><a href="#expertise"><span>04</span>Our Expertise</a></li>
           <li><a href="#network"><span>05</span>Our Network</a></li>
@@ -44,7 +44,7 @@
           <li><a href="#faq"><span>07</span>FAQ</a></li>
         </ol>
         <div class="menu__aside">
-          <img src="assets/edge-light.svg" width="38" alt="">
+          <img src="assets/logo-symbol-light.svg" width="44" height="44" alt="">
           <p class="menu__lead">Ready for North America?</p>
           <p class="menu__text">Tell us about your brand and where you stand today. We will tell you, candidly, what it would take.</p>
           <a class="sbtn sbtn--light" href="#contact"><span class="sbtn__stripe" aria-hidden="true"></span><span class="sbtn__body">Schedule a Call <span class="sbtn__arrow" aria-hidden="true">→</span></span></a>
@@ -74,6 +74,79 @@
       </div>
     </section>
 
+    <!-- STATEMENT -->
+    <section class="section manifesto">
+      <div class="inner">
+        <img class="manifesto__mark" src="assets/icons/parasol-84.svg" width="84" height="84" alt="">
+        <h2 class="manifesto__quote">Great hospitality brands are built on <em>a point of view</em> and <em>an obsession with the guest</em>.</h2>
+        <p class="manifesto__sub">We help yours cross the Atlantic with all of it intact.</p>
+        <div class="pledge">
+          <div class="pledge__col">
+            <img src="assets/icons/parasol-120.svg" width="120" height="120" alt="" loading="lazy">
+            <div class="pledge__body">
+              <h3 class="pledge__kicker">You keep</h3>
+              <ul class="pledge__list"><li>The brand</li><li>Every signature</li></ul>
+            </div>
+          </div>
+          <div class="pledge__col">
+            <img src="assets/icons/crossing-120.svg" width="120" height="120" alt="" loading="lazy">
+            <div class="pledge__body">
+              <h3 class="pledge__kicker">We bring</h3>
+              <ul class="pledge__list"><li>The market</li><li>The operators</li><li>The discipline</li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BRAND FORMATS -->
+    <section class="section formats" id="brands">
+      <div class="inner">
+        <div class="formats__head">
+          <h2 class="formats__title">Discover our European food franchise brands</h2>
+          <a class="formats__link" href="#contact">Explore the formats&nbsp;&nbsp; ⟶</a>
+        </div>
+        <ul class="formats__grid">
+          <li><a class="ftile" href="#contact">
+            <img class="ftile__photo" src="assets/card-bakery.webp" alt="" loading="lazy">
+            <img class="ftile__icon" src="assets/icons/format-bakery.svg" alt="" loading="lazy">
+            <h3 class="ftile__name">Bakery</h3>
+            <span class="ftile__more">Explore&nbsp; ⟶</span>
+          </a></li>
+          <li><a class="ftile" href="#contact">
+            <img class="ftile__photo" src="assets/card-coffee.webp" alt="" loading="lazy">
+            <img class="ftile__icon" src="assets/icons/format-coffee.svg" alt="" loading="lazy">
+            <h3 class="ftile__name">Coffee</h3>
+            <span class="ftile__more">Explore&nbsp; ⟶</span>
+          </a></li>
+          <li><a class="ftile" href="#contact">
+            <img class="ftile__photo" src="assets/card-patisserie.webp" alt="" loading="lazy">
+            <img class="ftile__icon" src="assets/icons/format-patisserie.svg" alt="" loading="lazy">
+            <h3 class="ftile__name">Patisserie</h3>
+            <span class="ftile__more">Explore&nbsp; ⟶</span>
+          </a></li>
+          <li><a class="ftile" href="#contact">
+            <img class="ftile__photo" src="assets/card-gelato.webp" alt="" loading="lazy">
+            <img class="ftile__icon" src="assets/icons/format-gelato.svg" alt="" loading="lazy">
+            <h3 class="ftile__name">Gelato</h3>
+            <span class="ftile__more">Explore&nbsp; ⟶</span>
+          </a></li>
+          <li><a class="ftile" href="#contact">
+            <img class="ftile__photo" src="assets/card-tapas.webp" alt="" loading="lazy">
+            <img class="ftile__icon" src="assets/icons/format-tapas.svg" alt="" loading="lazy">
+            <h3 class="ftile__name">Tapas</h3>
+            <span class="ftile__more">Explore&nbsp; ⟶</span>
+          </a></li>
+          <li><a class="ftile" href="#contact">
+            <img class="ftile__photo" src="assets/card-brasserie.webp" alt="" loading="lazy">
+            <img class="ftile__icon" src="assets/icons/format-brasserie.svg" alt="" loading="lazy">
+            <h3 class="ftile__name">Brasserie</h3>
+            <span class="ftile__more">Explore&nbsp; ⟶</span>
+          </a></li>
+        </ul>
+      </div>
+    </section>
+
     <!-- AT A GLANCE -->
     <section class="section glance" id="glance">
       <div class="inner">
@@ -99,30 +172,10 @@
       </div>
     </section>
 
-    <!-- BRAND FORMATS -->
-    <section class="section brands" id="brands">
-      <h2 class="brands__title">Discover our <span>European food franchise brands</span></h2>
-      <div class="carousel" role="group" aria-roledescription="carousel" aria-label="Brand formats" tabindex="0">
-        <div class="carousel__viewport">
-          <ul class="carousel__track">
-            <li class="card"><img src="assets/card-bakery.webp" alt="" loading="lazy"><p class="card__num">01</p><h3 class="card__name">Bakery</h3></li>
-            <li class="card"><img src="assets/card-coffee.webp" alt="" loading="lazy"><p class="card__num">02</p><h3 class="card__name">Coffee</h3></li>
-            <li class="card"><img src="assets/card-patisserie.webp" alt="" loading="lazy"><p class="card__num">03</p><h3 class="card__name">Patisserie</h3></li>
-            <li class="card"><img src="assets/card-gelato.webp" alt="" loading="lazy"><p class="card__num">04</p><h3 class="card__name">Gelato</h3></li>
-            <li class="card"><img src="assets/card-tapas.webp" alt="" loading="lazy"><p class="card__num">05</p><h3 class="card__name">Tapas</h3></li>
-            <li class="card"><img src="assets/card-brasserie.webp" alt="" loading="lazy"><p class="card__num">06</p><h3 class="card__name">Brasserie</h3></li>
-          </ul>
-        </div>
-        <div class="carousel__nav">
-          <button class="carousel__next" type="button" aria-label="Next brand format"><img src="assets/next.svg" width="64" height="64" alt=""><span aria-hidden="true">→</span></button>
-        </div>
-      </div>
-    </section>
-
     <!-- WHY MAISON AMERICA -->
     <section class="section why" id="why">
       <div class="inner">
-        <p class="kicker"><img src="assets/edge-1.svg" width="34" alt="">Why Maison America</p>
+        <p class="kicker kicker--icon"><img src="assets/icons/crossing-32.svg" width="32" height="32" alt="">Why Maison America</p>
         <div class="why__head">
           <h2 class="why__title">Going alone takes years. <em>With us, it takes waves.</em></h2>
           <p class="why__lede">Our partners have spent 20+ years growing franchise systems. We bring that playbook to your brand, so your North American growth starts at speed.</p>
@@ -197,17 +250,17 @@
             <img class="map__route" src="assets/map/route-milan-miami.svg" alt="" loading="lazy" style="--i:1;left:28.0110%;top:38.1153%;width:52.8060%;height:44.7967%">
             <img class="map__route" src="assets/map/route-lisbon-toronto.svg" alt="" loading="lazy" style="--i:2;left:28.4860%;top:37.6031%;width:41.5430%;height:24.9507%">
             <img class="map__dot" src="assets/map/city.svg" alt="" loading="lazy" style="--i:0;left:76.3540%;top:43.9838%;width:0.6510%;height:1.5625%">
-            <img class="map__pin" src="assets/map/pin-0.svg" alt="" loading="lazy" style="--i:0;left:74.9218%;top:37.1090%;width:3.5156%;height:8.4375%">
+            <img class="map__pin" src="assets/map/pin.svg" alt="" loading="lazy" style="--i:0;left:74.9218%;top:37.1090%;width:3.5156%;height:8.4375%">
             <img class="map__dot" src="assets/map/city.svg" alt="" loading="lazy" style="--i:1;left:80.3774%;top:50.0632%;width:0.6510%;height:1.5625%">
-            <img class="map__pin" src="assets/map/pin-1.svg" alt="" loading="lazy" style="--i:1;left:78.9452%;top:43.1884%;width:3.5156%;height:8.4375%">
+            <img class="map__pin" src="assets/map/pin.svg" alt="" loading="lazy" style="--i:1;left:78.9452%;top:43.1884%;width:3.5156%;height:8.4375%">
             <img class="map__dot" src="assets/map/city.svg" alt="" loading="lazy" style="--i:2;left:69.5895%;top:61.5000%;width:0.6510%;height:1.5625%">
-            <img class="map__pin" src="assets/map/pin-2.svg" alt="" loading="lazy" style="--i:2;left:68.1573%;top:54.6251%;width:3.5156%;height:8.4375%">
+            <img class="map__pin" src="assets/map/pin.svg" alt="" loading="lazy" style="--i:2;left:68.1573%;top:54.6251%;width:3.5156%;height:8.4375%">
             <img class="map__dot" src="assets/map/city.svg" alt="" loading="lazy" style="--i:3;left:27.7992%;top:81.8593%;width:0.6510%;height:1.5625%">
-            <img class="map__pin" src="assets/map/pin-3.svg" alt="" loading="lazy" style="--i:3;left:26.3669%;top:74.9845%;width:3.5156%;height:8.4375%">
+            <img class="map__pin" src="assets/map/pin.svg" alt="" loading="lazy" style="--i:3;left:26.3669%;top:74.9845%;width:3.5156%;height:8.4375%">
             <img class="map__dot" src="assets/map/city.svg" alt="" loading="lazy" style="--i:4;left:31.4387%;top:58.2038%;width:0.6510%;height:1.5625%">
-            <img class="map__pin" src="assets/map/pin-4.svg" alt="" loading="lazy" style="--i:4;left:30.0065%;top:51.3290%;width:3.5156%;height:8.4375%">
+            <img class="map__pin" src="assets/map/pin.svg" alt="" loading="lazy" style="--i:4;left:30.0065%;top:51.3290%;width:3.5156%;height:8.4375%">
             <img class="map__dot" src="assets/map/city.svg" alt="" loading="lazy" style="--i:5;left:28.2750%;top:53.2025%;width:0.6510%;height:1.5625%">
-            <img class="map__pin" src="assets/map/pin-5.svg" alt="" loading="lazy" style="--i:5;left:26.8427%;top:46.3277%;width:3.5156%;height:8.4375%">
+            <img class="map__pin" src="assets/map/pin.svg" alt="" loading="lazy" style="--i:5;left:26.8427%;top:46.3277%;width:3.5156%;height:8.4375%">
             <span class="map__city" style="--i:0;left:77.5202%;top:42.8051%">PARIS</span>
             <span class="map__city" style="--i:1;left:81.5435%;top:50.4464%">MILAN</span>
             <span class="map__city" style="--i:2;left:70.7556%;top:60.3213%">LISBON</span>
@@ -220,22 +273,22 @@
         </div>
         <ol class="steps">
           <li class="step">
-            <p class="step__num" aria-hidden="true">01</p>
+            <p class="step__num" aria-hidden="true">01<img src="assets/icons/step-parasol.svg" width="46" height="46" alt="" loading="lazy"></p>
             <h3 class="step__title">You keep the brand</h3>
             <p class="step__text">Recipes, standards, approvals, fees and territories stay yours.</p>
           </li>
           <li class="step">
-            <p class="step__num" aria-hidden="true">02</p>
+            <p class="step__num" aria-hidden="true">02<img src="assets/icons/step-opening.svg" width="46" height="46" alt="" loading="lazy"></p>
             <h3 class="step__title">We build the offer</h3>
             <p class="step__text">Master franchise, area development or unit franchising, set up with your counsel.</p>
           </li>
           <li class="step">
-            <p class="step__num" aria-hidden="true">03</p>
+            <p class="step__num" aria-hidden="true">03<img src="assets/icons/step-tapas.svg" width="46" height="46" alt="" loading="lazy"></p>
             <h3 class="step__title">We bring the partners</h3>
             <p class="step__text">Operators, investors and landlords, scored before any introduction.</p>
           </li>
           <li class="step">
-            <p class="step__num" aria-hidden="true">04</p>
+            <p class="step__num" aria-hidden="true">04<img src="assets/icons/step-crossing.svg" width="46" height="46" alt="" loading="lazy"></p>
             <h3 class="step__title">We launch in waves</h3>
             <p class="step__text">Each territory opens once the previous one proves its numbers.</p>
           </li>
@@ -246,7 +299,7 @@
     <!-- EXPERTISE & SERVICES -->
     <section class="section services" id="expertise">
       <div class="inner">
-        <p class="label"><img src="assets/edge.svg" width="31.2" alt="">Franchise expansion services for European food brands</p>
+        <p class="label"><img src="assets/icons/opening-32.svg" width="32" height="32" alt="">Franchise expansion services for European food brands</p>
         <h2 class="services__title h-45">From first market to national scale.</h2>
         <div class="services__grid">
           <article class="service">
@@ -279,11 +332,11 @@
         <div class="quote__card">
           <img src="assets/quote-photo.webp" alt="" loading="lazy">
           <div class="statement">
-            <p class="kicker"><img src="assets/edge-light.svg" width="38" alt="">Your Brand</p>
+            <p class="kicker"><img src="assets/icons/brasserie-32-light.svg" width="32" height="32" alt="">Your Brand</p>
             <p>You keep the brand and every signature.</p>
           </div>
           <div class="statement">
-            <p class="kicker"><img src="assets/logo-symbol-light.svg" width="34" height="34" alt="">Maison America</p>
+            <p class="kicker kicker--brand"><img src="assets/logo-symbol-light.svg" width="34" height="34" alt="">Maison America</p>
             <p>We bring the market, the operators and the discipline.</p>
           </div>
         </div>
@@ -294,7 +347,7 @@
     <section class="section section--sand network" id="network">
       <div class="inner">
         <div class="network__content">
-          <p class="label"><img src="assets/edge-3.svg" width="31.2" alt="">A North American network of operators and partners</p>
+          <p class="label"><img src="assets/icons/tapas-32.svg" width="32" height="32" alt="">A North American network of operators and partners</p>
           <h2 class="network__title">The right expansion depends on the right local relationships.</h2>
           <p class="network__text">Franchisees and multi-unit operators, investors and family offices, real estate and developers, suppliers, and legal, tax and regulatory advisors, introduced at the right stage.</p>
         </div>
@@ -308,23 +361,27 @@
     <!-- ABOUT US -->
     <section class="section about" id="about">
       <div class="inner">
-        <p class="label"><img src="assets/edge.svg" width="31.2" alt="">Franchise development leadership</p>
+        <p class="label"><img src="assets/icons/parasol-32.svg" width="32" height="32" alt="">Franchise development leadership</p>
         <p class="about__lede">Maison America is led by senior franchise development executives who have held roles such as chief development officer and vice president of franchise sales and development at food franchise brands. Our franchise partners bring around 20 years or more of experience each, and between them have led international expansion and drafted franchise disclosure documents and agreements. Two hold the Certified Franchise Executive credential. We work alongside your franchise counsel, and we commit to a rigorous process and defined activity, never to promised signatures.</p>
         <h2 class="about__title h-45">Partners with the experience your expansion needs.</h2>
         <div class="partners">
           <article class="partner">
+            <img src="assets/icons/crossing-44.svg" width="44" height="44" alt="" loading="lazy">
             <h3>Global franchise growth.</h3>
             <p>20+ years leading franchise sales and development across bakery, coffee and restaurant brands, including expansion across more than 20 countries.</p>
           </article>
           <article class="partner">
+            <img src="assets/icons/brasserie-44.svg" width="44" height="44" alt="" loading="lazy">
             <h3>Platform and portfolio leadership.</h3>
             <p>25+ years as a franchise development and platform growth executive, including chief development officer roles at food franchise brands and work for brands owned by international sponsors.</p>
           </article>
           <article class="partner">
+            <img src="assets/icons/coffee-44.svg" width="44" height="44" alt="" loading="lazy">
             <h3>Origination and closing.</h3>
             <p>20+ years closing multi-unit and area development agreements, including a company’s first international area development agreement, in Asia, with top-performer recognition three years running.</p>
           </article>
           <article class="partner">
+            <img src="assets/icons/opening-44.svg" width="44" height="44" alt="" loading="lazy">
             <h3>Real estate and market planning.</h3>
             <p>About 20 years in site selection, lease strategy and market planning across restaurant brands, including a four-brand portfolio of 350+ restaurants.</p>
           </article>
@@ -363,7 +420,7 @@
       <div class="inner">
         <div class="cta__photo"><img src="assets/terrace.webp" alt="" loading="lazy"></div>
         <div class="cta__body">
-          <img src="assets/edge.svg" width="46" alt="">
+          <img src="assets/icons/coffee-52.svg" width="52" height="52" alt="">
           <h2 class="cta__title">Ready for North America?</h2>
           <p class="cta__text">Tell us about your brand, your ambition for North America and where you stand today. We will tell you, candidly, what it would take.</p>
           <form class="form" name="maison-america-inquiry" method="POST" data-netlify="true" netlify-honeypot="website">

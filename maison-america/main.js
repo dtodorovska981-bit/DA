@@ -26,101 +26,6 @@
 
   var reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* Brand formats carousel: drifts continuously, loops forever; the arrow jumps one card ahead */
-  var carousel = document.querySelector('.carousel');
-  if (carousel) {
-    var viewport = carousel.querySelector('.carousel__viewport');
-    var track = carousel.querySelector('.carousel__track');
-    var originals = Array.prototype.slice.call(track.children);
-    var count = originals.length;
-    var SPEED = 28;            // px per second of idle drift
-    var offset = 0;            // px travelled within one full set
-    var jump = null;           // active arrow / swipe tween
-    var paused = false, visible = true, dragging = false, last = 0;
-
-    function clone(card) {
-      var c = card.cloneNode(true);
-      c.setAttribute('aria-hidden', 'true');
-      return c;
-    }
-    // One full set before (so the previous card peeks in on the left) and one after.
-    originals.forEach(function (card) { track.appendChild(clone(card)); });
-    originals.slice().reverse().forEach(function (card) { track.insertBefore(clone(card), track.firstChild); });
-
-    function step() {
-      return originals[0].getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0);
-    }
-    var stepW = step();
-    function render() {
-      var span = count * stepW;
-      offset = ((offset % span) + span) % span;
-      track.style.transform = 'translate3d(' + (-(span + offset)) + 'px,0,0)';
-    }
-    function go(dir) {
-      // Land on the next card boundary in that direction.
-      var pos = offset + (jump ? jump.remaining : 0);
-      var target = dir > 0 ? (Math.floor(pos / stepW + 0.02) + 1) * stepW : (Math.ceil(pos / stepW - 0.02) - 1) * stepW;
-      jump = { remaining: target - offset, total: target - offset, t: 0 };
-    }
-    function frame(now) {
-      var dt = Math.min((now - last) / 1000, 0.1);
-      last = now;
-      if (jump) {
-        jump.t = Math.min(jump.t + dt / 0.7, 1);
-        var eased = 1 - Math.pow(1 - jump.t, 3);
-        var done = jump.total * eased;
-        offset += done - (jump.total - jump.remaining);
-        jump.remaining = jump.total - done;
-        if (jump.t >= 1) jump = null;
-        render();
-      } else if (!reduceMotion && !paused && !dragging && visible) {
-        offset += SPEED * dt;
-        render();
-      }
-      requestAnimationFrame(frame);
-    }
-
-    viewport.scrollLeft = 0;
-    carousel.classList.add('is-ready');
-    render();
-    window.addEventListener('resize', function () {
-      var ratio = offset / stepW;
-      stepW = step();
-      offset = ratio * stepW;
-      render();
-    });
-    requestAnimationFrame(function (now) { last = now; frame(now); });
-
-    viewport.addEventListener('mouseenter', function () { paused = true; });
-    viewport.addEventListener('mouseleave', function () { paused = false; });
-    carousel.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible')) paused = true; });
-    carousel.addEventListener('focusout', function () { paused = false; });
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(carousel);
-    }
-
-    carousel.querySelector('.carousel__next').addEventListener('click', function () { go(1); });
-    carousel.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight') go(1);
-      if (e.key === 'ArrowLeft') go(-1);
-    });
-
-    // Drag / swipe
-    var startX = null, startOffset = 0;
-    viewport.addEventListener('pointerdown', function (e) { startX = e.clientX; startOffset = offset; jump = null; });
-    viewport.addEventListener('pointermove', function (e) {
-      if (startX === null) return;
-      var dx = e.clientX - startX;
-      if (Math.abs(dx) > 6) dragging = true;
-      if (dragging) { offset = startOffset - dx; render(); }
-    });
-    function release() { startX = null; dragging = false; }
-    viewport.addEventListener('pointerup', release);
-    viewport.addEventListener('pointercancel', release);
-    viewport.addEventListener('pointerleave', release);
-    viewport.addEventListener('dragstart', function (e) { e.preventDefault(); });
-  }
-
   /* Map: arm the entrance, add pulse rings on each city, play once when it scrolls into view */
   var map = document.querySelector('.map');
   if (map && 'IntersectionObserver' in window && !reduceMotion) {
@@ -193,7 +98,7 @@
   /* Scroll reveal: content fades up as it enters the viewport */
   if ('IntersectionObserver' in window && !reduceMotion) {
     var groups = [
-      '.stat', '.brands__title', '.carousel',
+      '.manifesto__mark', '.manifesto__quote', '.manifesto__sub', '.pledge__col', '.formats__head', '.formats__grid > li', '.stat',
       '.why .kicker', '.why__head > *', '.map-card', '.step',
       '.services .label', '.services__title', '.service', '.quote__card', '.statement',
       '.network__content > *', '.network__photos',

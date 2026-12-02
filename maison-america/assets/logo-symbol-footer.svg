@@ -1,6 +1,6 @@
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="Symbol">
-<path id="M canopy" d="M22.4771 22.4H6.4C6.4 17.7322 8.25463 13.2553 11.5553 9.95469C11.7794 9.73053 12.009 9.51303 12.2438 9.30234L22.4771 22.4ZM35.7555 9.30234C35.9904 9.51319 36.2206 9.73035 36.4449 9.95469C39.7456 13.2553 41.6002 17.7322 41.6002 22.4H25.5221L35.7555 9.30234ZM25.1998 4.84141C28.3127 5.05399 31.3004 6.09 33.8639 7.8248L25.1998 18.9146V4.84141ZM22.8004 18.9146L14.1354 7.8248C16.699 6.08974 19.6872 5.05398 22.8004 4.84141V18.9146Z" fill="#F9F7F2"/>
-<path id="A" d="M24 28L18 41.2H30L24 28Z" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke="#F9F7F2"/>
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="96" height="96" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Logo / Symbol (MA Parasol)">
+<path id="M canopy" d="M44.9548 44.7999H12.8005C12.8005 35.4643 16.5088 26.5105 23.1101 19.9093C23.5587 19.4606 24.0192 19.0263 24.489 18.6046L44.9548 44.7999ZM71.5104 18.6046C71.9804 19.0264 72.4415 19.4604 72.8903 19.9093C79.4916 26.5105 83.1999 35.4643 83.1999 44.7999H51.0456L71.5104 18.6046ZM45.6003 37.8292L28.2712 15.6495C33.3982 12.1796 39.3742 10.1089 45.6003 9.68367V37.8292ZM50.4011 9.68367C56.6266 10.1091 62.6016 12.18 67.7282 15.6495L50.4011 37.8282V9.68367Z" fill="#F9F7F2"/>
+<path id="A" d="M48 56L36 82.4H60L48 56Z" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" stroke="#F9F7F2"/>
 </g>
 </svg>
