@@ -146,7 +146,7 @@
   /* Scroll reveal: content fades up as it enters the viewport */
   if ('IntersectionObserver' in window && !reduceMotion) {
     var groups = [
-      '.hero__intro > *', '.glance .kicker', '.tile', '.glance__note', '.brands__title', '.carousel',
+      '.stat', '.brands__title', '.carousel',
       '.why .kicker', '.why__head > *', '.map-card', '.step',
       '.services .label', '.services__title', '.service', '.quote__card', '.statement',
       '.network__content > *', '.network__photos',

@@ -27,9 +27,8 @@
         <span>MAISON AMERICA</span>
       </a>
       <div class="header__actions">
-        <a class="btn btn--sm btn--outline" href="#expertise">Our Expertise</a>
-        <a class="btn btn--sm btn--outline" href="#network">Our Network</a>
-        <a class="btn btn--sm btn--solid" href="#contact">Let's Talk</a>
+        <a class="sbtn sbtn--sm sbtn--outline" href="#contact"><span class="sbtn__stripe" aria-hidden="true"></span><span class="sbtn__body">Call Us <span class="sbtn__arrow" aria-hidden="true">→</span></span></a>
+        <a class="sbtn sbtn--sm" href="#contact"><span class="sbtn__stripe" aria-hidden="true"></span><span class="sbtn__body">Schedule a Call <span class="sbtn__arrow" aria-hidden="true">→</span></span></a>
       </div>
     </div>
     <nav class="menu" id="menu" aria-label="Main" hidden>
@@ -41,7 +40,7 @@
         <li><a href="#network">Our Network</a></li>
         <li><a href="#about">About Us</a></li>
         <li><a href="#faq">FAQ</a></li>
-        <li><a href="#contact">Let's Talk</a></li>
+        <li><a href="#contact">Schedule a Call</a></li>
       </ul>
     </nav>
   </header>
@@ -50,62 +49,36 @@
 
     <!-- HERO -->
     <section class="section hero">
-      <h1 class="visually-hidden">Maison America: European Brands. American Growth.</h1>
-      <div class="hero__panels" aria-hidden="true">
-        <div class="panel">
-          <img src="assets/panel-europe.webp" alt="" fetchpriority="high">
-          <div class="panel__text">
-            <p class="panel__eyebrow">Europe</p>
-            <p class="panel__title">European Brands.</p>
-          </div>
-        </div>
-        <div class="panel">
-          <img src="assets/panel-north-america.webp" alt="" fetchpriority="high">
-          <div class="panel__text">
-            <p class="panel__eyebrow">North America</p>
-            <p class="panel__title">American Growth.</p>
-          </div>
-        </div>
-      </div>
-      <div class="hero__intro">
-        <p class="hero__eyebrow">Maison America:</p>
-        <p class="hero__lede">Maison America supports ambitious European food franchise brands as they take on the North American market. Great hospitality brands are built on a point of view, a distinctive experience and an obsession with the guest. We help yours cross the Atlantic with all of it intact, led by senior franchise development executives from food franchise systems. You keep the brand and every signature. We bring the market, the operators and the discipline.</p>
-        <div class="hero__ctas">
-          <a class="btn btn--solid" href="#contact">Let's Grow Together <span class="btn__arrow" aria-hidden="true">→</span></a>
-          <a class="btn btn--outline" href="#contact">Book a Consultation Call <span class="btn__arrow" aria-hidden="true">→</span></a>
-        </div>
+      <div class="hero__scene" aria-hidden="true"><img src="assets/crowd-scene.webp" alt="" fetchpriority="high"></div>
+      <div class="hero__sky" aria-hidden="true"></div>
+      <div class="hero__copy">
+        <h1 class="hero__title">European Brands. <em>American Growth.</em></h1>
+        <p class="hero__lede">Maison America helps ambitious European food franchise brands take on North America. Great hospitality brands are built on a point of view and an obsession with the guest. We help yours cross the Atlantic with all of it intact. You keep the brand and every signature. We bring the market, the operators and the discipline.</p>
       </div>
     </section>
 
     <!-- AT A GLANCE -->
     <section class="section glance" id="glance">
       <div class="inner">
-        <h2 class="kicker"><img src="assets/edge.svg" width="38" alt="">At a Glance</h2>
-        <div class="glance__grid">
-          <div class="tile tile--photo tile--locations">
-            <img src="assets/tile-locations.webp" alt="" loading="lazy">
-            <p class="tile__num">6,000+</p>
-            <p class="tile__unit">locations</p>
-            <p class="tile__desc">in the multi-brand franchise systems our partners have worked in</p>
-          </div>
-          <div class="tile tile--navy">
-            <p class="tile__num">20+</p>
-            <p class="tile__unit">years</p>
-            <p class="tile__desc">of franchise development leadership, per franchise partner</p>
-          </div>
-          <div class="tile tile--sand">
-            <p class="tile__num">20+</p>
-            <p class="tile__unit">countries</p>
-            <p class="tile__desc">of international franchise development led by one of our partners</p>
-          </div>
-          <div class="tile tile--photo tile--point">
-            <img src="assets/tile-point.webp" alt="" loading="lazy">
-            <p class="tile__num">100</p>
-            <p class="tile__unit">point</p>
-            <p class="tile__desc">operator qualification, applied before any introduction</p>
-          </div>
-        </div>
-        <p class="glance__note">Partner experience reflects prior roles at other companies.</p>
+        <h2 class="visually-hidden">At a glance</h2>
+        <ul class="glance__grid">
+          <li class="stat">
+            <div class="arch"><img src="assets/arch-locations.webp" alt="" loading="lazy"><p class="arch__num">6,000+</p><p class="arch__unit">locations</p></div>
+            <p class="stat__desc">in the multi-brand franchise systems our partners have worked in</p>
+          </li>
+          <li class="stat">
+            <div class="arch"><img src="assets/arch-years.webp" alt="" loading="lazy"><p class="arch__num">20+</p><p class="arch__unit">years</p></div>
+            <p class="stat__desc">of franchise development leadership, per franchise partner</p>
+          </li>
+          <li class="stat">
+            <div class="arch"><img src="assets/arch-countries.webp" alt="" loading="lazy"><p class="arch__num">20+</p><p class="arch__unit">countries</p></div>
+            <p class="stat__desc">of international franchise development led by one of our partners</p>
+          </li>
+          <li class="stat">
+            <div class="arch"><img src="assets/arch-point.webp" alt="" loading="lazy"><p class="arch__num">100</p><p class="arch__unit">point</p></div>
+            <p class="stat__desc">operator qualification, applied before any introduction</p>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -386,7 +359,7 @@
             <div class="field field--full"><label for="f-brand">Brand and stage</label><input id="f-brand" name="brand-and-stage" type="text"></div>
             <div class="field field--full"><label for="f-message">Message</label><textarea id="f-message" name="message"></textarea></div>
             <label class="consent"><input type="checkbox" name="consent" required><span>[Consent wording to be supplied with the privacy policy]</span></label>
-            <button class="btn btn--solid btn--pill form__submit" type="submit">Book a Consultation Call <img src="assets/arrow-right.svg" width="18" height="18" alt=""></button>
+            <button class="sbtn form__submit" type="submit"><span class="sbtn__stripe" aria-hidden="true"></span><span class="sbtn__body">Book a Consultation Call <span class="sbtn__arrow" aria-hidden="true">→</span></span></button>
           </form>
         </div>
       </div>
