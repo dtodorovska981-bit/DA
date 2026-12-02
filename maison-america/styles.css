@@ -108,7 +108,8 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
 .hero { --pb: max(300px, min(34vw, 523px)); position: relative; overflow: clip; padding: 64px 24px var(--pb); text-align: center; }
 .hero__scene { position: absolute; left: 0; right: 0; top: 54px; bottom: 12px; }
 .hero__scene img { width: 100%; height: 100%; object-fit: cover; }
-.hero__scene::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 140px; background: linear-gradient(to bottom, rgba(251, 248, 242, 0), var(--cream)); }
+.hero__scene { overflow: hidden; }
+.hero__scene::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 142px; background: linear-gradient(to bottom, rgba(251, 248, 242, 0), var(--cream)); }
 .hero__sky {
   position: absolute; left: 0; right: 0; top: 54px; bottom: calc(var(--pb) * .65);
   background: linear-gradient(to bottom, var(--cream), rgba(251, 248, 242, .92) 55%, rgba(251, 248, 242, 0));
