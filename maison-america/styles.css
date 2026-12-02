@@ -302,7 +302,9 @@ html.menu-open { overflow: hidden; }
 .faq .inner { padding: 120px var(--gutter); display: flex; align-items: flex-start; gap: 96px; }
 .faq__title { flex: none; width: 440px; }
 .faq__list { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
-.faq__item { padding: 28px 28px 28px 0; }
+.faq__list { gap: 0; }
+.faq__item { padding: 36px 28px 36px 0; border-top: 1px solid rgba(13, 33, 52, .22); }
+.faq__item:last-child { border-bottom: 1px solid rgba(13, 33, 52, .22); }
 .faq__item p { margin-top: 14px; }
 .faq__item a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .faq__item a:hover { color: var(--terracotta); }
@@ -425,7 +427,8 @@ html.menu-open { overflow: hidden; }
   .step { max-width: none; }
   .services .inner { padding: 72px 20px 24px; }
   .services__grid { margin-top: 32px; }
-  .service, .services .service, .partner, .faq__item { padding: 0; }
+  .service, .services .service, .partner { padding: 0; }
+  .faq__item { padding: 28px 0; }
   .service__img { aspect-ratio: 309 / 360; }
   .h-45 { font-size: 36px; }
   .label { align-items: flex-start; letter-spacing: 2px; font-size: 13px; }
@@ -434,7 +437,6 @@ html.menu-open { overflow: hidden; }
   .quote__card { grid-template-columns: 1fr; gap: 56px; padding: 64px 24px; min-height: 0; }
   .statement p:last-child { font-size: 38px; }
   .network .inner { padding: 72px 20px; }
-  .faq__list { gap: 32px; }
   .cta__photo { height: 320px; }
   .cta__body { padding: 64px 20px 72px; }
   .cta__title { font-size: 44px; }
