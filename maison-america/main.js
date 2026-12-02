@@ -2,22 +2,25 @@
 (function () {
   'use strict';
 
-  /* Header menu */
+  /* Header: turns solid and compact after the first scroll */
+  var header = document.querySelector('.header');
+  var root = document.documentElement;
+
+  /* Full-screen menu */
   var toggle = document.querySelector('.menu-toggle');
   var menu = document.getElementById('menu');
   function setMenu(open) {
-    menu.hidden = !open;
+    menu.classList.toggle('is-open', open);
+    menu.setAttribute('aria-hidden', String(!open));
+    root.classList.toggle('menu-open', open);
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   }
   if (toggle && menu) {
-    toggle.addEventListener('click', function () { setMenu(menu.hidden); });
+    toggle.addEventListener('click', function () { setMenu(!menu.classList.contains('is-open')); });
     menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !menu.hidden) { setMenu(false); toggle.focus(); }
-    });
-    document.addEventListener('click', function (e) {
-      if (!menu.hidden && !e.target.closest('.header')) setMenu(false);
+      if (e.key === 'Escape' && menu.classList.contains('is-open')) { setMenu(false); toggle.focus(); }
     });
   }
 
@@ -141,6 +144,50 @@
       mapIO.disconnect();
     }, { threshold: 0.35 });
     mapIO.observe(map);
+  }
+
+  /* Scroll-linked touches: header state, hero and quote photo parallax */
+  var heroImg = document.querySelector('.hero__scene img');
+  var quoteImg = document.querySelector('.quote__card > img');
+  var ticking = false;
+  function onScroll() {
+    ticking = false;
+    var y = window.scrollY;
+    header.classList.toggle('is-scrolled', y > 40);
+    if (reduceMotion) return;
+    if (heroImg && y < 1400) heroImg.style.setProperty('--py', (y * 0.14).toFixed(1) + 'px');
+    if (quoteImg) {
+      var r = quoteImg.parentNode.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < window.innerHeight) {
+        var mid = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight;
+        quoteImg.style.setProperty('--py', (mid * -44).toFixed(1) + 'px');
+      }
+    }
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  onScroll();
+
+  /* Stat numbers count up the first time they are seen */
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    var countIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        countIO.unobserve(entry.target);
+        var el = entry.target, m = el.textContent.match(/^([\d,]+)(.*)$/);
+        if (!m) return;
+        var end = parseInt(m[1].replace(/,/g, ''), 10), suffix = m[2], t0 = null;
+        el.setAttribute('aria-label', el.textContent);
+        (function tick(now) {
+          if (t0 === null) t0 = now;
+          var p = Math.min((now - t0) / 1600, 1), e = 1 - Math.pow(1 - p, 4);
+          el.textContent = Math.round(end * e).toLocaleString('en-US') + suffix;
+          if (p < 1) requestAnimationFrame(tick);
+        })(performance.now());
+      });
+    }, { threshold: 0.6 });
+    Array.prototype.forEach.call(document.querySelectorAll('.arch__num'), function (el) { countIO.observe(el); });
   }
 
   /* Scroll reveal: content fades up as it enters the viewport */
