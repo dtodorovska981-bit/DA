@@ -40,6 +40,18 @@
   var yearEl = document.querySelector('[data-year]');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+  /* Application form: a peek until "Apply for Expansion" is clicked */
+  var pform = document.querySelector('.pform');
+  var pformOpen = pform && pform.querySelector('.pform__open');
+  if (pformOpen) {
+    pformOpen.addEventListener('click', function () {
+      pform.classList.add('is-open');
+      pformOpen.setAttribute('aria-expanded', 'true');
+      var frame = pform.querySelector('iframe');
+      if (frame) { frame.removeAttribute('tabindex'); frame.focus(); }
+    });
+  }
+
   var reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* Map: arm the entrance, add pulse rings on each city, play once when it scrolls into view */
