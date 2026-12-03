@@ -1,0 +1,44 @@
+{
+ "medivance.ai": {
+  "first_name": "Priya",
+  "last_name": "Natarajan",
+  "title": "Co-Founder & CEO",
+  "email": "priya@medivance.ai",
+  "email_status": "unverified",
+  "linkedin_url": "https://www.linkedin.com/in/priya-natarajan-x",
+  "source": "apollo"
+ },
+ "klimagrid.de": {
+  "first_name": "Jonas",
+  "last_name": "Weber",
+  "title": "Founder & CEO",
+  "email": null,
+  "email_status": "",
+  "linkedin_url": "https://www.linkedin.com/in/jonas-weber-kg",
+  "source": "apollo"
+ },
+ "suppressed.io": {
+  "first_name": "Sam",
+  "last_name": "Lee",
+  "title": "CEO",
+  "email": "sam@suppressed.io",
+  "linkedin_url": "https://www.linkedin.com/in/sam-lee-s",
+  "source": "apollo"
+ },
+ "loopwise.co": {
+  "first_name": "Ana",
+  "last_name": "Costa",
+  "title": "Founder",
+  "email": "info@loopwise.co",
+  "linkedin_url": "https://www.linkedin.com/in/ana-costa-lw",
+  "source": "apollo"
+ },
+ "nordicbits.se": {
+  "first_name": "Erik",
+  "last_name": "Lund",
+  "title": "CEO",
+  "email": "erik@nordicbits.se",
+  "linkedin_url": "https://www.linkedin.com/in/erik-lund-nb",
+  "source": "apollo"
+ }
+}

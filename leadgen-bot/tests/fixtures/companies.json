@@ -1,0 +1,236 @@
+{
+ "ICP1_Premium": [
+  {
+   "name": "Medivance AI",
+   "domain": "medivance.ai",
+   "website": "https://medivance.ai",
+   "industry": "Digital Health",
+   "description": "AI clinical documentation for hospitals",
+   "country": "US",
+   "headcount": 18,
+   "funding_stage": "seed",
+   "funding_amount": 4500000,
+   "funding_date": "2026-07-06",
+   "lead_investors": [
+    "Khosla Ventures"
+   ],
+   "keywords": [
+    "artificial intelligence",
+    "healthtech"
+   ],
+   "source": "fixture"
+  },
+  {
+   "name": "KlimaGrid",
+   "domain": "klimagrid.de",
+   "website": "https://klimagrid.de",
+   "industry": "Energy",
+   "description": "Machine learning for grid balancing",
+   "country": "DE",
+   "headcount": 12,
+   "funding_stage": "seed",
+   "funding_amount": 3000000,
+   "funding_date": "2026-05-17",
+   "lead_investors": [
+    "Speedinvest"
+   ],
+   "keywords": [
+    "ai",
+    "cleantech",
+    "energy"
+   ],
+   "source": "fixture"
+  },
+  {
+   "name": "BigCorp Consulting",
+   "domain": "bigcorpconsulting.com",
+   "website": "https://bigcorpconsulting.com",
+   "industry": "Management Consulting",
+   "description": "AI consulting for banks",
+   "country": "US",
+   "headcount": 40,
+   "funding_stage": "seed",
+   "funding_amount": 3000000,
+   "funding_date": "2026-08-05",
+   "keywords": [
+    "ai",
+    "fintech"
+   ],
+   "source": "fixture"
+  },
+  {
+   "name": "LateStage Health",
+   "domain": "latestage.health",
+   "website": "https://latestage.health",
+   "industry": "Digital Health",
+   "description": "AI radiology",
+   "country": "GB",
+   "headcount": 250,
+   "funding_stage": "series_a",
+   "funding_amount": 15000000,
+   "funding_date": "2026-10-04",
+   "keywords": [
+    "ai",
+    "health"
+   ],
+   "source": "fixture"
+  },
+  {
+   "name": "OldRound AI",
+   "domain": "oldround.ai",
+   "website": "https://oldround.ai",
+   "industry": "Fintech",
+   "description": "AI underwriting",
+   "country": "CA",
+   "headcount": 20,
+   "funding_stage": "seed",
+   "funding_amount": 5000000,
+   "funding_date": "2025-10-29",
+   "keywords": [
+    "ai",
+    "fintech"
+   ],
+   "source": "fixture"
+  },
+  {
+   "name": "Excluded Client Ltd",
+   "domain": "excludedclient.com",
+   "website": "https://excludedclient.com",
+   "industry": "Fintech",
+   "description": "AI payments",
+   "country": "GB",
+   "headcount": 15,
+   "funding_stage": "seed",
+   "funding_amount": 2500000,
+   "funding_date": "2026-08-25",
+   "keywords": [
+    "ai",
+    "fintech"
+   ],
+   "source": "fixture"
+  },
+  {
+   "name": "Suppressed Inc",
+   "domain": "suppressed.io",
+   "website": "https://suppressed.io",
+   "industry": "Insurtech",
+   "description": "AI claims",
+   "country": "US",
+   "headcount": 9,
+   "funding_stage": "seed",
+   "funding_amount": 2000000,
+   "funding_date": "2026-08-30",
+   "keywords": [
+    "ai",
+    "insurtech"
+   ],
+   "source": "fixture"
+  }
+ ],
+ "ICP2_Starter": [
+  {
+   "name": "Loopwise",
+   "domain": "loopwise.co",
+   "website": "https://loopwise.co",
+   "industry": "B2B Software",
+   "description": "AI agents for procurement",
+   "country": "US",
+   "headcount": 3,
+   "funding_stage": "pre_seed",
+   "funding_amount": 600000,
+   "funding_date": "2026-10-24",
+   "keywords": [
+    "ai"
+   ],
+   "source": "fixture"
+  },
+  {
+   "name": "Nordic Bits",
+   "domain": "nordicbits.se",
+   "website": "https://nordicbits.se",
+   "industry": "Developer Tools",
+   "description": "Open-source observability",
+   "country": "SE",
+   "headcount": 4,
+   "accelerator": "Y Combinator Fall 2025",
+   "keywords": [
+    "developer tools"
+   ],
+   "source": "fixture"
+  },
+  {
+   "name": "Wrong Region Co",
+   "domain": "wrongregion.in",
+   "website": "https://wrongregion.in",
+   "industry": "Fintech",
+   "description": "AI lending",
+   "country": "IN",
+   "headcount": 5,
+   "funding_stage": "pre_seed",
+   "funding_amount": 500000,
+   "funding_date": "2026-11-03",
+   "keywords": [
+    "ai",
+    "fintech"
+   ],
+   "source": "fixture"
+  },
+  {
+   "name": "Medivance AI",
+   "domain": "medivance.ai",
+   "website": "https://medivance.ai",
+   "industry": "Digital Health",
+   "description": "dup across ICPs",
+   "country": "US",
+   "headcount": 18,
+   "funding_stage": "pre_seed",
+   "funding_amount": 500000,
+   "funding_date": "2026-11-03",
+   "keywords": [
+    "ai"
+   ],
+   "source": "fixture"
+  }
+ ],
+ "ICP3_FundManager": [
+  {
+   "name": "Harbor Ridge Ventures",
+   "fund_name": "Harbor Ridge Ventures Fund I, L.P.",
+   "industry": "Venture Capital Fund",
+   "description": "Harbor Ridge Ventures Fund I",
+   "country": "US",
+   "funding_stage": "Fund I",
+   "funding_amount": 40000000,
+   "funding_date": "2026-11-13",
+   "keywords": [
+    "venture capital"
+   ],
+   "related_people": [
+    {
+     "first_name": "Dana",
+     "last_name": "Okafor",
+     "relationships": [
+      "Executive Officer",
+      "Director"
+     ],
+     "title": "Managing Partner"
+    }
+   ],
+   "source": "sec_edgar"
+  },
+  {
+   "name": "Megafund Partners",
+   "fund_name": "Megafund Partners Fund II, L.P.",
+   "industry": "Private Equity Fund",
+   "description": "Megafund II",
+   "country": "US",
+   "funding_stage": "Fund II",
+   "funding_amount": 500000000,
+   "funding_date": "2026-11-23",
+   "keywords": [
+    "private equity"
+   ],
+   "source": "sec_edgar"
+  }
+ ]
+}

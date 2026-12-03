@@ -1,0 +1,262 @@
+# ============================================================
+# Lead-gen bot configuration. Edit filters here, not in code.
+# Money amounts are in USD. Dates/windows are in days.
+# ============================================================
+
+general:
+  timezone: "Europe/Berlin"
+  min_export_score: 60
+  max_contacts_per_company: 1
+  max_companies_per_icp_per_run: 150        # hard cap per ICP per run (controls credit spend)
+  max_hunter_fallbacks_per_run: 60          # cap on Hunter credits per run
+  website_check_timeout_seconds: 8
+  user_agent: "LeadGenBot/1.0 (+business planning consultancy)"
+  # Shared region definitions. ISO-2 country codes used for filtering + Apollo/Crunchbase location names.
+  regions:
+    US:      { countries: ["US"],                         apollo: ["United States"] }
+    UK:      { countries: ["GB"],                         apollo: ["United Kingdom"] }
+    Canada:  { countries: ["CA"],                         apollo: ["Canada"] }
+    DACH:    { countries: ["DE", "AT", "CH"],             apollo: ["Germany", "Austria", "Switzerland"] }
+    Nordics: { countries: ["SE", "NO", "DK", "FI", "IS"], apollo: ["Sweden", "Norway", "Denmark", "Finland", "Iceland"] }
+    Benelux: { countries: ["NL", "BE", "LU"],             apollo: ["Netherlands", "Belgium", "Luxembourg"] }
+    UAE:     { countries: ["AE"],                         apollo: ["United Arab Emirates"] }
+
+# ------------------------------------------------------------
+# Scoring weights (max 100)
+# ------------------------------------------------------------
+scoring:
+  funding_amount_fits: 25
+  funding_date_fits: 20
+  priority_industry: 15
+  headcount_fits: 10
+  verified_email: 15
+  linkedin_found: 5
+  weak_brand_signals: 10
+  # "catch-all" emails are kept but not counted as verified (score 0 on the email criterion)
+  count_catch_all_as_verified: false
+
+# ------------------------------------------------------------
+# Website / brand weakness signals (any `min_signals` hits => +weak_brand_signals)
+# ------------------------------------------------------------
+brand_signals:
+  min_signals: 1
+  site_builder_markers:      # substrings searched in the homepage HTML (case-insensitive)
+    - "wix.com"
+    - "squarespace"
+    - "webflow.io"
+    - "carrd.co"
+    - "framer.website"
+    - "framerusercontent"
+    - "notion.site"
+    - "sites.google.com"
+    - "weebly"
+    - "godaddy"
+    - "strikingly"
+    - "umso.com"
+    - "launchrock"
+  expected_pages:            # a site missing ALL of these counts as one signal
+    - "/investors"
+    - "/investor"
+    - "/pitch"
+    - "/deck"
+    - "/press"
+  min_homepage_html_bytes: 15000   # very thin homepages count as a signal
+
+# ------------------------------------------------------------
+# Global exclusions (applied to every ICP)
+# ------------------------------------------------------------
+exclusions:
+  max_headcount: 199
+  name_or_description_keywords:   # case-insensitive substring match on company name / description / industry
+    - "agency"
+    - "consultancy"
+    - "consulting"
+    - "consultants"
+    - "marketing studio"
+    - "design studio"
+    - "recruit"
+    - "staffing"
+  industries:
+    - "Marketing & Advertising"
+    - "Management Consulting"
+    - "Staffing & Recruiting"
+
+# ------------------------------------------------------------
+# Email verification
+# ------------------------------------------------------------
+verification:
+  provider: "zerobounce"           # zerobounce | neverbounce
+  keep_statuses: ["valid"]         # exported with Email status = valid
+  catch_all_statuses: ["catch-all", "catchall"]   # exported, flagged "catch-all"
+  drop_role_based: true            # info@, hello@, contact@ ...
+  role_local_parts: ["info", "hello", "contact", "team", "sales", "support", "admin", "office", "press", "careers", "jobs", "hi", "founders", "partners", "invest", "ir", "legal", "marketing"]
+
+# ------------------------------------------------------------
+# Data sources (enable/disable + source-specific knobs)
+# ------------------------------------------------------------
+sources:
+  crunchbase:
+    enabled: true                  # auto-disabled if CRUNCHBASE_API_KEY is empty
+    page_size: 50
+    max_pages: 4
+  apollo:
+    enabled: true
+    page_size: 100
+    max_pages: 3
+    # Extra parameters passed verbatim to POST /api/v1/mixed_companies/search (e.g. a funding-stage filter
+    # once you have confirmed its name against docs.apollo.io/reference/organization-search). Example:
+    # extra_params: { "organization_latest_funding_stage_cd[]": ["seed"] }
+    extra_params: {}
+  sec_edgar:
+    enabled: true
+    lookback_days: 90
+    page_size: 100
+    max_pages: 5
+    # EDGAR full-text query. Matched against Form D content.
+    query: '"Pooled Investment Fund" AND ("Venture Capital Fund" OR "Private Equity Fund")'
+    fund_name_regex: '\b(Fund|Partners|Capital|Ventures)\s+(I|II|1|2|One|Two)\b(?!I)'
+    exclude_fund_name_regex: '\b(III|IV|V|VI|3|4|5|Three|Four|Five|Opportunit|Continuation|Annex|SPV|Co-?Invest|Feeder)\b'
+  accelerators:
+    enabled: true
+    # Y Combinator public directory (JSON mirror of the public YC company list). Set the 2 latest batches.
+    yc_api_base: "https://yc-oss.github.io/api"
+    yc_batches: ["Fall 2025", "Winter 2026"]
+    # Techstars / Antler / EF / 500 Global have no public API: drop CSV exports of their portfolio pages here.
+    # Columns: name,website,accelerator,cohort,country,description
+    csv_dir: "./data/accelerators"
+    # Crunchbase investor permalinks used to find alumni via funding rounds (needs Crunchbase)
+    crunchbase_investor_permalinks: ["y-combinator", "techstars", "antler", "entrepreneur-first", "500-global"]
+    accelerator_lookback_days: 365
+
+# ------------------------------------------------------------
+# Ideal Client Profiles
+# ------------------------------------------------------------
+icps:
+  - tag: "ICP1_Premium"
+    name: "Premium - Seed AI founders"
+    sheet_tab: "ICP1_Premium"
+    kind: "startup"
+    regions: ["US", "UK", "Canada", "DACH", "Nordics", "Benelux", "UAE"]
+    funding:
+      stages: ["seed"]
+      min_amount: 2000000
+      max_amount: 8000000
+      closed_min_days_ago: 90
+      closed_max_days_ago: 270
+    headcount: { min: 5, max: 50 }
+    industries:
+      required_any: ["artificial intelligence", "ai", "machine learning", "generative ai"]
+      priority:
+        - "health"
+        - "healthtech"
+        - "digital health"
+        - "medtech"
+        - "fintech"
+        - "insurtech"
+        - "financial services"
+        - "climate"
+        - "cleantech"
+        - "clean energy"
+        - "energy"
+        - "renewable"
+      priority_required: true      # company must match at least one priority industry
+    person:
+      titles: ["Founder", "Co-Founder", "CEO", "Chief Executive Officer", "Founder & CEO"]
+      apollo_seniorities: ["founder", "c_suite", "owner"]
+      title_regex: '(?i)\b(co-?founder|founder|ceo|chief executive)\b'
+    sources: ["crunchbase", "apollo"]
+
+  - tag: "ICP2_Starter"
+    name: "Starter - Pre-seed founders"
+    sheet_tab: "ICP2_Starter"
+    kind: "startup"
+    regions: ["US", "UK", "Canada", "DACH", "Nordics", "Benelux", "UAE"]
+    funding:
+      stages: ["pre_seed", "angel", "pre-seed"]
+      min_amount: 250000
+      max_amount: 1000000
+      closed_min_days_ago: 0
+      closed_max_days_ago: 180
+      # Accelerator alumni qualify even without a disclosed round
+      accelerator_alumni_qualifies: true
+      accelerators: ["Y Combinator", "Techstars", "Antler", "Entrepreneur First", "500 Global"]
+    headcount: { min: 1, max: 15 }
+    industries:
+      required_any: []             # any tech startup
+      priority: ["artificial intelligence", "ai", "machine learning", "fintech", "healthtech", "health", "climate", "cleantech", "energy"]
+      priority_required: false
+    person:
+      titles: ["Founder", "Co-Founder", "CEO", "Chief Executive Officer"]
+      apollo_seniorities: ["founder", "c_suite", "owner"]
+      title_regex: '(?i)\b(co-?founder|founder|ceo|chief executive)\b'
+    sources: ["crunchbase", "apollo", "accelerators"]
+
+  - tag: "ICP3_FundManager"
+    name: "High-ticket - Emerging fund managers"
+    sheet_tab: "ICP3_FundManager"
+    kind: "fund"
+    regions: []                    # empty = worldwide (SEC Form D is US-centric anyway)
+    funding:
+      # For funds: target fund size (Form D totalOfferingAmount or press figure)
+      min_amount: 10000000
+      max_amount: 100000000
+      closed_min_days_ago: 0
+      closed_max_days_ago: 90
+      fund_numbers: ["I", "II"]
+    headcount: { min: 1, max: 50 }
+    industries:
+      required_any: []
+      priority: ["venture capital", "private equity", "vc"]
+      priority_required: false
+    person:
+      titles: ["Managing Partner", "General Partner", "Founding Partner", "Managing Director", "Partner"]
+      apollo_seniorities: ["founder", "owner", "partner", "c_suite"]
+      title_regex: '(?i)\b(managing partner|general partner|founding partner|managing director|managing member)\b'
+    sources: ["sec_edgar", "apollo"]
+
+# ------------------------------------------------------------
+# Google Sheet layout
+# ------------------------------------------------------------
+sheets:
+  exclude_tab: "Exclude"           # col A: company name OR domain, one per row
+  suppression_tab: "Suppression"   # col A: email OR domain OR LinkedIn URL, one per row
+  run_log_tab: "Run_Log"
+  columns:
+    - "Date found"
+    - "ICP tag"
+    - "Score"
+    - "Company"
+    - "Website"
+    - "Industry"
+    - "Country"
+    - "Headcount"
+    - "Funding stage"
+    - "Funding amount"
+    - "Funding date"
+    - "Lead investors"
+    - "First name"
+    - "Last name"
+    - "Title"
+    - "Work email"
+    - "Email status"
+    - "LinkedIn URL"
+    - "Source"
+    - "Notes"
+    - "Outreach status"
+
+# ------------------------------------------------------------
+# Credit model used by --dry-run estimates (edit to your plan)
+# ------------------------------------------------------------
+credits:
+  apollo_org_search_per_page: 0       # search is free on most plans
+  apollo_people_search_per_page: 0
+  apollo_people_match_per_contact: 1  # email reveal
+  hunter_domain_search: 1
+  hunter_email_finder: 1
+  hunter_fallback_rate: 0.35          # share of contacts expected to need Hunter
+  verification_per_email: 1
+  crunchbase_per_request: 0           # licence-based, no per-call credits
+  # Funnel assumptions for dry-run estimates
+  expected_contact_found_rate: 0.80   # share of companies where a matching founder/partner is found
+  expected_email_hit_rate: 0.70       # share of contacts with a work email after Apollo + Hunter
+  expected_valid_rate: 0.75           # share of emails that verify as "valid"

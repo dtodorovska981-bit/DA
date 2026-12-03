@@ -1,0 +1,1186 @@
+{
+  "name": "Weekly ICP lead generation",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 7 * * 1"
+            }
+          ]
+        }
+      },
+      "name": "Every Monday 07:00 (Europe/Berlin)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        300
+      ],
+      "notes": "Workflow settings -> Timezone must be Europe/Berlin so 07:00 means CET/CEST."
+    },
+    {
+      "parameters": {
+        "jsCode": "\n// One item per startup ICP. Edit filters here (mirrors config.yaml of the Python version).\nconst today = new Date();\nconst daysAgo = d => new Date(today.getTime() - d*86400000).toISOString().slice(0,10);\nconst regions = [\"United States\",\"United Kingdom\",\"Canada\",\"Germany\",\"Austria\",\"Switzerland\",\"Sweden\",\"Norway\",\"Denmark\",\"Finland\",\"Iceland\",\"Netherlands\",\"Belgium\",\"Luxembourg\",\"United Arab Emirates\"];\nreturn [\n { json: { tag: \"ICP1_Premium\", sheetTab: \"ICP1_Premium\", minAmount: 2000000, maxAmount: 8000000,\n   dateMin: daysAgo(270), dateMax: daysAgo(90), stages: [\"seed\"], hcMin: 5, hcMax: 50, hcRanges: [\"1,10\",\"11,20\",\"21,50\"],\n   required: [\"ai\",\"artificial intelligence\",\"machine learning\",\"generative ai\"], priorityRequired: true,\n   priority: [\"health\",\"healthtech\",\"digital health\",\"medtech\",\"fintech\",\"insurtech\",\"climate\",\"cleantech\",\"clean energy\",\"energy\",\"renewable\"],\n   titles: [\"Founder\",\"Co-Founder\",\"CEO\",\"Chief Executive Officer\"], seniorities: [\"founder\",\"c_suite\",\"owner\"], regions } },\n { json: { tag: \"ICP2_Starter\", sheetTab: \"ICP2_Starter\", minAmount: 250000, maxAmount: 1000000,\n   dateMin: daysAgo(180), dateMax: daysAgo(0), stages: [\"pre_seed\",\"angel\",\"pre-seed\"], hcMin: 1, hcMax: 15, hcRanges: [\"1,10\",\"11,20\"],\n   required: [], priorityRequired: false,\n   priority: [\"ai\",\"artificial intelligence\",\"machine learning\",\"fintech\",\"healthtech\",\"health\",\"climate\",\"cleantech\",\"energy\"],\n   titles: [\"Founder\",\"Co-Founder\",\"CEO\",\"Chief Executive Officer\"], seniorities: [\"founder\",\"c_suite\",\"owner\"], regions } }\n];\n"
+      },
+      "name": "ICP config",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $vars.GOOGLE_SHEET_ID }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Exclude"
+        },
+        "options": {}
+      },
+      "name": "Read Exclude tab",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        260,
+        420
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_ME",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $vars.GOOGLE_SHEET_ID }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Suppression"
+        },
+        "options": {}
+      },
+      "name": "Read Suppression tab",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        260,
+        580
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_ME",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $vars.GOOGLE_SHEET_ID }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "ICP1_Premium"
+        },
+        "options": {}
+      },
+      "name": "Read ICP1 tab",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        260,
+        740
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_ME",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $vars.GOOGLE_SHEET_ID }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "ICP2_Starter"
+        },
+        "options": {}
+      },
+      "name": "Read ICP2 tab",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        260,
+        900
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_ME",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $vars.GOOGLE_SHEET_ID }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "ICP3_FundManager"
+        },
+        "options": {}
+      },
+      "name": "Read ICP3 tab",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        260,
+        1060
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_ME",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "numberInputs": 5
+      },
+      "name": "Merge lists",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        520,
+        740
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "\n// Collapse Exclude + Suppression + already-exported rows into one blocklist item stored in workflow static data.\nconst norm = s => String(s||\"\").trim().toLowerCase().replace(/^https?:\\/\\//,\"\").replace(/^www\\./,\"\").split(\"/\")[0];\nconst block = { domains: new Set(), names: new Set(), emails: new Set(), linkedin: new Set() };\nfor (const it of $input.all()) {\n  const r = it.json;\n  const a = r[\"Company name or domain\"] ?? r[\"Email / domain / LinkedIn URL\"];\n  if (a) { const v = String(a).trim().toLowerCase();\n    if (v.includes(\"linkedin.com\")) block.linkedin.add(v.replace(/\\/$/,\"\"));\n    else if (v.includes(\"@\")) block.emails.add(v);\n    else if (v.includes(\".\") && !v.includes(\" \")) block.domains.add(norm(v));\n    else block.names.add(v.replace(/[^a-z0-9]+/g,\" \").trim()); }\n  if (r[\"Work email\"]) block.emails.add(String(r[\"Work email\"]).toLowerCase());\n  if (r[\"Website\"]) block.domains.add(norm(r[\"Website\"]));\n  if (r[\"LinkedIn URL\"]) block.linkedin.add(String(r[\"LinkedIn URL\"]).toLowerCase().replace(/\\/$/,\"\"));\n}\nconst sd = $getWorkflowStaticData(\"global\");\nsd.block = { domains:[...block.domains], names:[...block.names], emails:[...block.emails], linkedin:[...block.linkedin] };\nreturn [{ json: { ok: true, sizes: { domains: block.domains.size, emails: block.emails.size } } }];\n"
+      },
+      "name": "Build blocklists",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        740
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apollo.io/api/v1/mixed_companies/search",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ page: 1, per_page: 100, organization_num_employees_ranges: $json.hcRanges, organization_locations: $json.regions, q_organization_keyword_tags: $json.priority.slice(0,10), 'latest_funding_amount_range[min]': $json.minAmount, 'latest_funding_amount_range[max]': $json.maxAmount, 'latest_funding_date_range[min]': $json.dateMin, 'latest_funding_date_range[max]': $json.dateMax }) }}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 1500
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": false
+            }
+          },
+          "retry": {}
+        }
+      },
+      "name": "Apollo: organization search",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1040,
+        200
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_ME",
+          "name": "Apollo x-api-key"
+        }
+      },
+      "notes": "Credential: Header Auth, name x-api-key, value = your Apollo key. Max ~50 req/min."
+    },
+    {
+      "parameters": {
+        "jsCode": "\n// Apply ICP hard filters, global exclusions and blocklists. One output item per candidate company.\nconst icp = $('ICP config').item.json;\nconst block = $getWorkflowStaticData(\"global\").block || {domains:[],names:[],emails:[],linkedin:[]};\nconst norm = s => String(s||\"\").trim().toLowerCase().replace(/^https?:\\/\\//,\"\").replace(/^www\\./,\"\").split(\"/\")[0];\nconst kw = (blob, list) => list.some(k => new RegExp(\"(?<![a-z0-9])\"+k.replace(/[.*+?^${}()|[\\]\\\\]/g,\"\\\\$&\")+\"(?![a-z0-9])\",\"i\").test(blob));\nconst EXCL = [\"agency\",\"consultancy\",\"consulting\",\"consultants\",\"design studio\",\"marketing studio\",\"recruit\",\"staffing\"];\nconst seen = new Set(); const out = [];\nfor (const o of ($input.first().json.organizations || [])) {\n  const domain = norm(o.primary_domain || o.website_url); if (!domain || seen.has(domain)) continue; seen.add(domain);\n  const blob = [o.name,o.industry,o.short_description,(o.keywords||[]).join(\" \")].join(\" \").toLowerCase();\n  const hc = o.estimated_num_employees;\n  if (hc && (hc > 199 || hc < icp.hcMin || hc > icp.hcMax)) continue;\n  if (kw(blob, EXCL)) continue;\n  if (icp.required.length && !kw(blob, icp.required)) continue;\n  if (icp.priorityRequired && !kw(blob, icp.priority)) continue;\n  const ev = (o.funding_events||[]).sort((a,b)=> (b.date||\"\").localeCompare(a.date||\"\"))[0] || {};\n  const amount = ev.amount ? Number(String(ev.amount).replace(/[^0-9.]/g,\"\")) : null;\n  const fdate = (o.latest_funding_round_date || ev.date || \"\").slice(0,10);\n  const stage = (o.latest_funding_stage || ev.type || \"\").toLowerCase().replace(/[\\s-]/g,\"_\");\n  if (stage && !icp.stages.map(s=>s.replace(/-/g,\"_\")).includes(stage)) continue;\n  if (amount !== null && (amount < icp.minAmount || amount > icp.maxAmount)) continue;\n  if (fdate && (fdate < icp.dateMin || fdate > icp.dateMax)) continue;\n  if (block.domains.includes(domain)) continue;\n  if (block.names.includes(String(o.name).toLowerCase().replace(/[^a-z0-9]+/g,\" \").trim())) continue;\n  out.push({ json: { icp: icp.tag, sheetTab: icp.sheetTab, titles: icp.titles, seniorities: icp.seniorities,\n    company: o.name, domain, website: o.website_url || \"\", industry: o.industry || \"\", country: o.country || \"\",\n    headcount: hc || \"\", stage, amount, fdate, investors: ev.investors || \"\", keywordsBlob: blob,\n    fits: { amount: amount !== null, date: !!fdate, industry: kw(blob, icp.priority), headcount: !!hc } } });\n}\nreturn out.slice(0, 150);\n"
+      },
+      "name": "Filter + dedupe companies",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1300,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "batchSize": 1,
+        "options": {}
+      },
+      "name": "Loop companies",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1560,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apollo.io/api/v1/mixed_people/search",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ page: 1, per_page: 5, person_titles: $json.titles, person_seniorities: $json.seniorities, q_organization_domains_list: [$json.domain] }) }}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 1500
+            }
+          }
+        }
+      },
+      "name": "Apollo: people search",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1820,
+        200
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_ME",
+          "name": "Apollo x-api-key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst c = $('Loop companies').item.json;\nconst re = /(co-?founder|founder|ceo|chief executive)/i;\nconst people = ($input.first().json.people || []).filter(p => re.test(p.title || \"\"));\nif (!people.length) return [];\nconst titles = c.titles.map(t=>t.toLowerCase());\npeople.sort((a,b)=> titles.indexOf((a.title||\"\").toLowerCase()) - titles.indexOf((b.title||\"\").toLowerCase()));\nconst p = people[0];\nreturn [{ json: { ...c, personId: p.id, firstName: p.first_name, lastName: p.last_name, title: p.title, linkedin: p.linkedin_url || \"\" } }];\n"
+      },
+      "name": "Pick decision-maker",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2080,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apollo.io/api/v1/people/match",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ id: $json.personId, reveal_personal_emails: false, reveal_phone_number: false }) }}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 1500
+            }
+          }
+        }
+      },
+      "name": "Apollo: reveal email (1 credit)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2340,
+        200
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_ME",
+          "name": "Apollo x-api-key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst c = $('Pick decision-maker').item.json; const p = $input.first().json.person || {};\nconst email = (p.email_status !== \"unavailable\" && p.email) ? String(p.email).toLowerCase() : \"\";\nreturn [{ json: { ...c, email, linkedin: c.linkedin || p.linkedin_url || \"\", source: \"apollo\" } }];\n"
+      },
+      "name": "Attach email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2600,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.email }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "name": "Has email?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        2860,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.hunter.io/v2/email-finder",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "domain",
+              "value": "={{ $json.domain }}"
+            },
+            {
+              "name": "first_name",
+              "value": "={{ $json.firstName }}"
+            },
+            {
+              "name": "last_name",
+              "value": "={{ $json.lastName }}"
+            }
+          ]
+        },
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 4000
+            }
+          }
+        }
+      },
+      "name": "Hunter: email finder (fallback)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3120,
+        360
+      ],
+      "credentials": {
+        "httpQueryAuth": {
+          "id": "REPLACE_ME",
+          "name": "Hunter api_key"
+        }
+      },
+      "notes": "Credential: Query Auth, name api_key."
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst c = $('Attach email').item.json; const d = $input.first().json.data || {};\nconst email = (d.email && (d.score||0) >= 50) ? String(d.email).toLowerCase() : \"\";\nreturn [{ json: { ...c, email, source: email ? \"apollo+hunter\" : \"apollo\" } }];\n"
+      },
+      "name": "Attach Hunter email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3380,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c2",
+              "leftValue": "={{ $json.email }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "name": "Email present?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        3640,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.zerobounce.net/v2/validate",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "email",
+              "value": "={{ $json.email }}"
+            },
+            {
+              "name": "ip_address",
+              "value": ""
+            }
+          ]
+        },
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 600
+            }
+          }
+        }
+      },
+      "name": "ZeroBounce: validate",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3900,
+        200
+      ],
+      "credentials": {
+        "httpQueryAuth": {
+          "id": "REPLACE_ME",
+          "name": "ZeroBounce api_key"
+        }
+      },
+      "notes": "Credential: Query Auth, name api_key. For NeverBounce use https://api.neverbounce.com/v4/single/check?key=...&email=... and map result/flags in the next node."
+    },
+    {
+      "parameters": {
+        "jsCode": "\n// Normalise verification + dedupe/suppression + score (same weights as config.yaml). Runs for both branches.\nconst fromZb = $input.first().json; const base = $('Email present?').item.json;\nconst block = $getWorkflowStaticData(\"global\").block || {emails:[],linkedin:[]};\nconst ROLE = [\"info\",\"hello\",\"contact\",\"team\",\"sales\",\"support\",\"admin\",\"office\",\"press\",\"careers\",\"jobs\",\"hi\",\"founders\",\"partners\",\"invest\",\"ir\",\"legal\",\"marketing\"];\nlet email = base.email || \"\"; let status = \"missing\";\nif (email) {\n  const local = email.split(\"@\")[0];\n  if (ROLE.includes(local)) { email = \"\"; status = \"role\"; }\n  else if (fromZb.status) {\n    const s = String(fromZb.status).toLowerCase(), sub = String(fromZb.sub_status||\"\").toLowerCase();\n    if (sub.includes(\"role_based\")) { email=\"\"; status=\"role\"; }\n    else if (s === \"valid\") status = \"valid\";\n    else if (s === \"catch-all\") status = \"catch-all\";\n    else { email = \"\"; status = s; }\n  }\n}\nif (email && block.emails.includes(email)) return [];                 // suppressed or already exported\nif (base.linkedin && block.linkedin.includes(base.linkedin.toLowerCase().replace(/\\/$/,\"\"))) return [];\nif (!email && !base.linkedin) return [];\nconst W = { funding:25, date:20, industry:15, headcount:10, email:15, linkedin:5, brand:10 };\nlet score = 0; const parts = [];\nif (base.fits.amount)   { score += W.funding;  parts.push(\"funding+25\"); }\nif (base.fits.date)     { score += W.date;     parts.push(\"funding_date+20\"); }\nif (base.fits.industry) { score += W.industry; parts.push(\"industry+15\"); }\nif (base.fits.headcount){ score += W.headcount;parts.push(\"headcount+10\"); }\nif (status === \"valid\") { score += W.email;    parts.push(\"email+15\"); }\nif (base.linkedin)      { score += W.linkedin; parts.push(\"linkedin+5\"); }\n// Brand signal: no website counts; a deeper homepage check is in the Python version.\nif (!base.website)      { score += W.brand;    parts.push(\"brand+10\"); }\nif (score < 60) return [];\nreturn [{ json: {\n  \"Date found\": new Date().toISOString().slice(0,10), \"ICP tag\": base.icp, \"Score\": score, \"Company\": base.company,\n  \"Website\": base.website, \"Industry\": base.industry, \"Country\": base.country, \"Headcount\": base.headcount,\n  \"Funding stage\": base.stage, \"Funding amount\": base.amount ?? \"\", \"Funding date\": base.fdate, \"Lead investors\": base.investors,\n  \"First name\": base.firstName, \"Last name\": base.lastName, \"Title\": base.title, \"Work email\": email, \"Email status\": status,\n  \"LinkedIn URL\": base.linkedin, \"Source\": base.source, \"Notes\": \"Score: \" + parts.join(\", \"), \"Outreach status\": \"\", sheetTab: base.sheetTab } }];\n"
+      },
+      "name": "Score lead",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4160,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $vars.GOOGLE_SHEET_ID }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $json.sheetTab }}"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {
+          "cellFormat": "USER_ENTERED"
+        }
+      },
+      "name": "Append to ICP tab",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        4420,
+        300
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_ME",
+          "name": "Google Sheets account"
+        }
+      },
+      "notes": "Appends by header name. Remove the helper field sheetTab with a Set node first if you want a perfectly clean row."
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://efts.sec.gov/LATEST/search-index",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "q",
+              "value": "\"Pooled Investment Fund\" AND (\"Venture Capital Fund\" OR \"Private Equity Fund\")"
+            },
+            {
+              "name": "forms",
+              "value": "D"
+            },
+            {
+              "name": "dateRange",
+              "value": "custom"
+            },
+            {
+              "name": "startdt",
+              "value": "={{ $now.minus({days: 90}).toFormat('yyyy-MM-dd') }}"
+            },
+            {
+              "name": "enddt",
+              "value": "={{ $now.toFormat('yyyy-MM-dd') }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "={{ $vars.SEC_USER_AGENT }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "SEC EDGAR: Form D search",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1040,
+        1300
+      ],
+      "notes": "SEC requires a User-Agent with your name/company + contact email. Set the n8n variable SEC_USER_AGENT."
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst re = /\\b(Fund|Partners|Capital|Ventures)\\s+(I|II|1|2|One|Two)\\b(?!I)/i, bad = /\\b(III|IV|V|3|4|5|Opportunit|Continuation|Annex|SPV|Co-?Invest|Feeder)\\b/i;\nconst out = []; const seen = new Set();\nfor (const h of ($input.first().json.hits?.hits || [])) {\n  const src = h._source || {}; const name = (src.display_names||[\"\"])[0].replace(/\\s*\\(CIK.*\\)/,\"\");\n  if (!re.test(name) || bad.test(name) || seen.has(name)) continue; seen.add(name);\n  const adsh = h._id.split(\":\")[0]; const cik = (src.ciks||[])[0]; if (!cik) continue;\n  out.push({ json: { fundName: name, firm: name.replace(/,?\\s*(L\\.?P\\.?|LLC|Ltd\\.?|Limited)\\s*$/i,\"\").replace(/\\b(Fund|Partners|Capital|Ventures)\\b.*$/i,\"\").trim().replace(/,$/,\"\") || name,\n    fileDate: src.file_date, xmlUrl: `https://www.sec.gov/Archives/edgar/data/${parseInt(cik,10)}/${adsh.replace(/-/g,\"\")}/primary_doc.xml` } });\n}\nreturn out.slice(0, 100);\n"
+      },
+      "name": "Keep Fund I / Fund II",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1300,
+        1300
+      ]
+    },
+    {
+      "parameters": {
+        "batchSize": 1,
+        "options": {}
+      },
+      "name": "Loop funds",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1560,
+        1300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.xmlUrl }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "={{ $vars.SEC_USER_AGENT }}"
+            }
+          ]
+        },
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 150
+            }
+          },
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "name": "Fetch Form D XML",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1820,
+        1300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst f = $('Loop funds').item.json; const xml = $input.first().json.data || \"\";\nconst get = tag => (xml.match(new RegExp(`<${tag}>([^<]*)</${tag}>`)) || [])[1] || \"\";\nif (get(\"industryGroupType\") !== \"Pooled Investment Fund\") return [];\nconst ftype = get(\"investmentFundType\"); if (ftype && !/Venture Capital|Private Equity/.test(ftype)) return [];\nconst total = get(\"totalOfferingAmount\"); const target = /^\\d+(\\.\\d+)?$/.test(total) ? Number(total) : null;\nif (target !== null && (target < 10000000 || target > 100000000)) return [];\nconst people = [...xml.matchAll(/<relatedPersonInfo>([\\s\\S]*?)<\\/relatedPersonInfo>/g)].map(m => ({\n  first: (m[1].match(/<firstName>([^<]*)/)||[])[1]||\"\", last: (m[1].match(/<lastName>([^<]*)/)||[])[1]||\"\",\n  rels: [...m[1].matchAll(/<relationship>([^<]*)/g)].map(x=>x[1]).join(\" \"), title: (m[1].match(/<relationshipClarification>([^<]*)/)||[])[1]||\"\" }));\nconst gp = people.find(p => /Executive|Promoter/i.test(p.rels)) || people[0] || {};\nconst state = get(\"stateOrCountry\");\nreturn [{ json: { ...f, fundType: ftype || \"Venture Capital Fund\", target, sold: get(\"totalAmountSold\"), country: state.length === 2 ? \"US\" : state,\n  firstName: gp.first || \"\", lastName: gp.last || \"\", title: gp.title || \"Managing Partner\", stage: /\\b(I|1|One)\\b(?!I)/.test(f.fundName) ? \"Fund I\" : \"Fund II\" } }];\n"
+      },
+      "name": "Parse Form D",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2080,
+        1300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apollo.io/api/v1/mixed_people/search",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ page: 1, per_page: 5, q_organization_name: $json.firm, person_titles: ['Managing Partner','General Partner','Founding Partner','Managing Director'], person_seniorities: ['founder','owner','partner','c_suite'] }) }}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 1500
+            }
+          }
+        }
+      },
+      "name": "Apollo: find GP at firm",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2340,
+        1300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_ME",
+          "name": "Apollo x-api-key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst f = $('Parse Form D').item.json; const re = /(managing partner|general partner|founding partner|managing director|managing member)/i;\nconst people = ($input.first().json.people || []).filter(p => re.test(p.title||\"\"));\n// Prefer the person named in the Form D if Apollo lists them\nconst named = people.find(p => f.lastName && (p.last_name||\"\").toLowerCase() === f.lastName.toLowerCase());\nconst p = named || people[0];\nif (!p && !f.firstName) return [];\nconst org = p ? (p.organization || {}) : {};\nreturn [{ json: { icp: \"ICP3_FundManager\", sheetTab: \"ICP3_FundManager\", company: f.firm, domain: org.primary_domain || \"\", website: org.website_url || \"\",\n  industry: f.fundType, country: f.country, headcount: org.estimated_num_employees || \"\", stage: f.stage, amount: f.target, fdate: f.fileDate, investors: \"\",\n  personId: p ? p.id : null, firstName: p ? p.first_name : f.firstName, lastName: p ? p.last_name : f.lastName, title: p ? p.title : f.title, linkedin: p ? (p.linkedin_url||\"\") : \"\",\n  titles: [], seniorities: [], fits: { amount: f.target !== null, date: true, industry: true, headcount: !!org.estimated_num_employees } } }];\n"
+      },
+      "name": "Pick GP",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2600,
+        1300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $vars.GOOGLE_SHEET_ID }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Run_Log"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Run started (UTC)": "={{ $now.toUTC().toFormat('yyyy-MM-dd HH:mm') }}",
+            "Mode": "n8n",
+            "ICP": "all",
+            "Companies found": "={{ $('Filter + dedupe companies').all().length + $('Keep Fund I / Fund II').all().length }}",
+            "Leads exported": "={{ $('Append to ICP tab').all().length }}",
+            "Notes": "See n8n execution log for per-node counts"
+          },
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "name": "Run log",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1820,
+        560
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_ME",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Every Monday 07:00 (Europe/Berlin)": {
+      "main": [
+        [
+          {
+            "node": "Read Exclude tab",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Read Suppression tab",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Read ICP1 tab",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Read ICP2 tab",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Read ICP3 tab",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Exclude tab": {
+      "main": [
+        [
+          {
+            "node": "Merge lists",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Suppression tab": {
+      "main": [
+        [
+          {
+            "node": "Merge lists",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Read ICP1 tab": {
+      "main": [
+        [
+          {
+            "node": "Merge lists",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Read ICP2 tab": {
+      "main": [
+        [
+          {
+            "node": "Merge lists",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "Read ICP3 tab": {
+      "main": [
+        [
+          {
+            "node": "Merge lists",
+            "type": "main",
+            "index": 4
+          }
+        ]
+      ]
+    },
+    "Merge lists": {
+      "main": [
+        [
+          {
+            "node": "Build blocklists",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build blocklists": {
+      "main": [
+        [
+          {
+            "node": "ICP config",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "SEC EDGAR: Form D search",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ICP config": {
+      "main": [
+        [
+          {
+            "node": "Apollo: organization search",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apollo: organization search": {
+      "main": [
+        [
+          {
+            "node": "Filter + dedupe companies",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter + dedupe companies": {
+      "main": [
+        [
+          {
+            "node": "Loop companies",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop companies": {
+      "main": [
+        [
+          {
+            "node": "Run log",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Apollo: people search",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apollo: people search": {
+      "main": [
+        [
+          {
+            "node": "Pick decision-maker",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pick decision-maker": {
+      "main": [
+        [
+          {
+            "node": "Apollo: reveal email (1 credit)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Loop companies",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apollo: reveal email (1 credit)": {
+      "main": [
+        [
+          {
+            "node": "Attach email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Attach email": {
+      "main": [
+        [
+          {
+            "node": "Has email?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has email?": {
+      "main": [
+        [
+          {
+            "node": "Email present?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Hunter: email finder (fallback)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hunter: email finder (fallback)": {
+      "main": [
+        [
+          {
+            "node": "Attach Hunter email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Attach Hunter email": {
+      "main": [
+        [
+          {
+            "node": "Email present?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email present?": {
+      "main": [
+        [
+          {
+            "node": "ZeroBounce: validate",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Score lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ZeroBounce: validate": {
+      "main": [
+        [
+          {
+            "node": "Score lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Score lead": {
+      "main": [
+        [
+          {
+            "node": "Append to ICP tab",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append to ICP tab": {
+      "main": [
+        [
+          {
+            "node": "Loop companies",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SEC EDGAR: Form D search": {
+      "main": [
+        [
+          {
+            "node": "Keep Fund I / Fund II",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep Fund I / Fund II": {
+      "main": [
+        [
+          {
+            "node": "Loop funds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop funds": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Fetch Form D XML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Form D XML": {
+      "main": [
+        [
+          {
+            "node": "Parse Form D",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Form D": {
+      "main": [
+        [
+          {
+            "node": "Apollo: find GP at firm",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apollo: find GP at firm": {
+      "main": [
+        [
+          {
+            "node": "Pick GP",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pick GP": {
+      "main": [
+        [
+          {
+            "node": "Apollo: reveal email (1 credit)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Loop funds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "timezone": "Europe/Berlin",
+    "executionOrder": "v1",
+    "saveExecutionProgress": true,
+    "executionTimeout": 5400
+  },
+  "staticData": null,
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "pinData": {},
+  "tags": [
+    {
+      "name": "leadgen"
+    }
+  ]
+}

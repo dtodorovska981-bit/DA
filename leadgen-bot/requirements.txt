@@ -1,0 +1,10 @@
+requests>=2.32
+PyYAML>=6.0
+python-dotenv>=1.0
+gspread>=6.1
+google-auth>=2.29
+beautifulsoup4>=4.12
+tldextract>=5.1
+rich>=13.7
+pytest>=8.0
+responses>=0.25

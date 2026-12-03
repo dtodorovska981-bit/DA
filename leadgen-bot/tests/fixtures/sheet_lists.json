@@ -1,0 +1,9 @@
+{
+ "exclude": [
+  "excludedclient.com",
+  "Some Existing Client"
+ ],
+ "suppression": [
+  "sam@suppressed.io"
+ ]
+}
