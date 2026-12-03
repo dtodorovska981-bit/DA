@@ -37,26 +37,60 @@
       </nav>
       <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     </div>
-    <nav class="menu" id="menu" aria-label="Main" aria-hidden="true">
-      <div class="menu__inner">
-        <ol class="menu__links">
-          <li><a href="#brands"><span>01</span>Brand Formats</a></li>
-          <li><a href="#glance"><span>02</span>At a Glance</a></li>
-          <li><a href="#why"><span>03</span>Why Maison America</a></li>
-          <li><a href="#expertise"><span>04</span>Our Expertise</a></li>
-          <li><a href="#network"><span>05</span>Our Network</a></li>
-          <li><a href="#about"><span>06</span>About Us</a></li>
-          <li><a href="#faq"><span>07</span>FAQ</a></li>
-        </ol>
-        <div class="menu__aside">
-          <img src="assets/logo-symbol-light.svg" width="44" height="44" alt="">
-          <p class="menu__lead">Ready for North America?</p>
-          <p class="menu__text">Tell us about your brand and where you stand today. We will tell you, candidly, what it would take.</p>
-          <a class="sbtn sbtn--light" href="https://calendar.app.google/XhbSHv77HmeZZ76LA" target="_blank" rel="noopener"><span class="sbtn__stripe" aria-hidden="true"></span><span class="sbtn__body">Schedule a Call <span class="sbtn__arrow" aria-hidden="true">→</span></span></a>
-          <p class="menu__tag">European Brands. American Growth.</p>
+    <div class="menu" id="menu" aria-hidden="true">
+      <div class="drawer" role="dialog" aria-modal="true" aria-label="Menu">
+        <div class="drawer__main">
+          <div class="drawer__top">
+            <button class="drawer__close" type="button" aria-label="Close menu"><img src="assets/icons/close.svg" width="22" height="22" alt=""></button>
+            <img src="assets/logo-symbol.svg" width="34" height="34" alt="">
+          </div>
+          <nav class="drawer__nav" aria-label="Main">
+            <a href="#brands" data-panel="brands" class="is-current"><span>Our brands</span><i aria-hidden="true">›</i></a>
+            <a href="#why"><span>Why Maison America</span></a>
+            <a href="#expertise" data-panel="services"><span>Services</span><i aria-hidden="true">›</i></a>
+            <a href="#network"><span>Our network</span></a>
+            <a href="#about"><span>About us</span></a>
+            <a href="#faq"><span>FAQ</span></a>
+            <a class="drawer__call" href="https://calendar.app.google/XhbSHv77HmeZZ76LA" target="_blank" rel="noopener"><span>Schedule a Call</span></a>
+          </nav>
+          <ul class="drawer__contact">
+            <li><a href="https://calendar.app.google/XhbSHv77HmeZZ76LA" target="_blank" rel="noopener"><img src="assets/icons/call.svg" width="16" height="16" alt="">Call Us</a></li>
+            <li><a href="https://calendar.app.google/XhbSHv77HmeZZ76LA" target="_blank" rel="noopener"><img src="assets/icons/calendar.svg" width="15" height="16" alt="">Schedule a Call</a></li>
+            <li><span><img src="assets/icons/pin.svg" width="12" height="16" alt="">Based in Miami</span></li>
+          </ul>
+        </div>
+        <div class="drawer__side">
+          <div class="drawer__panel is-active" data-panel="brands">
+            <p class="drawer__eyebrow">Our brands · Six formats</p>
+            <p class="drawer__title">Discover our European food franchise brands</p>
+            <p class="drawer__sub">Ready to open across North America</p>
+            <ul class="drawer__list">
+              <li><a href="#brands"><span>Bakery</span><img src="assets/card-bakery.webp" width="46" height="46" alt="" loading="lazy"></a></li>
+              <li><a href="#brands"><span>Coffee</span><img src="assets/card-coffee.webp" width="46" height="46" alt="" loading="lazy"></a></li>
+              <li><a href="#brands"><span>Patisserie</span><img src="assets/card-patisserie.webp" width="46" height="46" alt="" loading="lazy"></a></li>
+              <li><a href="#brands"><span>Gelato</span><img src="assets/card-gelato.webp" width="46" height="46" alt="" loading="lazy"></a></li>
+              <li><a href="#brands"><span>Tapas</span><img src="assets/card-tapas.webp" width="46" height="46" alt="" loading="lazy"></a></li>
+              <li><a href="#brands"><span>Brasserie</span><img src="assets/card-brasserie.webp" width="46" height="46" alt="" loading="lazy"></a></li>
+            </ul>
+          </div>
+          <div class="drawer__panel" data-panel="services">
+            <p class="drawer__eyebrow">Services · Four practices</p>
+            <p class="drawer__title">From first market to national scale</p>
+            <p class="drawer__sub">Franchise expansion services for European food brands</p>
+            <ul class="drawer__list">
+              <li><a href="#expertise"><span>Market Strategy</span><img src="assets/service-1.webp" width="46" height="46" alt="" loading="lazy"></a></li>
+              <li><a href="#expertise"><span>Franchise Development</span><img src="assets/service-2.webp" width="46" height="46" alt="" loading="lazy"></a></li>
+              <li><a href="#expertise"><span>Partnerships &amp; Capital</span><img src="assets/service-3.webp" width="46" height="46" alt="" loading="lazy"></a></li>
+              <li><a href="#expertise"><span>Acquisitions &amp; Execution</span><img src="assets/service-4.webp" width="46" height="46" alt="" loading="lazy"></a></li>
+            </ul>
+          </div>
+          <a class="drawer__feature" href="https://calendar.app.google/XhbSHv77HmeZZ76LA" target="_blank" rel="noopener">
+            <img src="assets/menu-feature.webp" alt="" loading="lazy">
+            <span class="drawer__glass"><strong>Book a Consultation Call</strong><em>Your brand, your ambition and where you stand.</em></span>
+          </a>
         </div>
       </div>
-    </nav>
+    </div>
   </header>
 
   <a class="sbtn floating-cta" href="https://calendar.app.google/XhbSHv77HmeZZ76LA" target="_blank" rel="noopener"><span class="sbtn__stripe" aria-hidden="true"></span><span class="sbtn__body">Schedule a Call <span class="sbtn__arrow" aria-hidden="true">→</span></span></a>
@@ -399,14 +433,16 @@
         </div>
       </a>
       <nav class="footer__links" aria-label="Footer">
-        <a href="#expertise">Our Expertise</a>
+        <a href="#brands">Our Brands</a>
+        <a href="#why">Why Maison America</a>
+        <a href="#expertise">Services</a>
         <a href="#network">Our Network</a>
         <a href="#about">About Us</a>
-        <a href="#">Privacy Policy</a>
+        <a href="#faq">FAQ</a>
       </nav>
       <div class="footer__bar">
-        <p>Maison America | European Brands. American Growth.</p>
-        <p>Last updated: November 2026</p>
+        <p>© <span data-year>2026</span> Maison America. All rights reserved.</p>
+        <p class="footer__meta"><span>Miami, Florida</span><a href="#">Privacy Policy</a><a href="#contact">Contact</a></p>
       </div>
     </div>
   </footer>

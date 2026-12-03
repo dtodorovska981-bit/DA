@@ -18,11 +18,27 @@
   }
   if (toggle && menu) {
     toggle.addEventListener('click', function () { setMenu(!menu.classList.contains('is-open')); });
-    menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+    menu.addEventListener('click', function (e) {
+      if (e.target === menu || e.target.closest('a') || e.target.closest('.drawer__close')) setMenu(false);
+    });
+    // "Our brands" and "Services" each show their own list in the side panel
+    Array.prototype.forEach.call(menu.querySelectorAll('.drawer__nav a[data-panel]'), function (link) {
+      function activate() {
+        Array.prototype.forEach.call(menu.querySelectorAll('.drawer__nav a'), function (l) { l.classList.toggle('is-current', l === link); });
+        Array.prototype.forEach.call(menu.querySelectorAll('.drawer__panel'), function (pnl) {
+          pnl.classList.toggle('is-active', pnl.getAttribute('data-panel') === link.getAttribute('data-panel'));
+        });
+      }
+      link.addEventListener('mouseenter', activate);
+      link.addEventListener('focus', activate);
+    });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && menu.classList.contains('is-open')) { setMenu(false); toggle.focus(); }
     });
   }
+
+  var yearEl = document.querySelector('[data-year]');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
 
   var reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
