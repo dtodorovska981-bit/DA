@@ -334,6 +334,12 @@ html.menu-open { overflow: hidden; }
 .cta__body { flex: 1; min-width: 0; padding: 120px 110px; }
 .cta__title { margin-top: 22px; font-size: 64px; line-height: 1.05; }
 .cta__text { margin-top: 22px; font-size: 18px; line-height: 1.65; color: rgba(13, 33, 52, .85); }
+.pform { margin-top: 48px; border-radius: 8px; overflow: hidden; background: #fff; box-shadow: inset 0 0 0 1px rgba(13, 33, 52, .12); }
+.pform iframe { display: block; width: 100%; height: 1400px; border: 0; }
+.pform__alt { margin-top: 14px; font-size: 14px; line-height: 1.5; color: rgba(13, 33, 52, .7); }
+.pform__alt a { text-underline-offset: 3px; }
+.pform__alt a:hover { color: var(--terracotta); }
+@media (max-width: 720px) { .pform { margin-top: 32px; } .pform iframe { height: 1480px; } }
 .form { margin-top: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 26px 24px; }
 .field { display: flex; flex-direction: column; gap: 8px; }
 .field--full, .consent, .form__submit, .form__status { grid-column: 1 / -1; }
