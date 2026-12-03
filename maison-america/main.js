@@ -37,9 +37,9 @@
       map.insertBefore(ring, dot);
     });
     // North American cities (the last three) arrive after the routes have crossed.
-    Array.prototype.forEach.call(map.querySelectorAll('.map__pin, .map__dot, .map__city'), function (el) {
+    Array.prototype.forEach.call(map.querySelectorAll('.map__halo, .map__dot, .map__city'), function (el) {
       var i = +el.style.getPropertyValue('--i');
-      if (i >= 3) el.style.setProperty('--t', (1.25 + (i - 3) * 0.07) + 's');
+      if (i >= 3) el.style.setProperty('--t', (1.5 + (i - 3) * 0.07) + 's');
     });
     map.classList.add('is-armed');
     var mapIO = new IntersectionObserver(function (entries) {
@@ -51,6 +51,54 @@
     mapIO.observe(map);
   }
 
+  /* Hero photo slider: slides on its own, dots jump to a photo */
+  var hero = document.querySelector('.hero');
+  if (hero) {
+    var track = hero.querySelector('.hero__track');
+    var slides = hero.querySelectorAll('.hero__slide');
+    var dots = hero.querySelectorAll('.hero__dots button');
+    var current = 0, timer = null, hovering = false;
+    function show(n) {
+      current = (n + slides.length) % slides.length;
+      track.style.transform = 'translate3d(' + (-current * 100) + '%,0,0)';
+      Array.prototype.forEach.call(slides, function (sl, i) {
+        sl.classList.toggle('is-active', i === current);
+        var img = sl.querySelector('img');
+        if (img && img.loading === 'lazy') img.loading = 'eager';
+      });
+      Array.prototype.forEach.call(dots, function (d, i) {
+        d.classList.toggle('is-active', i === current);
+        d.setAttribute('aria-selected', String(i === current));
+      });
+    }
+    function play() {
+      clearInterval(timer);
+      if (reduceMotion) return;
+      timer = setInterval(function () { if (!hovering && !document.hidden) show(current + 1); }, 6000);
+    }
+    Array.prototype.forEach.call(dots, function (d, i) {
+      d.addEventListener('click', function () { show(i); play(); });
+    });
+    hero.addEventListener('mouseenter', function () { hovering = true; });
+    hero.addEventListener('mouseleave', function () { hovering = false; });
+    var sx = null;
+    hero.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+    hero.addEventListener('touchend', function (e) {
+      if (sx === null) return;
+      var dx = e.changedTouches[0].clientX - sx; sx = null;
+      if (Math.abs(dx) > 40) { show(current + (dx < 0 ? 1 : -1)); play(); }
+    });
+    show(0);
+    play();
+  }
+
+  /* Floating call button steps aside once the contact form is on screen */
+  var floating = document.querySelector('.floating-cta');
+  var contact = document.getElementById('contact');
+  if (floating && contact && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) { floating.classList.toggle('is-hidden', e[0].isIntersecting); }, { rootMargin: '0px 0px -30% 0px' }).observe(contact);
+  }
+
   /* Scroll-linked touches: header state, hero and quote photo parallax */
   var heroImg = document.querySelector('.hero__scene img');
   var quoteImg = document.querySelector('.quote__card > img');
@@ -58,7 +106,7 @@
   function onScroll() {
     ticking = false;
     var y = window.scrollY;
-    header.classList.toggle('is-scrolled', y > 40);
+    header.classList.toggle('is-scrolled', y > 60);
     if (reduceMotion) return;
     if (heroImg && y < 1400) heroImg.style.setProperty('--py', (y * 0.14).toFixed(1) + 'px');
     if (quoteImg) {

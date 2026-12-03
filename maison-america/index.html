@@ -18,18 +18,24 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
+  <!-- ANNOUNCEMENT -->
+  <p class="announce" id="top">Let's grow together &nbsp;·&nbsp; <a href="https://calendar.app.google/XhbSHv77HmeZZ76LA" target="_blank" rel="noopener">Book a consultation call</a></p>
+
   <!-- HEADER -->
-  <header class="header" id="top">
+  <header class="header">
     <div class="header__bar">
-      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
       <a class="brand" href="#top" aria-label="Maison America home">
-        <img src="assets/logo-symbol.svg" width="46" height="46" alt="">
+        <img src="assets/logo-symbol.svg" width="34" height="34" alt="">
         <span>MAISON AMERICA</span>
       </a>
-      <div class="header__actions">
-        <a class="sbtn sbtn--sm sbtn--outline" href="https://calendar.app.google/XhbSHv77HmeZZ76LA" target="_blank" rel="noopener"><span class="sbtn__stripe" aria-hidden="true"></span><span class="sbtn__body">Call Us <span class="sbtn__arrow" aria-hidden="true">→</span></span></a>
-        <a class="sbtn sbtn--sm" href="https://calendar.app.google/XhbSHv77HmeZZ76LA" target="_blank" rel="noopener"><span class="sbtn__stripe" aria-hidden="true"></span><span class="sbtn__body">Schedule a Call <span class="sbtn__arrow" aria-hidden="true">→</span></span></a>
-      </div>
+      <nav class="header__nav" aria-label="Sections">
+        <a href="#brands">Our Brands</a>
+        <a href="#why">Why Maison America</a>
+        <a href="#expertise">Services</a>
+        <a href="#about">About Us</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     </div>
     <nav class="menu" id="menu" aria-label="Main" aria-hidden="true">
       <div class="menu__inner">
@@ -53,15 +59,28 @@
     </nav>
   </header>
 
+  <a class="sbtn floating-cta" href="https://calendar.app.google/XhbSHv77HmeZZ76LA" target="_blank" rel="noopener"><span class="sbtn__stripe" aria-hidden="true"></span><span class="sbtn__body">Schedule a Call <span class="sbtn__arrow" aria-hidden="true">→</span></span></a>
+
   <main id="main">
 
     <!-- HERO -->
-    <section class="section hero">
-      <div class="hero__scene" aria-hidden="true"><img src="assets/crowd-scene.webp" alt="" fetchpriority="high"></div>
-      <div class="hero__sky" aria-hidden="true"></div>
+    <section class="section hero" aria-roledescription="carousel" aria-label="Maison America">
+      <div class="hero__track" aria-hidden="true">
+        <div class="hero__slide"><img src="assets/hero-1.webp" alt="" fetchpriority="high"></div>
+        <div class="hero__slide"><img src="assets/hero-2.webp" alt="" loading="lazy"></div>
+        <div class="hero__slide"><img src="assets/hero-3.webp" alt="" loading="lazy"></div>
+      </div>
+      <div class="hero__shade" aria-hidden="true"></div>
       <div class="hero__copy">
+        <p class="hero__eyebrow">Franchise expansion services for European food brands</p>
         <h1 class="hero__title">European Brands. <em>American Growth.</em></h1>
         <p class="hero__lede">Maison America helps ambitious European food franchise brands take on North America.</p>
+        <a class="hero__cta" href="https://calendar.app.google/XhbSHv77HmeZZ76LA" target="_blank" rel="noopener">Book a Consultation Call <img src="assets/icons/arrow-long.svg" width="36" height="12" alt=""></a>
+      </div>
+      <div class="hero__dots" role="tablist" aria-label="Hero photos">
+        <button type="button" role="tab" aria-selected="true" aria-label="Photo 1" class="is-active"></button>
+        <button type="button" role="tab" aria-selected="false" aria-label="Photo 2"></button>
+        <button type="button" role="tab" aria-selected="false" aria-label="Photo 3"></button>
       </div>
     </section>
 
@@ -172,94 +191,31 @@
           <p class="why__lede">Our partners have spent 20+ years growing franchise systems. We bring that playbook to your brand, so your North American growth starts at speed.</p>
         </div>
         <div class="map-card">
-          <div class="map" role="img" aria-label="Map of routes from Europe to North America: Paris to New York, Milan to Miami and Lisbon to Montreal">
-            <img class="map__stripe" src="assets/map/stripe-0.svg" alt="" loading="lazy" style="--i:0;left:0.0000%;top:0.0000%;width:1.3021%;height:44.3750%">
-            <img class="map__stripe" src="assets/map/stripe-1.svg" alt="" loading="lazy" style="--i:1;left:1.5625%;top:0.0000%;width:1.3021%;height:62.5000%">
-            <img class="map__stripe" src="assets/map/stripe-2.svg" alt="" loading="lazy" style="--i:2;left:3.1250%;top:0.6250%;width:1.3021%;height:67.5000%">
-            <img class="map__stripe" src="assets/map/stripe-3.svg" alt="" loading="lazy" style="--i:3;left:4.6875%;top:1.8750%;width:1.3021%;height:69.3751%">
-            <img class="map__stripe" src="assets/map/stripe-4.svg" alt="" loading="lazy" style="--i:4;left:6.2500%;top:0.0000%;width:1.3021%;height:76.8750%">
-            <img class="map__stripe" src="assets/map/stripe-5.svg" alt="" loading="lazy" style="--i:5;left:7.8125%;top:0.0000%;width:1.3021%;height:81.8750%">
-            <img class="map__stripe" src="assets/map/stripe-6.svg" alt="" loading="lazy" style="--i:6;left:9.3750%;top:0.0000%;width:1.3021%;height:86.8749%">
-            <img class="map__stripe" src="assets/map/stripe-7.svg" alt="" loading="lazy" style="--i:7;left:10.9375%;top:0.0000%;width:1.3021%;height:85.0000%">
-            <img class="map__stripe" src="assets/map/stripe-8.svg" alt="" loading="lazy" style="--i:8;left:12.5000%;top:0.0000%;width:1.3021%;height:92.5000%">
-            <img class="map__stripe" src="assets/map/stripe-9.svg" alt="" loading="lazy" style="--i:9;left:14.0625%;top:0.0000%;width:1.3021%;height:94.3749%">
-            <img class="map__stripe" src="assets/map/stripe-10.svg" alt="" loading="lazy" style="--i:10;left:15.6250%;top:0.0000%;width:1.3021%;height:96.2500%">
-            <img class="map__stripe" src="assets/map/stripe-11.svg" alt="" loading="lazy" style="--i:11;left:17.1875%;top:0.0000%;width:1.3021%;height:97.4999%">
-            <img class="map__stripe" src="assets/map/stripe-12.svg" alt="" loading="lazy" style="--i:12;left:18.7500%;top:0.0000%;width:1.3021%;height:97.4999%">
-            <img class="map__stripe" src="assets/map/stripe-13.svg" alt="" loading="lazy" style="--i:13;left:20.3125%;top:0.0000%;width:1.3021%;height:99.3750%">
-            <img class="map__stripe" src="assets/map/stripe-14.svg" alt="" loading="lazy" style="--i:14;left:21.8750%;top:1.2500%;width:1.3021%;height:98.1249%">
-            <img class="map__stripe" src="assets/map/stripe-15.svg" alt="" loading="lazy" style="--i:15;left:23.4375%;top:3.1250%;width:1.3021%;height:96.2500%">
-            <img class="map__stripe" src="assets/map/stripe-16.svg" alt="" loading="lazy" style="--i:16;left:25.0000%;top:0.6250%;width:1.3021%;height:98.7499%">
-            <img class="map__stripe" src="assets/map/stripe-17.svg" alt="" loading="lazy" style="--i:17;left:26.5625%;top:0.0000%;width:1.3021%;height:88.1250%">
-            <img class="map__stripe" src="assets/map/stripe-18.svg" alt="" loading="lazy" style="--i:18;left:28.1250%;top:0.6250%;width:1.3021%;height:89.3750%">
-            <img class="map__stripe" src="assets/map/stripe-19.svg" alt="" loading="lazy" style="--i:19;left:29.6875%;top:0.0000%;width:1.3021%;height:94.3749%">
-            <img class="map__stripe" src="assets/map/stripe-20.svg" alt="" loading="lazy" style="--i:20;left:31.2500%;top:0.0000%;width:1.3021%;height:93.7499%">
-            <img class="map__stripe" src="assets/map/stripe-21.svg" alt="" loading="lazy" style="--i:21;left:32.8125%;top:0.0000%;width:1.3021%;height:94.3749%">
-            <img class="map__stripe" src="assets/map/stripe-22.svg" alt="" loading="lazy" style="--i:22;left:34.3750%;top:0.0000%;width:1.3021%;height:93.7499%">
-            <img class="map__stripe" src="assets/map/stripe-23.svg" alt="" loading="lazy" style="--i:23;left:35.9375%;top:4.3750%;width:1.3021%;height:89.9999%">
-            <img class="map__stripe" src="assets/map/stripe-24.svg" alt="" loading="lazy" style="--i:24;left:37.5000%;top:6.2500%;width:1.3021%;height:46.2499%">
-            <img class="map__stripe" src="assets/map/stripe-25.svg" alt="" loading="lazy" style="--i:25;left:39.0625%;top:29.3750%;width:1.3021%;height:70.0000%">
-            <img class="map__stripe" src="assets/map/stripe-26.svg" alt="" loading="lazy" style="--i:26;left:40.6250%;top:33.1250%;width:1.3021%;height:14.3750%">
-            <img class="map__stripe" src="assets/map/stripe-27.svg" alt="" loading="lazy" style="--i:27;left:42.1875%;top:0.0000%;width:1.3021%;height:48.1250%">
-            <img class="map__stripe" src="assets/map/stripe-28.svg" alt="" loading="lazy" style="--i:28;left:43.7500%;top:0.0000%;width:1.3021%;height:48.7500%">
-            <img class="map__stripe" src="assets/map/stripe-29.svg" alt="" loading="lazy" style="--i:29;left:45.3125%;top:0.0000%;width:1.3021%;height:19.9999%">
-            <img class="map__stripe" src="assets/map/stripe-30.svg" alt="" loading="lazy" style="--i:30;left:46.8750%;top:0.0000%;width:1.3021%;height:21.8750%">
-            <img class="map__stripe" src="assets/map/stripe-31.svg" alt="" loading="lazy" style="--i:31;left:48.4375%;top:0.0000%;width:1.3021%;height:23.1250%">
-            <img class="map__stripe" src="assets/map/stripe-32.svg" alt="" loading="lazy" style="--i:32;left:50.0000%;top:0.0000%;width:1.3021%;height:21.8750%">
-            <img class="map__stripe" src="assets/map/stripe-33.svg" alt="" loading="lazy" style="--i:33;left:51.5625%;top:0.0000%;width:1.3021%;height:11.8750%">
-            <img class="map__stripe" src="assets/map/stripe-34.svg" alt="" loading="lazy" style="--i:34;left:53.1250%;top:0.0000%;width:1.3021%;height:10.6250%">
-            <img class="map__stripe" src="assets/map/stripe-35.svg" alt="" loading="lazy" style="--i:35;left:54.6875%;top:0.0000%;width:1.3021%;height:8.7500%">
-            <img class="map__stripe" src="assets/map/stripe-36.svg" alt="" loading="lazy" style="--i:36;left:56.2500%;top:0.0000%;width:1.3021%;height:5.0000%">
-            <img class="map__stripe" src="assets/map/stripe-37.svg" alt="" loading="lazy" style="--i:37;left:57.8125%;top:0.0000%;width:1.3021%;height:4.3750%">
-            <img class="map__stripe" src="assets/map/stripe-38.svg" alt="" loading="lazy" style="--i:38;left:59.3750%;top:0.0000%;width:1.3021%;height:3.1250%">
-            <img class="map__stripe" src="assets/map/stripe-39.svg" alt="" loading="lazy" style="--i:39;left:60.9375%;top:0.0000%;width:1.3021%;height:98.7499%">
-            <img class="map__stripe" src="assets/map/stripe-40.svg" alt="" loading="lazy" style="--i:40;left:62.5000%;top:9.3750%;width:1.3021%;height:6.2500%">
-            <img class="map__stripe" src="assets/map/stripe-41.svg" alt="" loading="lazy" style="--i:41;left:64.0625%;top:8.1250%;width:1.3021%;height:91.2499%">
-            <img class="map__stripe" src="assets/map/stripe-42.svg" alt="" loading="lazy" style="--i:42;left:65.6250%;top:8.7500%;width:1.3021%;height:90.6249%">
-            <img class="map__stripe" src="assets/map/stripe-43.svg" alt="" loading="lazy" style="--i:43;left:67.1875%;top:78.7500%;width:1.3021%;height:20.6249%">
-            <img class="map__stripe" src="assets/map/stripe-44.svg" alt="" loading="lazy" style="--i:44;left:68.7500%;top:34.3750%;width:1.3021%;height:64.9999%">
-            <img class="map__stripe" src="assets/map/stripe-45.svg" alt="" loading="lazy" style="--i:45;left:70.3125%;top:18.1250%;width:1.3021%;height:81.2500%">
-            <img class="map__stripe" src="assets/map/stripe-46.svg" alt="" loading="lazy" style="--i:46;left:71.8750%;top:26.2500%;width:1.3021%;height:73.1249%">
-            <img class="map__stripe" src="assets/map/stripe-47.svg" alt="" loading="lazy" style="--i:47;left:73.4375%;top:21.8750%;width:1.3021%;height:77.5000%">
-            <img class="map__stripe" src="assets/map/stripe-48.svg" alt="" loading="lazy" style="--i:48;left:75.0000%;top:35.0000%;width:1.3021%;height:64.3749%">
-            <img class="map__stripe" src="assets/map/stripe-49.svg" alt="" loading="lazy" style="--i:49;left:76.5625%;top:38.7500%;width:1.3021%;height:60.6249%">
-            <img class="map__stripe" src="assets/map/stripe-50.svg" alt="" loading="lazy" style="--i:50;left:78.1250%;top:16.8750%;width:1.3021%;height:82.4999%">
-            <img class="map__stripe" src="assets/map/stripe-51.svg" alt="" loading="lazy" style="--i:51;left:79.6875%;top:15.0000%;width:1.3021%;height:84.3750%">
-            <img class="map__stripe" src="assets/map/stripe-52.svg" alt="" loading="lazy" style="--i:52;left:81.2500%;top:11.8750%;width:1.3021%;height:87.4999%">
-            <img class="map__stripe" src="assets/map/stripe-53.svg" alt="" loading="lazy" style="--i:53;left:82.8125%;top:3.1250%;width:1.3021%;height:96.2500%">
-            <img class="map__stripe" src="assets/map/stripe-54.svg" alt="" loading="lazy" style="--i:54;left:84.3750%;top:1.2500%;width:1.3021%;height:98.1249%">
-            <img class="map__stripe" src="assets/map/stripe-55.svg" alt="" loading="lazy" style="--i:55;left:85.9375%;top:0.0000%;width:1.3021%;height:99.3750%">
-            <img class="map__stripe" src="assets/map/stripe-56.svg" alt="" loading="lazy" style="--i:56;left:87.5000%;top:0.0000%;width:1.3021%;height:99.3750%">
-            <img class="map__stripe" src="assets/map/stripe-57.svg" alt="" loading="lazy" style="--i:57;left:89.0625%;top:0.0000%;width:1.3021%;height:99.3750%">
-            <img class="map__stripe" src="assets/map/stripe-58.svg" alt="" loading="lazy" style="--i:58;left:90.6250%;top:0.0000%;width:1.3021%;height:99.3750%">
-            <img class="map__stripe" src="assets/map/stripe-59.svg" alt="" loading="lazy" style="--i:59;left:92.1875%;top:0.0000%;width:1.3021%;height:99.3750%">
-            <img class="map__stripe" src="assets/map/stripe-60.svg" alt="" loading="lazy" style="--i:60;left:93.7500%;top:0.0000%;width:1.3021%;height:99.3750%">
-            <img class="map__stripe" src="assets/map/stripe-61.svg" alt="" loading="lazy" style="--i:61;left:95.3125%;top:1.8750%;width:1.3021%;height:97.4999%">
-            <img class="map__stripe" src="assets/map/stripe-62.svg" alt="" loading="lazy" style="--i:62;left:96.8750%;top:2.5000%;width:1.3021%;height:96.8750%">
-            <img class="map__stripe" src="assets/map/stripe-63.svg" alt="" loading="lazy" style="--i:63;left:98.4375%;top:5.0000%;width:1.3021%;height:94.3749%">
-            <img class="map__route" src="assets/map/route-paris-ny.svg" alt="" loading="lazy" style="--i:0;left:31.6506%;top:29.4905%;width:45.1432%;height:29.7666%">
-            <img class="map__route" src="assets/map/route-milan-miami.svg" alt="" loading="lazy" style="--i:1;left:28.0110%;top:38.1153%;width:52.8060%;height:44.7967%">
-            <img class="map__route" src="assets/map/route-lisbon-montreal.svg" alt="" loading="lazy" style="--i:2;left:31.4516%;top:36.3871%;width:38.9516%;height:27.2903%">
-            <img class="map__dot" src="assets/map/city.svg" alt="" loading="lazy" style="--i:0;left:76.3540%;top:43.9838%;width:0.6510%;height:1.5625%">
-            <img class="map__pin" src="assets/map/pin.svg" alt="" loading="lazy" style="--i:0;left:74.9218%;top:37.1090%;width:3.5156%;height:8.4375%">
-            <img class="map__dot" src="assets/map/city.svg" alt="" loading="lazy" style="--i:1;left:80.3774%;top:50.0632%;width:0.6510%;height:1.5625%">
-            <img class="map__pin" src="assets/map/pin.svg" alt="" loading="lazy" style="--i:1;left:78.9452%;top:43.1884%;width:3.5156%;height:8.4375%">
-            <img class="map__dot" src="assets/map/city.svg" alt="" loading="lazy" style="--i:2;left:69.5895%;top:61.5000%;width:0.6510%;height:1.5625%">
-            <img class="map__pin" src="assets/map/pin.svg" alt="" loading="lazy" style="--i:2;left:68.1573%;top:54.6251%;width:3.5156%;height:8.4375%">
-            <img class="map__dot" src="assets/map/city.svg" alt="" loading="lazy" style="--i:3;left:27.7992%;top:81.8593%;width:0.6510%;height:1.5625%">
-            <img class="map__pin" src="assets/map/pin.svg" alt="" loading="lazy" style="--i:3;left:26.3669%;top:74.9845%;width:3.5156%;height:8.4375%">
-            <img class="map__dot" src="assets/map/city.svg" alt="" loading="lazy" style="--i:4;left:31.4387%;top:58.2038%;width:0.6510%;height:1.5625%">
-            <img class="map__pin" src="assets/map/pin.svg" alt="" loading="lazy" style="--i:4;left:30.0065%;top:51.3290%;width:3.5156%;height:8.4375%">
-            <img class="map__dot" src="assets/map/city.svg" alt="" loading="lazy" style="--i:5;left:31.6702%;top:50.0632%;width:0.6510%;height:1.5625%">
-            <img class="map__pin" src="assets/map/pin.svg" alt="" loading="lazy" style="--i:5;left:30.2379%;top:43.1884%;width:3.5156%;height:8.4375%">
-            <span class="map__city" style="--i:0;left:77.5202%;top:42.8051%">PARIS</span>
-            <span class="map__city" style="--i:1;left:81.5435%;top:50.4464%">MILAN</span>
-            <span class="map__city" style="--i:2;left:70.7556%;top:60.3213%">LISBON</span>
-            <span class="map__city" style="--i:3;left:22.8460%;top:80.6806%">MIAMI</span>
-            <span class="map__city" style="--i:4;left:24.0113%;top:58.5871%">NEW YORK</span>
-            <span class="map__city" style="--i:5;left:22.5000%;top:46.3000%">MONTREAL</span>
-            <span class="map__region" style="left:12.6065%;top:25.4264%">NORTH AMERICA</span>
-            <span class="map__region" style="left:73.8048%;top:22.3006%">EUROPE</span>
+          <div class="map" role="img" aria-label="Map of routes across the Atlantic: Paris to New York, Milan to Montreal and Lisbon to Miami">
+            <img class="map__land" src="assets/map/land.svg" alt="" loading="lazy">
+            <img class="map__route" src="assets/map/routes.svg" alt="" loading="lazy">
+            <img class="map__halo" src="assets/map/halo.svg" alt="" loading="lazy" style="--i:0;left:78.6533%;top:40.1875%;width:1.3393%;height:2.8125%">
+            <img class="map__dot" src="assets/map/dot.svg" alt="" loading="lazy" style="--i:0;left:78.9137%;top:40.7344%;width:0.8185%;height:1.7188%">
+            <img class="map__halo" src="assets/map/halo.svg" alt="" loading="lazy" style="--i:1;left:82.7976%;top:46.5625%;width:1.3393%;height:2.8125%">
+            <img class="map__dot" src="assets/map/dot.svg" alt="" loading="lazy" style="--i:1;left:83.0580%;top:47.1094%;width:0.8185%;height:1.7188%">
+            <img class="map__halo" src="assets/map/halo.svg" alt="" loading="lazy" style="--i:2;left:71.6815%;top:58.1406%;width:1.3393%;height:2.8125%">
+            <img class="map__dot" src="assets/map/dot.svg" alt="" loading="lazy" style="--i:2;left:71.9420%;top:58.6875%;width:0.8185%;height:1.7188%">
+            <img class="map__halo" src="assets/map/halo.svg" alt="" loading="lazy" style="--i:3;left:28.6012%;top:77.7344%;width:1.3393%;height:2.8125%">
+            <img class="map__dot" src="assets/map/dot.svg" alt="" loading="lazy" style="--i:3;left:28.8616%;top:78.2812%;width:0.8185%;height:1.7188%">
+            <img class="map__halo" src="assets/map/halo.svg" alt="" loading="lazy" style="--i:4;left:32.3512%;top:54.8438%;width:1.3393%;height:2.8125%">
+            <img class="map__dot" src="assets/map/dot.svg" alt="" loading="lazy" style="--i:4;left:32.6116%;top:55.3906%;width:0.8185%;height:1.7188%">
+            <img class="map__halo" src="assets/map/halo.svg" alt="" loading="lazy" style="--i:5;left:32.6190%;top:46.6094%;width:1.3393%;height:2.8125%">
+            <img class="map__dot" src="assets/map/dot.svg" alt="" loading="lazy" style="--i:5;left:32.8795%;top:47.1562%;width:0.8185%;height:1.7188%">
+            <span class="map__city" style="--i:0;left:80.3646%;top:40.5781%">PARIS</span>
+            <span class="map__city" style="--i:1;left:84.5089%;top:46.9531%">MILAN</span>
+            <span class="map__city" style="--i:2;right:28.6905%;top:58.5312%">LISBON</span>
+            <span class="map__city" style="--i:3;left:30.3125%;top:78.1250%">MIAMI</span>
+            <span class="map__city" style="--i:4;left:34.0625%;top:55.2344%">NEW YORK</span>
+            <span class="map__city" style="--i:5;right:67.7530%;top:47.0000%">MONTREAL</span>
+            <span class="map__region" style="left:10.0818%;top:42.3438%">North America</span>
+            <span class="map__region" style="left:84.8214%;top:28.2813%">Europe</span>
+            <span class="map__ocean" style="left:45.6473%;top:73.4375%">Atlantic Ocean</span>
+            <span class="map__frame"></span>
           </div>
         </div>
         <ol class="steps">
