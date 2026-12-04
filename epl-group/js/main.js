@@ -406,6 +406,32 @@
     });
   }
 
+  /* ---------- Accelerator, "/how we run it": the drawn sprout leans toward the mouse,
+     and the petals pause while the section is off screen ---------- */
+  var sproutSec = document.querySelector('[data-sprout]');
+  if (sproutSec) {
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { sproutSec.classList.toggle('is-offscreen', !es[0].isIntersecting); }).observe(sproutSec);
+    }
+    var sproutMark = sproutSec.querySelector('.acc-mark');
+    if (sproutMark && !reduce) {
+      var sLean = 0, sVel = 0, sTo = 0, sRaf = 0;
+      var sproutTick = function () {
+        sVel = sVel * 0.88 + (sTo - sLean) * 0.045;
+        sLean += sVel;
+        sproutMark.style.setProperty('--lean', sLean.toFixed(3));
+        sRaf = (Math.abs(sVel) > 0.003 || Math.abs(sTo - sLean) > 0.01) ? requestAnimationFrame(sproutTick) : 0;
+      };
+      sproutSec.addEventListener('pointermove', function (ev) {
+        if (ev.pointerType === 'touch') return;
+        var r = sproutMark.getBoundingClientRect();
+        sTo = Math.max(-1, Math.min(1, (ev.clientX - (r.left + r.width / 2)) / (window.innerWidth * 0.5))) * 9;
+        if (!sRaf) sRaf = requestAnimationFrame(sproutTick);
+      });
+      sproutSec.addEventListener('pointerleave', function () { sTo = 0; if (!sRaf) sRaf = requestAnimationFrame(sproutTick); });
+    }
+  }
+
   /* ---------- EPL Circle: line map of host cities ----------
      A glow follows the mouse across the map. With no mouse on it (and on touch screens),
      the glow moves from city to city on its own. */

@@ -1813,8 +1813,27 @@ ACCELERATOR = f'''    <section class="acc-hero" aria-labelledby="acc-title">
 {people_cards(only=3)}      </div>
     </section>
 
-    <section class="acc-principle">
+    <section class="acc-principle" data-sprout>
+      <div class="acc-petals" aria-hidden="true">{"".join(f'<i class="q{n}"></i>' for n in range(1, 10))}</div>
       <div class="wrap">
+        <div class="acc-mark r r--fade" aria-hidden="true">
+          <svg viewBox="0 0 160 150" focusable="false">
+            <path class="acc-mark__soil" d="M26 141H134"/>
+            <g class="acc-mark__lean">
+              <path class="acc-mark__stem" pathLength="1" d="M80 141C80 118 79 100 80 80"/>
+              <g class="acc-mark__leaf acc-mark__leaf--l">
+                <path class="acc-mark__fill" d="M80 82C58 80 34 62 28 28C56 32 78 54 80 82Z"/>
+                <path class="acc-mark__line" pathLength="1" d="M80 82C58 80 34 62 28 28C56 32 78 54 80 82Z"/>
+                <path class="acc-mark__rib" pathLength="1" d="M80 82C66 66 50 46 28 28"/>
+              </g>
+              <g class="acc-mark__leaf acc-mark__leaf--r">
+                <path class="acc-mark__fill" d="M80 76C82 50 102 24 136 16C134 46 112 70 80 76Z"/>
+                <path class="acc-mark__line" pathLength="1" d="M80 76C82 50 102 24 136 16C134 46 112 70 80 76Z"/>
+                <path class="acc-mark__rib" pathLength="1" d="M80 76C96 56 114 34 136 16"/>
+              </g>
+            </g>
+          </svg>
+        </div>
         <p class="acc-principle__k r">/How we run it</p>
         <blockquote class="r" style="--d:1"><p>“We would rather tell you the truth in week four <span>than let the market tell you in month twelve.”</span></p></blockquote>
         <p class="acc-principle__by r" style="--d:2">EPL Accelerator, operating principle</p>

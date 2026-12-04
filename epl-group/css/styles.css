@@ -1774,3 +1774,57 @@ a.acc-chip:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px;
 .acc-figs .figure__n { font-variant-numeric: normal; }
 .acc-wk { padding-right: 20px; }
 @media (min-width: 1280px) { .acc-wk__out { white-space: nowrap; } }
+
+/* Accelerator, "/how we run it": a line-drawn sprout and drifting petals, echoing the tree on the home page */
+.acc-principle { position: relative; overflow: hidden; }
+.acc-principle .wrap { position: relative; }
+.acc-mark { width: 132px; margin: 0 auto 34px; }
+.acc-mark svg { display: block; width: 100%; height: auto; overflow: visible; }
+.acc-mark path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.acc-mark__soil { stroke: var(--coral); stroke-width: 1.5; stroke-dasharray: 5 5; transform: scaleX(0); transform-origin: 80px 141px; transition: transform .9s var(--ease-out) .1s; }
+.acc-mark__stem, .acc-mark__line, .acc-mark__rib { stroke: #fff; stroke-width: 1.6; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.acc-mark__rib { stroke-width: 1; stroke-opacity: .45; }
+.acc-mark__stem { transition: stroke-dashoffset .9s var(--ease-out) .5s; }
+.acc-mark__line { transition: stroke-dashoffset 1.3s var(--ease-out) 1.2s; }
+.acc-mark__leaf--r .acc-mark__line { transition-delay: 1.45s; }
+.acc-mark__rib { transition: stroke-dashoffset .9s var(--ease-out) 2.1s; }
+.acc-mark .acc-mark__fill { fill: var(--coral); fill-opacity: 0; stroke: none; transition: fill-opacity 1.2s ease 2.2s; }
+.acc-mark.in .acc-mark__soil { transform: none; }
+.acc-mark.in .acc-mark__stem, .acc-mark.in .acc-mark__line, .acc-mark.in .acc-mark__rib { stroke-dashoffset: 0; }
+.acc-mark.in .acc-mark__fill { fill-opacity: .2; }
+.acc-mark__lean { transform-origin: 80px 141px; transform: rotate(calc(var(--lean, 0) * 1deg)); }
+.acc-mark__leaf { transform-origin: 80px 80px; }
+.acc-mark.in .acc-mark__leaf--l { animation: accMarkL 5.2s ease-in-out 2.6s infinite alternate; }
+.acc-mark.in .acc-mark__leaf--r { animation: accMarkR 6.1s ease-in-out 2.6s infinite alternate; }
+@keyframes accMarkL { from { transform: rotate(-2.5deg); } to { transform: rotate(3deg); } }
+@keyframes accMarkR { from { transform: rotate(2.5deg); } to { transform: rotate(-3deg); } }
+
+.acc-petals { position: absolute; inset: 0; pointer-events: none; }
+.acc-petals i { position: absolute; top: -4%; width: 9px; height: 7px; border-radius: 60% 40% 60% 40%; background: #f08a8a; opacity: 0; animation: accPetal var(--t, 14s) linear var(--dl, 0s) infinite; }
+.acc-petals .q1 { left: 8%;  --t: 15s; --dl: 0s;   --dx: 60px; }
+.acc-petals .q2 { left: 19%; --t: 19s; --dl: 6s;   --dx: -40px; background: var(--coral); }
+.acc-petals .q3 { left: 31%; --t: 13s; --dl: 3s;   --dx: 48px; width: 6px; height: 5px; }
+.acc-petals .q4 { left: 44%; --t: 21s; --dl: 9s;   --dx: -56px; background: #f4a3a3; }
+.acc-petals .q5 { left: 57%; --t: 16s; --dl: 1.5s; --dx: 36px; background: var(--coral); width: 6px; height: 5px; }
+.acc-petals .q6 { left: 68%; --t: 18s; --dl: 7.5s; --dx: -64px; }
+.acc-petals .q7 { left: 79%; --t: 14s; --dl: 4.5s; --dx: 44px; background: #f4a3a3; }
+.acc-petals .q8 { left: 90%; --t: 20s; --dl: 11s;  --dx: -36px; background: var(--coral); }
+.acc-petals .q9 { left: 50%; --t: 17s; --dl: 12.5s; --dx: 70px; width: 6px; height: 5px; }
+@keyframes accPetal {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+  10% { opacity: .55; }
+  85% { opacity: .4; }
+  100% { opacity: 0; transform: translate(var(--dx), 620px) rotate(340deg); }
+}
+.acc-principle.is-offscreen .acc-petals i, .acc-principle.is-offscreen .acc-mark__leaf { animation-play-state: paused; }
+@media (max-width: 640px) {
+  .acc-mark { width: 84px; margin-bottom: 24px; }
+  .acc-petals .q2, .acc-petals .q4, .acc-petals .q6, .acc-petals .q8 { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .acc-petals { display: none; }
+  .acc-mark__leaf { animation: none !important; }
+  .acc-mark__soil { transform: none !important; }
+  .acc-mark__stem, .acc-mark__line, .acc-mark__rib { stroke-dashoffset: 0 !important; }
+  .acc-mark .acc-mark__fill { fill-opacity: .2 !important; }
+}
