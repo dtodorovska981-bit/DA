@@ -49,6 +49,7 @@ def webpage(path, title, desc, kind="WebPage"):
             "isPartOf": {"@id": SITE + "/#site"}, "about": {"@id": SITE + "/#org"}}
 
 OG_TITLES = {}   # pages whose share title differs from the browser title
+BODY_CLASSES = {}   # pages with their own background or nav treatment
 
 # Google Analytics 4 (EPL Group property), with Google's consent mode.
 # The tag is the exact code from Analytics > Data streams > Install manually: the container
@@ -112,7 +113,7 @@ def head(title, desc, path, extra_css=""):
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">{extra_css}
 </head>
-<body>
+<body{f' class="{BODY_CLASSES[path]}"' if path in BODY_CLASSES else ""}>
   <a class="skip" href="#main">Skip to content</a>
 '''
 
@@ -167,6 +168,7 @@ FOOTER = f'''  <footer class="footer">
           <li><a href="insights.html">Insights</a></li>
           <li><a href="events.html">Events</a></li>
           <li><a href="circle.html">Circle</a></li>
+          <li><a href="accelerator.html">Accelerator</a></li>
           <li><a href="faq.html">FAQ</a></li></ul></div>
         <div><h4>Connect</h4><ul>
           <li><a href="pitch.html">Start a conversation</a></li>
@@ -274,9 +276,9 @@ PEOPLE = [
     ("Dragana Todorovska Janeva", "team-dragana.png", "7+ yrs", "Financial Models and Investor Materials", "Business planning and modelling", "Analysis", False, False),
 ]
 
-def people_cards(bios=None):
+def people_cards(bios=None, only=None):
     out = f'      <div class="people{" people--bios" if bios else ""}">\n'
-    for i, (name, img, big, role, cred, focus, small, linkedin) in enumerate(PEOPLE):
+    for i, (name, img, big, role, cred, focus, small, linkedin) in enumerate(PEOPLE[:only]):
         link = (f'\n          <a class="person__link" href="{linkedin}" target="_blank" rel="noopener">LinkedIn<span class="arr">→</span><span class="sr"> ({name})</span></a>'
                 if linkedin else "")
         card = f'''        <article class="person r" style="--d:{i % 3}" data-person tabindex="0" aria-label="{name}, {role}">
@@ -1678,6 +1680,188 @@ page("circle.html", CIR_TITLE, CIR_DESC, "circle.html", CIRCLE, closing=False,
                 "audience": {"@type": "BusinessAudience", "audienceType": "Seed, Series A and Series B companies"}},
                {"@type": "FAQPage", "@id": clean_url("circle.html") + "#faq", "mainEntity": [
                    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in CIR_FAQ[:6]]}))
+
+# ---------------------------------------------------------------- EPL ACCELERATOR (eplgroup.co/accelerator)
+# Built from the Figma frame "Accelerator page v2, lean". The seedling is one image shown as layers
+# (mound, stem, two leaves) so the sprout can lean and the leaves can move on their own.
+ACC_FIGURES = [("4", "Weeks of five working days each, hybrid and primarily virtual", True),
+               ("8-10", "Companies per cohort", False),
+               ("10-15", "Qualified customer interviews across Weeks 1 to 3", False),
+               ("0-100", "VC Readiness Score from the Investment Committee", False)]
+ACC_GET = [
+    ("Evidence", ["navy", "coral", "navy", "slate"], [("10-15", "qualified customer interviews"), ("2-3", "design partners or a pilot, depending on stage")],
+     "Proof an investor can check", "Interviews start in week one and end in a Customer Evidence Pack: validated pain, buying triggers, ROI and pricing."),
+    ("Package", ["coral", "navy", "slate", "navy"], [("5", "core deliverables"), ("18-month", "milestone plan behind the round")],
+     "A complete investment case", "Investment thesis, financial model, investor deck, round size and a data room checklist, all built from your own evidence."),
+    ("Verdict", ["navy", "slate", "coral", "coral"], [("10+10", "minutes of pitch and IC questions"), ("0-100", "VC Readiness Score with a written report")],
+     "An honest, investor-style verdict", "An Investment Committee scores you across eleven categories and gives you a roadmap to close every gap it finds."),
+]
+ACC_FIT = [
+    ("Format", "8-10 companies per cohort, hybrid and mostly virtual, 8-10 hours a week.", "Large batches or lecture-led curricula."),
+    ("The work", "Customer interviews, a financial model and investor materials you keep and use.", "Generic startup theory with nothing to show at the end."),
+    ("The outcome", "A score and a written report from an Investment Committee, with a roadmap.", "Guaranteed investment or guaranteed investor introductions."),
+    ("The fit", "Pre-revenue B2B SaaS, AI, vertical AI and workflow companies.", "Consulting, lifestyle businesses or AI wrappers without differentiation."),
+]
+ACC_WEEKS = [
+    ("Founder and vision", "Is there a venture-backable company here, and are you the founder to build it?", "Investment Thesis", 56),
+    ("Product", "Does the product solve the problem, and does AI give you an edge a funded rival cannot copy?", "AI Differentiation Assessment", 112),
+    ("Customers and GTM", "Do customers validate it, and can it be sold again and again?", "Customer Evidence Pack", 168),
+    ("Investment case", "Can an investor underwrite it, and can institutional capital invest today?", "IC score and report", 224),
+]
+ACC_FAQ = [
+    ("Who can apply?", "Pre-revenue founders building B2B SaaS, AI, vertical AI or enterprise software, preparing their first institutional round, with a defined B2B problem and a prototype, MVP or credible concept."),
+    ("What does it cost, and what do I get?", "The program fee is $10,000. You leave with five core deliverables built from your own evidence, a Customer Evidence Pack, and a VC Readiness Score with a written Investment Committee report and a roadmap."),
+    ("How much time does it take each week?", "Plan for 8 to 10 hours a week, across four weeks of five working days each. The customer interviews run alongside the sessions in Weeks 1 to 3."),
+    ("How does the Investment Committee score my company?", "You pitch for 10 minutes and take 10 minutes of Investment Committee questions. The committee scores eleven categories and gives a VC Readiness Score from 0 to 100: 80 to 100 is VC Ready, 65 to 79 is Almost Ready and below 65 is Not Yet Ready. You receive a written report with a roadmap to close the gaps."),
+    ("Does the program lead to investment or introductions?", "The program builds readiness. Investment and investor introductions are never guaranteed. Only companies that pass the relevant readiness threshold are considered for introductions to institutional fund decision-makers, and any investment decision sits with the investors themselves."),
+    ("Is it in person or virtual?", "Hybrid and primarily virtual, in cohorts of 8 to 10 companies."),
+    ("When does the next cohort start?", "Applications are open. Admission takes roughly 7 to 10 days and ends with a clear yes or no. Week 1 begins once the agreement is signed and the fee is received."),
+]
+def acc_img(cls, alt=""):
+    return (f'<picture class="acc-layer {cls}"><source srcset="assets/seedling.webp" type="image/webp">'
+            f'<img src="assets/seedling.jpg" alt="{alt}" width="1792" height="768" draggable="false"></picture>')
+ACC_CHIPS = [("1", "01", "investment thesis"), ("3", "03", "customer evidence pack"), ("4", "04", "investment committee")]
+ACC_RULER = "".join(f'<i{" class=\"maj\"" if i % 5 == 0 else ""} style="left:{i * 2.5:g}%;--i:{i}"></i>' for i in range(41))
+
+ACCELERATOR = f'''    <section class="acc-hero" aria-labelledby="acc-title">
+      <div class="wrap">
+        <p class="eyebrow r">EPL Accelerator &nbsp;·&nbsp; For pre-seed B2B and AI founders</p>
+        <h1 class="acc-hero__title r" id="acc-title" style="--d:1">From first idea to <span>investor ready</span>, in four weeks.</h1>
+        <p class="acc-hero__lead r" style="--d:2">A hands-on program for first-time founders. You finish in front of an Investment Committee, with a score, an investment package and a plan.</p>
+        <div class="acc-hero__actions r" style="--d:3">
+          {btn("Apply", "pitch.html")}
+          {btn("How it works", "#program", "ghost")}
+        </div>
+        <div class="acc-stage r r--fade" data-plant>
+          <div class="acc-plant">
+            <div class="acc-grow">
+              {acc_img("acc-layer--base", "A seedling with two leaves growing from a mound of moss and small flowers")}
+              <div class="acc-week">
+                <div class="acc-sprout">
+                  {acc_img("acc-layer--stem")}
+                  <span class="acc-leaf acc-leaf--l">{acc_img("acc-layer--leafl")}</span>
+                  <span class="acc-leaf acc-leaf--r">{acc_img("acc-layer--leafr")}</span>
+                </div>
+              </div>
+            </div>
+            <div class="acc-sel" aria-hidden="true"><b></b><b></b><b></b><b></b><i></i><i></i><i></i><i></i></div>
+            <span class="acc-chip acc-chip--vc" aria-hidden="true">VC ready &nbsp;·&nbsp; 80-100</span>
+            <span class="acc-plant__hit" data-plant-hit aria-hidden="true"></span>
+          </div>
+          <ul class="acc-chips" aria-label="Program milestones">
+''' + "".join(f'''            <li class="acc-chips__{k}"><a class="acc-chip" href="#program" data-week="{k}"><i></i>/week {n} &nbsp;{t}</a></li>
+''' for k, n, t in ACC_CHIPS) + f'''          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="acc-figs">
+      <div class="wrap">
+        <div class="figures r">
+''' + "".join(f'''          <div class="figure">{FIG_BLK[i]}<p class="figure__n{" coral" if hi else ""}">{n}</p><p class="figure__l">{l}</p></div>
+''' for i, (n, l, hi) in enumerate(ACC_FIGURES)) + f'''        </div>
+      </div>
+    </section>
+
+    <section class="section acc-white" id="what-you-get">
+      <div class="wrap">
+{section_head("01", "What you get", "Everything an investor asks for. <strong>Built in four weeks.</strong>", '<p class="lead">Most first-time founders meet these questions for the first time in a partner meeting. Here you answer them with evidence, before you raise.</p>', gap56=True)}
+        <div class="acc-cols">
+''' + "".join(f'''          <article class="acc-col r" style="--d:{i}">
+            <div class="acc-col__top"><h3>{name}</h3><span class="acc-bars" aria-hidden="true">{"".join(f'<i style="height:{h}px;background:{C[c]};--i:{j}"></i>' for j, (h, c) in enumerate(zip((40, 24, 32, 18), bars)))}</span></div>
+            {"".join(f'<p class="acc-col__fig"><b>{n}</b><span>{l}</span></p>' for n, l in figs)}
+            <h4>{head_}</h4>
+            <p class="acc-col__text">{text}</p>
+          </article>
+''' for i, (name, bars, figs, head_, text) in enumerate(ACC_GET)) + f'''        </div>
+      </div>
+    </section>
+
+    <section class="section acc-white acc-fit" id="fit">
+      <div class="wrap">
+{section_head("02", "Is it for you?", "Small cohorts, real work. <strong>An honest verdict at the end.</strong>", gap56=True)}
+        <div class="acc-table" role="table" aria-label="What the program is, and what is outside its scope">
+          <div class="acc-table__head r" role="row"><span role="columnheader"><span class="sr">Topic</span></span><span role="columnheader">The program</span><span role="columnheader" class="out">Outside the scope</span></div>
+''' + "".join(f'''          <div class="acc-table__row r" role="row" style="--d:{i % 3}">
+            <p class="acc-table__label" role="rowheader">{label}</p>
+            <p class="acc-table__yes" role="cell"><img src="assets/icon-check.svg" alt="Included:" width="20" height="20">{yes}</p>
+            <p class="acc-table__no" role="cell"><img src="assets/icon-cross.svg" alt="Not included:" width="20" height="20">{no}</p>
+          </div>
+''' for i, (label, yes, no) in enumerate(ACC_FIT)) + f'''        </div>
+      </div>
+    </section>
+
+    <section class="section acc-program" id="program">
+      <div class="wrap">
+{section_head("03", "The program", "Four weeks. <strong>One investor question each.</strong>", '<p class="lead">Every week ends with a deliverable that feeds the next one, and the customer interviews run underneath all four.</p>', gap56=True)}
+        <ol class="acc-weeks r r--fade" data-reveal-group>
+''' + "".join(f'''          <li class="acc-wk{" acc-wk--hi" if i == 3 else ""}" style="--rise:{rise}px;--i:{i}">
+            <p class="acc-wk__n">Week 0{i + 1}</p>
+            <h3>{name}</h3>
+            <p class="acc-wk__q">{q}</p>
+            <p class="acc-wk__out">{out}</p>
+          </li>
+''' for i, (name, q, out, rise) in enumerate(ACC_WEEKS)) + f'''        </ol>
+        <div class="acc-ruler r r--fade" aria-hidden="true" data-reveal-group>{ACC_RULER}</div>
+        <p class="acc-strip r"><span>/runs across weeks 1 to 3</span>10-15 qualified customer interviews, from script to synthesis.</p>
+      </div>
+    </section>
+
+    <section class="section acc-white" id="operators">
+      <div class="wrap">
+{section_head("04", "Who you work with", "Operators in the room. <strong>Every single week.</strong>", '<p class="lead">Sessions, clinics and the final Investment Committee are run by people who have built companies, closed deals and raised capital.</p>', gap56=True)}
+{people_cards(only=3)}      </div>
+    </section>
+
+    <section class="acc-principle">
+      <div class="wrap">
+        <p class="acc-principle__k r">/How we run it</p>
+        <blockquote class="r" style="--d:1"><p>“We would rather tell you the truth in week four <span>than let the market tell you in month twelve.”</span></p></blockquote>
+        <p class="acc-principle__by r" style="--d:2">EPL Accelerator, operating principle</p>
+      </div>
+    </section>
+
+    <section class="section acc-faqs" id="faq">
+      <div class="wrap acc-faq">
+        <div class="acc-faq__title">
+          <p class="eyebrow r"><span class="num">05</span>FAQ</p>
+          <h2 class="display r" style="--d:1">Questions <strong>founders ask.</strong></h2>
+          <p class="lead r" style="--d:2">Anything else? <a href="pitch.html">Start a conversation</a> and a partner replies personally.</p>
+        </div>
+        <div class="acc-faq__list r r--fade">
+''' + "".join(f'''          <div class="faq__item{" open" if i == 0 else ""}" data-faq>
+            <button class="faq__q" aria-expanded="{"true" if i == 0 else "false"}"><span>{q}</span><span class="pm" aria-hidden="true"></span></button>
+            <div class="faq__a"><div><p>{a}</p></div></div>
+          </div>
+''' for i, (q, a) in enumerate(ACC_FAQ)) + f'''        </div>
+      </div>
+    </section>
+
+    <section class="closing" id="contact-band">
+      <img class="closing__bg" src="assets/closing-band.jpg" alt="" data-parallax="0.08" width="1440" height="640" loading="lazy">
+      <div class="closing__veil" aria-hidden="true"></div>
+      <div class="wrap">
+        <p class="closing__kicker r">Applications open</p>
+        <h2 class="r" style="--d:1">Four weeks.<br><span class="dim">One investor-style verdict.</span></h2>
+        <p class="r" style="--d:2">Apply for the next cohort of 8 to 10 companies. You hear back with a clear yes or no within roughly 7 to 10 days.</p>
+        <div class="closing__actions r" style="--d:3">
+          {btn("Apply", "pitch.html")}
+          {btn("See the program", "#program", "ghost")}
+        </div>
+      </div>
+    </section>
+'''
+ACC_TITLE = "EPL Accelerator | Four Weeks to Investor Ready"
+ACC_DESC = "EPL Accelerator is a four-week, hands-on program for pre-seed B2B and AI founders, ending with an Investment Committee score, an investment package and a plan."
+BODY_CLASSES["accelerator.html"] = "page--accelerator"
+page("accelerator.html", ACC_TITLE, ACC_DESC, "accelerator.html", ACCELERATOR, closing=False,
+     jsonld=ld(webpage("accelerator.html", ACC_TITLE, ACC_DESC),
+               {"@type": "Service", "@id": clean_url("accelerator.html") + "#program", "name": "EPL Accelerator",
+                "description": "EPL Accelerator is EPL Group's four-week, hands-on program for first-time, pre-revenue founders building B2B SaaS and AI companies. It ends in front of an Investment Committee with a VC Readiness Score, an investment package and a plan.",
+                "url": clean_url("accelerator.html"), "provider": {"@type": "Organization", "@id": SITE + "/#org", "name": "EPL Group", "url": SITE},
+                "audience": {"@type": "BusinessAudience", "audienceType": "Pre-seed B2B and AI founders"}},
+               {"@type": "FAQPage", "@id": clean_url("accelerator.html") + "#faq", "mainEntity": [
+                   {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in ACC_FAQ]}))
 
 # ---------------------------------------------------------------- SITEMAP / ROBOTS
 TODAY = datetime.date.today().isoformat()

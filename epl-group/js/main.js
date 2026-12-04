@@ -366,6 +366,46 @@
       })
       .catch(function () { /* keep the posts already on the page */ });
   }
+  /* ---------- Accelerator: the seedling reacts to the visitor ----------
+     The sprout leans toward the mouse on a soft spring and its leaves open as the cursor comes
+     close. A click or tap gives it a nudge. Hovering a week chip shows the plant at that stage. */
+  var plantStage = document.querySelector('[data-plant]');
+  if (plantStage && !reduce) {
+    var plantBox = plantStage.querySelector('.acc-plant');
+    var pLean = 0, pVel = 0, pLeanTo = 0, pOpen = 0, pOpenTo = 0, pRaf = 0;
+    var plantTick = function () {
+      pVel = pVel * 0.88 + (pLeanTo - pLean) * 0.045;
+      pLean += pVel;
+      pOpen += (pOpenTo - pOpen) * 0.09;
+      plantBox.style.setProperty('--lean', pLean.toFixed(3));
+      plantBox.style.setProperty('--open', pOpen.toFixed(3));
+      var moving = Math.abs(pVel) > 0.003 || Math.abs(pLeanTo - pLean) > 0.01 || Math.abs(pOpenTo - pOpen) > 0.01;
+      pRaf = moving ? requestAnimationFrame(plantTick) : 0;
+    };
+    var plantKick = function () { if (!pRaf) pRaf = requestAnimationFrame(plantTick); };
+    plantStage.addEventListener('pointermove', function (ev) {
+      if (ev.pointerType === 'touch') return;
+      var r = plantBox.getBoundingClientRect(), s = plantStage.getBoundingClientRect();
+      var dx = ev.clientX - (r.left + r.width * 0.5006), dy = ev.clientY - (r.top + r.height * 0.3);
+      pLeanTo = Math.max(-1, Math.min(1, dx / (s.width * 0.5))) * 5;
+      pOpenTo = Math.max(0, 1 - Math.sqrt(dx * dx + dy * dy) / (r.height * 0.62)) * 3.5;
+      plantKick();
+    });
+    plantStage.addEventListener('pointerleave', function () { pLeanTo = 0; pOpenTo = 0; plantKick(); });
+    var plantHit = plantStage.querySelector('[data-plant-hit]');
+    if (plantHit) plantHit.addEventListener('click', function () {
+      pVel += (pLean >= 0 ? -1 : 1) * 1.5;      /* a nudge that swings back through centre */
+      pOpen += 2.5;
+      plantKick();
+    });
+    plantStage.querySelectorAll('[data-week]').forEach(function (chip) {
+      var show = function () { plantStage.setAttribute('data-week', chip.getAttribute('data-week')); };
+      var hide = function () { plantStage.removeAttribute('data-week'); };
+      chip.addEventListener('mouseenter', show); chip.addEventListener('focus', show);
+      chip.addEventListener('mouseleave', hide); chip.addEventListener('blur', hide);
+    });
+  }
+
   /* ---------- EPL Circle: line map of host cities ----------
      A glow follows the mouse across the map. With no mouse on it (and on touch screens),
      the glow moves from city to city on its own. */
