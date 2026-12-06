@@ -392,6 +392,19 @@
       plantKick();
     });
     plantStage.addEventListener('pointerleave', function () { pLeanTo = 0; pOpenTo = 0; plantKick(); });
+    /* phones have no mouse: the sprout sways a little with the scroll instead */
+    if (!finePointer) {
+      var pLastY = window.scrollY, pSeen = false;
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) { pSeen = es[0].isIntersecting; }).observe(plantStage);
+      } else { pSeen = true; }
+      window.addEventListener('scroll', function () {
+        var y = window.scrollY, dy = y - pLastY; pLastY = y;
+        if (!pSeen) return;
+        pVel += Math.max(-0.5, Math.min(0.5, dy * 0.012));
+        plantKick();
+      }, { passive: true });
+    }
     var plantHit = plantStage.querySelector('[data-plant-hit]');
     if (plantHit) plantHit.addEventListener('click', function () {
       pVel += (pLean >= 0 ? -1 : 1) * 1.5;      /* a nudge that swings back through centre */

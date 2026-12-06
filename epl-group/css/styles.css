@@ -1826,3 +1826,39 @@ a.acc-chip:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px;
 @media (max-width: 1080px) {
   .acc-apply .two-col--form > aside { order: -1; }
 }
+
+/* ---------- Accelerator: phone and touch refinements ---------- */
+.acc-runs__quote { margin: 0; }
+@media (max-width: 640px) {
+  /* facts as a tidy tag list: every item carries its own dot, so wrapped lines never start with a stray one */
+  .acc-facts { gap: 6px 16px; }
+  .acc-facts li { gap: 8px; }
+  .acc-facts li::before, .acc-facts li + li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--coral); flex: none; }
+  /* the path picture runs edge to edge inside its card so it reads larger */
+  .acc-path { padding: 0 0 14px; overflow: hidden; }
+  .acc-path__foot, .acc-path > .acc-stamp__base { margin-left: 16px; margin-right: 16px; }
+  .acc-pin { padding: 5px 9px; font-size: 10.5px; }
+  /* comfortable tap sizes */
+  .acc-chips .acc-chip { padding: 9px 13px; min-height: 36px; }
+  .acc-wkcard__n { font-size: 48px; }
+  .acc-lcard__row ul { white-space: normal; }
+  .acc-stamp__base span { min-width: 0; }
+  .acc-glows i { animation: none; }
+}
+@media (hover: none) {
+  /* no sticky lifted cards after a tap */
+  .acc-wkcard.in:hover, .acc-lcard.in:hover { transform: none; box-shadow: 0 12px 30px rgba(31, 23, 26, .12); }
+  .acc-lcard:hover .acc-lcard__art img { transform: none; }
+  .acc-wkcard:not(.acc-wkcard--hi):hover .acc-wkcard__n { color: var(--ink); }
+  .acc-stamp:hover .acc-rings circle { transform: none; stroke: rgba(44, 58, 75, .6); }
+  .acc-stamp:hover .acc-cross { transform: none; }
+  /* larger touch areas for the two small text links */
+  .person__link::after, .ev-formcard__open::after { content: ""; position: absolute; left: 0; right: 0; top: -12px; bottom: -12px; }
+  .ev-formcard__open { position: relative; }
+}
+/* very narrow phones: keep the header button on one line (all pages) */
+.nav .btn > span:first-child { white-space: nowrap; }
+@media (max-width: 360px) {
+  .nav__cta .btn { padding-left: 16px; gap: 10px; font-size: 13px; }
+  .nav__cta .btn .btn__icon { width: 34px; height: 34px; }
+}

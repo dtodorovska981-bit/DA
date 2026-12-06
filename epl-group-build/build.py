@@ -1767,7 +1767,7 @@ ACCELERATOR = f'''    <div class="acc-page">
         </div>
         <div class="acc-stamp acc-path r r--fade" data-path>
           <div class="acc-path__art">
-            <img src="assets/acc-path.webp" alt="A path through a field with four seedlings, each larger than the last, leading to a stone gateway glowing coral" width="1792" height="768" loading="lazy">
+            <img src="assets/acc-path.webp" srcset="assets/acc-path-1100.webp 1100w, assets/acc-path.webp 1792w" sizes="(max-width: 640px) 100vw, 1152px" alt="A path through a field with four seedlings, each larger than the last, leading to a stone gateway glowing coral" width="1792" height="768" loading="lazy" decoding="async">
 ''' + "".join(f'''            <a class="acc-chip acc-pin" href="#week-{i + 1}" data-wk="{i + 1}" style="left:{x}%;top:{y}%;--i:{i}"><i></i><span class="l">/week </span>0{i + 1}</a>
 ''' for i, (x, y) in enumerate(ACC_PINS)) + f'''            <span class="acc-sel acc-sel--gate" aria-hidden="true">{ACC_SEL}</span>
             <span class="acc-chip acc-chip--ic"><span class="l">Investment Committee &nbsp;·&nbsp; </span>week 4</span>
@@ -1798,7 +1798,7 @@ ACCELERATOR = f'''    <div class="acc-page">
         </div>
         <div class="acc-leave">
 ''' + "".join(f'''          <article class="acc-stamp acc-lcard r" style="--d:{i}">
-            <div class="acc-lcard__art"><img src="assets/{img}.webp" alt="{alt}" width="800" height="800" loading="lazy">{ACC_CROSS}<span>/0{i + 1}</span></div>
+            <div class="acc-lcard__art"><img src="assets/{img}.webp" alt="{alt}" width="800" height="800" loading="lazy" decoding="async">{ACC_CROSS}<span>/0{i + 1}</span></div>
             <h3 class="acc-stamp__title">{name}</h3>
             <p class="acc-stamp__sub">{sub}</p>
             <div class="acc-lcard__row">
@@ -1813,7 +1813,7 @@ ACCELERATOR = f'''    <div class="acc-page">
 
     <section class="acc-sec acc-for" id="who">
       <div class="wrap acc-for__grid">
-        <div class="acc-for__art r r--fade"><img src="assets/acc-for.webp" alt="A seedling growing from a crack in stone in front of a coral sun" width="1024" height="1024" loading="lazy"></div>
+        <div class="acc-for__art r r--fade"><img src="assets/acc-for.webp" alt="A seedling growing from a crack in stone in front of a coral sun" width="1024" height="1024" loading="lazy" decoding="async"></div>
         <div class="acc-for__text">
           <p class="eyebrow r"><span class="num">03</span>Who it's for</p>
           <h2 class="display r" style="--d:1">Built for pre-seed <strong>B2B and AI founders.</strong></h2>
