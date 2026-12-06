@@ -406,30 +406,19 @@
     });
   }
 
-  /* ---------- Accelerator, "/how we run it": the drawn sprout leans toward the mouse,
-     and the petals pause while the section is off screen ---------- */
-  var sproutSec = document.querySelector('[data-sprout]');
-  if (sproutSec) {
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) { sproutSec.classList.toggle('is-offscreen', !es[0].isIntersecting); }).observe(sproutSec);
-    }
-    var sproutMark = sproutSec.querySelector('.acc-mark');
-    if (sproutMark && !reduce) {
-      var sLean = 0, sVel = 0, sTo = 0, sRaf = 0;
-      var sproutTick = function () {
-        sVel = sVel * 0.88 + (sTo - sLean) * 0.045;
-        sLean += sVel;
-        sproutMark.style.setProperty('--lean', sLean.toFixed(3));
-        sRaf = (Math.abs(sVel) > 0.003 || Math.abs(sTo - sLean) > 0.01) ? requestAnimationFrame(sproutTick) : 0;
-      };
-      sproutSec.addEventListener('pointermove', function (ev) {
-        if (ev.pointerType === 'touch') return;
-        var r = sproutMark.getBoundingClientRect();
-        sTo = Math.max(-1, Math.min(1, (ev.clientX - (r.left + r.width / 2)) / (window.innerWidth * 0.5))) * 9;
-        if (!sRaf) sRaf = requestAnimationFrame(sproutTick);
-      });
-      sproutSec.addEventListener('pointerleave', function () { sTo = 0; if (!sRaf) sRaf = requestAnimationFrame(sproutTick); });
-    }
+  /* ---------- Accelerator: week pins on the path and the week cards light each other up ---------- */
+  var accPath = document.querySelector('[data-path]');
+  if (accPath) {
+    var accLink = function (n, on) {
+      document.querySelectorAll('[data-wk="' + n + '"], [data-wkcard="' + n + '"]').forEach(function (el) { el.classList.toggle('is-on', on); });
+    };
+    document.querySelectorAll('[data-wk], [data-wkcard]').forEach(function (el) {
+      var n = el.getAttribute('data-wk') || el.getAttribute('data-wkcard');
+      el.addEventListener('mouseenter', function () { accLink(n, true); });
+      el.addEventListener('mouseleave', function () { accLink(n, false); });
+      el.addEventListener('focus', function () { accLink(n, true); });
+      el.addEventListener('blur', function () { accLink(n, false); });
+    });
   }
 
   /* ---------- EPL Circle: line map of host cities ----------
