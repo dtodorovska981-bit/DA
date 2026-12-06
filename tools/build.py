@@ -9,7 +9,7 @@ import re, sys, pathlib, json
 
 OUT = pathlib.Path(sys.argv[1])
 SITE = "https://dnaproplans.com"
-BUILD = "2026-12-02.1"  # shown in <meta name="dna-build"> and /version.txt; change on every release
+BUILD = "2026-12-06.1"  # shown in <meta name="dna-build"> and /version.txt; change on every release
 CAL = "https://calendly.com/draganatodorovskajaneva/30min"
 FORM = "https://app.pipefy.com/public/form/WjXLnOMX"
 GA_ID = "G-HCBH87S9EE"  # Google tag in the shared head; analytics cookies only after the visitor accepts
@@ -1254,12 +1254,12 @@ page("thank-you.html", "Inquiry received | DNA Pro Plans", "Your inquiry has bee
 
 # ------------------------------------------------------------------ PRIVACY / 404
 MAIL = '<a href="mailto:office@dnaproplans.com">office@dnaproplans.com</a>'
-page("privacy.html", "Privacy, Cookies, Payments and Refunds | DNA Pro Plans", "How DNA Pro Plans collects, uses and stores your information, how optional analytics works, and how payments and refunds work.",
+page("privacy.html", "Privacy Policy and Terms | DNA Pro Plans", "How DNA Pro Plans collects, uses and stores your information, how optional analytics works, and how fees, invoicing and refunds work.",
      f"""  <main id="main">
     <div class="wrap">
       <div class="prose">
         <p class="eyebrow">Legal</p>
-        <h1 class="h1">Privacy, cookies, payments and refunds</h1>
+        <h1 class="h1">Privacy policy and terms</h1>
         <p>Last updated: November 2026</p>
         <h2>Who we are</h2>
         <p>DNA Pro Plans ("we", "us") provides business planning, financial modeling, research, presentation, branding and website services. Contact: {MAIL}.</p>
@@ -1279,8 +1279,8 @@ page("privacy.html", "Privacy, Cookies, Payments and Refunds | DNA Pro Plans", "
         <p>Inquiries are stored in Pipefy and bookings in Calendly. The website is hosted on Cloudflare, which processes technical data such as IP addresses to deliver and protect the site. Project materials are stored only as long as needed for the engagement and any agreed support period.</p>
         <h2>Confidentiality</h2>
         <p>An NDA is available on request. Any public use of your name, project materials or results requires your permission.</p>
-        <h2>Payments</h2>
-        <p>The fee, what it covers and the payment schedule are agreed in writing before work starts. This website does not take payments and we do not collect or store card details. You pay by invoice using the method named in your quote, and any bank or payment provider involved handles your details under its own privacy policy. We keep invoices and payment records for as long as accounting and tax rules require.</p>
+        <h2>Fees and invoicing</h2>
+        <p>The fee, what it covers and the invoicing schedule are agreed in writing before work starts. This website does not process transactions and we do not collect or store card details. You are invoiced and pay using the method named in your quote, and any bank or provider involved handles your details under its own privacy policy. We keep invoices and accounting records for as long as accounting and tax rules require.</p>
         <h2>Cancellations and refunds</h2>
         <p>Every plan, deck, model and website is made for one client, so refunds depend on how much of the work has been done.</p>
         <ul><li>If you cancel before work starts, we refund what you have paid in full.</li><li>If you cancel after work has started, we refund the part of the fee for work not yet done and send you what has been completed.</li><li>Once the final files are delivered, the fee is not refundable. The revisions included in your quote still apply, and we will correct any error on our side.</li></ul>
