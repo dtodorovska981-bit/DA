@@ -495,7 +495,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .foot__brand { width: 420px; }
   .foot { gap: 56px; }
   .lockup--lg { gap: 22px; }
-  .lockup--lg img { width: 170px; height: auto; }
+  .lockup--lg img { width: 148px; height: auto; }
   .lockup--lg .lockup__divider { height: 62px; }
   .lockup--lg .lockup__text { font-size: 22px; letter-spacing: 5.9px; }
   .approach__title { font-size: 52px; }
@@ -612,7 +612,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .closing { padding-top: 88px; }
   .booking { padding: 20px; }
   .lockup--lg { gap: 18px; }
-  .lockup--lg img { width: 132px; height: auto; }
+  .lockup--lg img { width: 115px; height: auto; }
   .lockup--lg .lockup__divider { height: 50px; }
   .lockup--lg .lockup__text { font-size: 18px; letter-spacing: 4.8px; }
   .why li { flex-wrap: wrap; }
