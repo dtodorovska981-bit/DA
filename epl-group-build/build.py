@@ -1685,7 +1685,7 @@ page("circle.html", CIR_TITLE, CIR_DESC, "circle.html", CIRCLE, closing=False,
 # Built from the Figma frame "Accelerator page v7, optimized". Warm paper background with soft glows.
 # The hero seedling is one image shown as layers (mound, stem, two leaves) so the sprout can lean and
 # the leaves can move on their own. Applications go through the Pipefy form xFpvQxy3.
-ACC_FACTS = ["4 weeks", "8-10 companies per cohort", "Hybrid, mostly virtual", "8-10 hours a week"]
+ACC_FACTS = ["4 weeks", "Admissions on a rolling basis", "Hybrid, mostly virtual", "8-10 hours a week"]
 ACC_WEEKS = [
     ("Founder and vision", "Is this a venture-scale company, and are you the founder to build it?", "Investment thesis"),
     ("Product", "Does AI give you an edge a funded competitor cannot copy?", "AI differentiation"),
@@ -1696,7 +1696,7 @@ ACC_WEEKS = [
 ACC_PINS = [(8.68, 70.87), (27.0, 60.43), (43.92, 48.48), (61.2, 34.57)]
 ACC_LEAVE = [
     ("Evidence", "Proof an investor can check", ["interviews", "pain validation", "buying triggers", "quantified ROI"],
-     "10-15", "qualified customer interviews", "Customer Evidence Pack", "acc-evidence",
+     "2-3", "qualified customer interviews", "Customer Evidence Pack", "acc-evidence",
      "Hands holding an open notebook with a seedling growing from its pages"),
     ("Package", "A complete investment case", ["thesis", "financial model", "investor deck", "data room"],
      "5", "core deliverables you keep", "Investment Package", "acc-package",
@@ -1710,7 +1710,7 @@ ACC_FAQ = [
     ("What does it cost?", "The program fee is $10,000. Work starts only after the agreement is signed and the fee is received."),
     ("How much time does it take?", "Four weeks, at 8 to 10 hours a week. The program is hybrid and mostly virtual, and you talk to customers throughout."),
     ("Does the program lead to investment?", "The program builds readiness. Investment and investor introductions are never guaranteed. The Investment Committee scores readiness, and any investment decision sits with the investors themselves."),
-    ("When does the next cohort start?", "Applications for the next cohort are open. You hear back with a clear yes or no within roughly 7 to 10 days."),
+    ("When can I start?", "Applications are reviewed on a rolling basis, so you can apply at any time. You hear back with a clear yes or no within roughly 7 to 10 days."),
 ]
 def acc_img(cls, alt=""):
     return (f'<picture class="acc-layer {cls}"><source srcset="assets/seedling.webp" type="image/webp">'
@@ -1857,14 +1857,14 @@ ACCELERATOR = f'''    <div class="acc-page">
     <section class="section acc-sec acc-apply" id="apply">
       <div class="wrap two-col two-col--form">
         <div>
-          {pipefy_embed("xFpvQxy3", "Accelerator application", 820, 800, 830, "Application form", "Apply for the next cohort",
+          {pipefy_embed("xFpvQxy3", "Accelerator application", 820, 800, 830, "Application form", "Apply to the Accelerator",
                         "Your name, email, phone, LinkedIn profile, role and country.", "Open the application form",
                         "Application", "For pre-seed B2B SaaS and AI founders. Six short questions.", "", "accelerator")}
         </div>
         <aside class="sticky-aside">
           <p class="eyebrow r">Apply</p>
-          <h2 class="display r" style="--d:1">Apply for the <strong>next cohort.</strong></h2>
-          <p class="lead r" style="--d:2">Applications for the next cohort are open. You hear back with a clear yes or no within roughly 7 to 10 days.</p>
+          <h2 class="display r" style="--d:1">Apply to the <strong>Accelerator.</strong></h2>
+          <p class="lead r" style="--d:2">Applications are open on a rolling basis. You hear back with a clear yes or no within roughly 7 to 10 days.</p>
           <ul class="acc-facts acc-facts--col r" style="--d:3">{"".join(f"<li>{f}</li>" for f in ACC_FACTS)}</ul>
         </aside>
       </div>
@@ -1877,7 +1877,7 @@ ACCELERATOR = f'''    <div class="acc-page">
       <div class="wrap">
         <p class="closing__kicker r">Applications open</p>
         <h2 class="r" style="--d:1">Build the case<br><span class="dim">investors<br>want to see.</span></h2>
-        <p class="r" style="--d:2">Applications for the next cohort are open. You hear back with a clear yes or no within roughly 7 to 10 days.</p>
+        <p class="r" style="--d:2">Applications are open on a rolling basis. You hear back with a clear yes or no within roughly 7 to 10 days.</p>
         <div class="closing__actions r" style="--d:3">
           {btn("Apply", "#apply")}
           {btn("See the program", "#program", "ghost")}
