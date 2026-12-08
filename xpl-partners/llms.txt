@@ -28,6 +28,12 @@ International investors, family offices and entrepreneurs based outside the Unit
 - Jerome Davant, Managing Partner
 - Rom Justa, Venture Partner and Tech Leader
 
+## Guides
+- [Own a US business](https://xpl.partners/own-a-us-business.html): Three ways an international investor can own a business in the United States: a fund, buying alone, or owning the company directly with an operating partner.
+- [Buy a US business](https://xpl.partners/buy-a-us-business.html): How international investors acquire an established US services business with xPL Partners: search, diligence, acquisition, AI transformation and operation.
+- [Build a US company](https://xpl.partners/build-a-us-company.html): How international investors start and own a new AI-enabled company in the United States with xPL Partners: formation, launch, operation and growth.
+- [Industries](https://xpl.partners/industries.html): The US services businesses xPL Partners builds, acquires and rebuilds with AI for international investors: logistics, manufacturing and energy.
+
 ## Links
 - Website: https://xpl.partners/
 - Book a 30-minute call: https://cal.com/jeromed/xpl-partners

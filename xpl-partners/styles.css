@@ -661,6 +661,29 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .closing--slim .legal { border-top: 0; padding-top: 40px; }
 @media (max-width: 640px) { .policy { padding: 128px 0 72px; } .policy__lead { font-size: 18px; } .policy h2 { font-size: 22px; margin-top: 40px; } }
 
+/* ---------- guide pages ---------- */
+.guides { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; padding-block: 24px; border-top: 1px solid rgba(255, 255, 255, .14); font-size: 14px; color: var(--mist); }
+.guides span { font-family: var(--display); font-weight: 600; font-size: 12px; letter-spacing: 2.2px; color: var(--coral-soft); }
+.closing--slim .guides { border-top: 0; padding-top: 40px; padding-bottom: 0; }
+.closing--slim .guides + .legal { padding-top: 24px; }
+.crumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; font-size: 13px; color: var(--grey); }
+.policy .crumbs { font-size: 13px; color: var(--grey); }
+.policy .crumbs a { text-decoration-color: var(--line); }
+.guide strong { color: var(--ink); font-weight: 600; }
+.guide .policy__steps { margin: 14px 0; padding-left: 22px; list-style: decimal; }
+.guide .policy__steps li::marker { color: var(--coral); font-family: var(--display); font-weight: 600; }
+.guide td:first-child { color: var(--ink); font-weight: 500; }
+.guide td:last-child { background: var(--wash); color: var(--ink); font-weight: 600; }
+.guide__cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; margin-top: 64px; padding: 36px; background: var(--ink); }
+.guide__cta > div { flex: 1; min-width: 240px; }
+.policy .guide__cta p { color: var(--mist); }
+.policy .guide__cta .guide__cta-title { margin-bottom: 8px; font-family: var(--display); font-weight: 500; font-size: 24px; line-height: 1.2; color: #fff; }
+.policy .guide__cta a { color: #fff; text-decoration: none; }
+.guide__more { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 40px; font-size: 15px; }
+.guide__more span { font-family: var(--display); font-weight: 600; font-size: 12px; letter-spacing: 2.2px; text-transform: uppercase; color: var(--coral); align-self: center; }
+.policy .guide__note { margin-top: 28px; font-size: 13px; color: var(--grey); }
+@media (max-width: 640px) { .guide__cta { padding: 24px 20px; } }
+
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
