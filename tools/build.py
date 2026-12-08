@@ -9,7 +9,7 @@ import re, sys, pathlib, json
 
 OUT = pathlib.Path(sys.argv[1])
 SITE = "https://dnaproplans.com"
-BUILD = "2026-12-06.1"  # shown in <meta name="dna-build"> and /version.txt; change on every release
+BUILD = "2026-12-08.1"  # shown in <meta name="dna-build"> and /version.txt; change on every release
 CAL = "https://calendly.com/draganatodorovskajaneva/30min"
 FORM = "https://app.pipefy.com/public/form/WjXLnOMX"
 GA_ID = "G-HCBH87S9EE"  # Google tag in the shared head; analytics cookies only after the visitor accepts
@@ -171,6 +171,8 @@ FAQS = [
      "Most decks, plans and models are delivered in 7 days, counted from the day we have your complete inputs. Graphic design and websites follow an agreed timeline. The scope, fee, delivery date and revisions are confirmed in your quote before work starts."),
     ("Do you guarantee funding?",
      "No. We make your case clear and check that the numbers hold. Investors and lenders decide."),
+    ("Do you work with clients in the United States?",
+     "Yes. We work remotely with U.S. founders, franchise groups and business owners. Documents are written in American English, fees are quoted in U.S. dollars, and plans for U.S. markets are built on public U.S. sources. Calls are held by video at a time that suits your time zone."),
 ]
 
 
@@ -485,10 +487,10 @@ home = f"""  <main id="main">
 """
 ld = faq_ld(FAQS) + """
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"ProfessionalService","name":"DNA Pro Plans","url":"https://dnaproplans.com/","description":"Research-led business plans, investor pitch decks and financial models for founders and business owners.","email":"office@dnaproplans.com","founder":{"@type":"Person","name":"Dragana Todorovska Janeva","jobTitle":"Founder & Principal Business Consultant","sameAs":"https://www.linkedin.com/in/dragana-todorovska-j-054314176/"},"sameAs":["https://www.linkedin.com/company/106128983/"],"areaServed":"Worldwide"}
+  {"@context":"https://schema.org","@type":"ProfessionalService","name":"DNA Pro Plans","url":"https://dnaproplans.com/","description":"Business plan writing, investor pitch deck design, financial modeling and custom market research for U.S. and international founders, franchise groups and investment funds.","email":"office@dnaproplans.com","founder":{"@type":"Person","name":"Dragana Todorovska Janeva","jobTitle":"Founder & Principal Business Consultant","sameAs":"https://www.linkedin.com/in/dragana-todorovska-j-054314176/"},"sameAs":["https://www.linkedin.com/company/106128983/"],"areaServed":[{"@type":"Country","name":"United States"},{"@type":"Place","name":"Worldwide"}],"knowsAbout":["Business plan writing","SBA loan business plans","Investor pitch decks","Startup financial models","Market research","Franchise business plans"]}
   </script>"""
 page("index.html", "Pitch Decks, Business Plans and Financial Models | DNA Pro Plans",
-     "Business plans, pitch decks, financial models and custom market research for founders, franchise groups and investment funds. Request a project quote.",
+     "Business plan writers and pitch deck consultants for U.S. founders, franchise groups and investment funds. Financial models and market research. Request a quote.",
      home, extra=ld)
 
 
@@ -773,7 +775,7 @@ services_body = f"""  <main id="main">
 {offer("business-plan", "Business plans", "A written plan built for investors, banks and visa programs.",
        "Built on the financial plan, so every number in the text matches the model behind it.",
        price("$900", "Written plan. Final price depends on scope."), "Business plan", contents("What you get", BP) + SPEC["business-plan"],
-       more=[("business-plan-services.html", "More about business plans"), ("sba-business-plan-services.html", "SBA business plan writing services"), ("franchise-business-plan-services.html", "Franchise business plans for new locations")])}
+       more=[("business-plan-services.html", "More about business plans"), ("sba-business-plan-services.html", "SBA business plan writing services"), ("visa-business-plan-services.html", "E-2, L-1 and EB-5 visa business plans"), ("franchise-business-plan-services.html", "Franchise business plans for new locations")])}
 
 {sample_sec("sample", "Sample business plan", "See what a finished plan looks like.", "Six pages from a 24-page plan for Fieldhouse Workspace, a fictional coworking company asking for an SBA loan. Swipe or drag to look through it.", reel, "Sample plan for a fictional company, prepared by DNA Pro Plans. All figures are illustrative.")}
 {offer("financial-plan", "Financial plans", "An Excel financial model in four scenarios based on market factors.",
@@ -817,8 +819,8 @@ services_body = f"""  <main id="main">
     </section>
   </main>
 """
-page("services.html", "Services and Pricing | DNA Pro Plans",
-     "Business plans, financial plans, pitch decks, market research and graphic design. See deliverables, pricing, file formats, timing and samples for each service.",
+page("services.html", "Business Plan, Pitch Deck and Financial Model Pricing | DNA Pro Plans",
+     "What a business plan, financial model or pitch deck costs: business plans from $900, financial models from $360. See deliverables, file formats, timing and samples.",
      services_body, current="services")
 
 # ------------------------------------------------------------------ SERVICE PAGES (phase 2)
@@ -907,10 +909,10 @@ DECK_SLIDES = [("Pitch deck with financial model", "The deck and the Excel model
 
 service_page(
     "pitch-deck-services.html", "Pitch decks",
-    "Investor pitch decks built on the research and the model.",
-    "A deck opens the door. Investors then ask for what is behind it. We build the deck from market research and a financial model, so each slide holds up when someone checks the numbers.",
+    "Investor pitch deck design and writing, built on the research and the model.",
+    "A deck opens the door. Investors then ask for what is behind it. As your pitch deck consultant, writer and designer in one team, we build the deck from market research and a financial model, so each slide holds up when someone checks the numbers.",
     QUOTE,
-    ["Founders raising a seed or later round", "Owners and brokers presenting an investment or property opportunity", "Companies approaching partners, distributors or large clients"],
+    ["Startup founders raising a pre-seed, seed or Series A round", "Owners and brokers presenting a real estate or investment opportunity", "Companies approaching partners, distributors or large clients"],
     "What a pitch deck engagement includes", DECK_SLIDES, SPEC["pitch-decks"],
     deck_gallery() + related_html([("case-study-custel.html", "Custel: research, financial model and investor deck"), ("investment-fund-pitch-deck-services.html", "Raising a fund? Investment fund and LP decks"), ("franchise-pitch-deck-services.html", "Franchise pitch decks and sales decks"), ("financial-modeling-services.html", "Financial models")], "See also"),
     [("How many slides is an investor deck?", "It depends on the reader. Recent seed decks ran from 13 to 15 slides, some with an appendix for due diligence, and franchise and investment decks ran longer. We agree the structure with you before design starts."),
@@ -918,14 +920,16 @@ service_page(
      ("Can you write the deck, or only design it?", "Both. Research, financial modeling, copy and presentation design are developed together, so you do not need finished text."),
      ("Can you rework the deck I have?", "Yes. Send it with your inquiry and we will tell you what can be kept and what needs rebuilding."),
      ("What files do I get?", "A PowerPoint export your team can edit, and the Figma source. The exact formats are listed in your quote."),
-     FAQS[5], FAQS[4]],
-    "Investor Pitch Deck Writing and Design | DNA Pro Plans",
-    "Investor pitch decks and sales decks built on market research and a financial model. See overviews of recent decks and request a project quote.",
+     ("How much does a pitch deck cost?", "Pitch decks are quoted individually, because the price depends on the number of slides and on whether the market research and financial model have to be built as well. Send a short inquiry and you receive a written quote with the scope, fee and delivery date before any work starts."),
+     ("Is a seed pitch deck different from a Series A deck?", "Yes. A seed deck mostly has to prove the market, the team and the plan. A Series A deck has to show traction and unit economics from real operating data. We agree which story your stage supports before design starts."),
+     FAQS[5], FAQS[4], FAQS[7]],
+    "Investor Pitch Deck Design Services and Consulting | DNA Pro Plans",
+    "Pitch deck design services for startups raising seed or Series A: research, financial model, writing and slides from one team. See recent decks and get a quote.",
     "pitch")
 
 service_page(
     "financial-modeling-services.html", "Financial models",
-    "Financial models in four scenarios, built in Excel.",
+    "Startup financial models and projections in four scenarios, built in Excel.",
     "A five-year financial plan for your business, built as an editable Excel model. It shows cash runway, break-even and how the business performs across four scenarios driven by real market factors: Base, Upside, Downside and Stress.",
     price("$360", "Excel model. Final price depends on scope."),
     ["Founders preparing a raise who need the numbers behind the deck", "Owners applying for a bank or SBA loan", "Teams that need a planning model they can keep updating"],
@@ -936,25 +940,29 @@ service_page(
      ("Which statements and metrics are included?", "All three statements, P&amp;L, cash flow and balance sheet, monthly and annual, plus investor metrics: NPV, IRR, payback period, ROI, break-even month, DSCR, gross margin, EBITDA margin, cash runway and peak funding need."),
      ("What do you need from me to build it?", "Prices and sales assumptions, team and salaries, operating costs, start-up costs and the funding you are looking for. A full input list for your project follows after your inquiry."),
      ("Can you fix or extend a model I already have?", "Yes. Send it with your inquiry and we will tell you what can be kept and what needs rebuilding."),
-     FAQS[5], FAQS[6]],
-    "Startup Financial Modeling and Business Projections | DNA Pro Plans",
-    "Editable Excel financial models from $360: five-year projections in Base, Upside, Downside and Stress scenarios with three statements and investor metrics.",
+     ("Are these pro forma financial statements?", "Yes. The projected P&amp;L, cash flow statement and balance sheet in the model are the pro forma financial statements that lenders and investors ask for. They are produced monthly and annually for five years, in each of the four scenarios."),
+     ("Can I use the model as the financial projections for a business plan?", "Yes. The model is built so its tables and charts drop into a business plan, an SBA loan application or a pitch deck, and the numbers in the text match the workbook."),
+     FAQS[5], FAQS[6], FAQS[7]],
+    "Startup Financial Modeling Services and Projections | DNA Pro Plans",
+    "Financial modeling services from $360: five-year startup financial projections in Excel, with pro forma statements, four scenarios and investor metrics.",
     "model")
 
 service_page(
     "business-plan-services.html", "Business plans",
-    "Business plans written for investors, banks and visa programs.",
-    "A written plan built on a financial plan, so every number in the text matches the model behind it. Research, writing, numbers and design are done as one piece of work. Your quote states whether the editable Excel model is included.",
+    "Business plan writing for investors, banks and visa programs.",
+    "Hire a professional business plan writer and a financial modeler as one team. The written plan is built on a financial plan, so every number in the text matches the model behind it. Research, writing, numbers and design are done as one piece of work. Your quote states whether the editable Excel model is included.",
     price("$900", "Written plan. Final price depends on scope."),
-    ["Founders raising money: due diligence asks for the model behind the deck", 'Owners applying to banks and the SBA: lenders need projections that prove repayment. See <a href="sba-business-plan-services.html">SBA business plan writing services</a>', "Applicants to visa programs that require a complete, credible business plan"],
+    ["Founders raising money: due diligence asks for the model behind the deck", 'Owners applying to banks and the SBA: lenders need projections that prove repayment. See <a href="sba-business-plan-services.html">SBA business plan writing services</a>', 'Applicants to visa programs that require a complete, credible business plan. See <a href="visa-business-plan-services.html">E-2, L-1 and EB-5 visa business plans</a>'],
     "The nine sections of the plan", BP, SPEC["business-plan"],
-    sample_sec("sample", "Sample business plan", "See what a finished plan looks like.", "Six pages from a 24-page plan for Fieldhouse Workspace, a fictional coworking company asking for an SBA loan. Swipe or drag to look through it.", reel, "Sample plan for a fictional company, prepared by DNA Pro Plans. All figures are illustrative.") + related_html([("sba-business-plan-services.html", "SBA business plan writing services"), ("franchise-business-plan-services.html", "Franchise business plans for new locations"), ("financial-modeling-services.html", "Financial models"), ("market-research-services.html", "Custom market research")]),
-    [("Does the $900 starting price include the financial model?", "The plan is always built on a financial plan, so the numbers in the text match a model. Your quote states whether the editable Excel model is included in your price or quoted alongside it. Financial models on their own start from $360."),
+    sample_sec("sample", "Sample business plan", "See what a finished plan looks like.", "Six pages from a 24-page plan for Fieldhouse Workspace, a fictional coworking company asking for an SBA loan. Swipe or drag to look through it.", reel, "Sample plan for a fictional company, prepared by DNA Pro Plans. All figures are illustrative.") + related_html([("sba-business-plan-services.html", "SBA business plan writing services"), ("visa-business-plan-services.html", "E-2, L-1 and EB-5 visa business plans"), ("franchise-business-plan-services.html", "Franchise business plans for new locations"), ("financial-modeling-services.html", "Financial models"), ("market-research-services.html", "Custom market research")]),
+    [("How much does a business plan writer cost?", "Our business plans start from $900. The final price depends on the scope: the size of the business, how much market research is needed and whether the editable Excel model is part of the work. You receive a written quote before anything starts."),
+     ("Does the $900 starting price include the financial model?", "The plan is always built on a financial plan, so the numbers in the text match a model. Your quote states whether the editable Excel model is included in your price or quoted alongside it. Financial models on their own start from $360."),
      ("I already have a pitch deck. Why would I need a plan?", "The deck opens the door, the plan gets the approval. Investors ask for the model behind the deck, lenders need projections that prove repayment, and visa programs require a complete plan."),
      ("Where does the market data come from?", "From public sources the reader can verify: market size, trends and growth, and competitors analysed from public data and financials. Estimates are labelled as estimates."),
-     FAQS[0], FAQS[1], FAQS[5], FAQS[6]],
-    "Business Plan Writing Services | DNA Pro Plans",
-    "Research-led business plans from $900, built on a four-scenario financial plan. See the nine sections, a sample plan and how to request a quote.",
+     ("Do I need a business plan writer near me?", "No. The work is done remotely: you send your inputs, we talk by video and you receive editable files. What matters is that the plan uses data for your own market, so we research the city or trade area you operate in."),
+     FAQS[0], FAQS[1], FAQS[5], FAQS[6], FAQS[7]],
+    "Business Plan Writer and Consulting Services | DNA Pro Plans",
+    "Professional business plan writers for investors, bank loans and visa applications. Plans from $900, built on a financial model. See a sample and get a quote.",
     "plan")
 
 SBA_GET = [("Funding request and use of funds", "How much you are asking for and what each part pays for. In the sample plan: build-out, furniture and IT, and working capital."),
@@ -965,21 +973,47 @@ SBA_GET = [("Funding request and use of funds", "How much you are asking for and
            ("Debt service view", "Cash flow after debt service and the debt service coverage ratio (DSCR) for each year, so the lender can see how repayment holds up when sales fall short.")]
 service_page(
     "sba-business-plan-services.html", "SBA business plans",
-    "Business plans for SBA and bank loan applications.",
+    "SBA business plans for SBA 7(a) and bank loan applications.",
     "Lenders need projections that prove repayment. We write the plan and build the financial plan behind it, with a Downside and a Stress case, so the lender can see the loan is still serviced when things go worse than planned. See the <a href=\"#sample\">sample SBA plan</a> for a fictional company and the <a href=\"#example\">funding and break-even example</a>.",
     '<p class="price"><small>plan from</small><strong>$900</strong></p><p class="price__note">Financial models start from $360. Your quote states what is included. Final price depends on scope.</p>',
     ["Owners applying for an SBA or bank loan to open, expand or buy a business", "Founders whose lender has asked for a business plan and projections", "Advisors who need a lender-ready plan for a client"],
     "What a lender-ready plan covers", SBA_GET, SPEC["business-plan"],
-    sample_sec("sample", "Sample SBA loan plan", "A sample plan for an SBA 7(a) loan request.", "Six pages from a 24-page plan for Fieldhouse Workspace, a fictional coworking company asking for a $420,000 SBA 7(a) loan to open a second location. Swipe or drag to look through it.", reel, "Sample plan for a fictional company, prepared by DNA Pro Plans. All figures are illustrative.") + SCENARIO_EXAMPLE + related_html([("business-plan-services.html", "Business plans"), ("financial-modeling-services.html", "Financial models"), ("franchise-business-plan-services.html", "Franchise business plans for new locations")]),
-    [("Do you guarantee the loan will be approved?", "No. We make your case clear and check that the numbers hold. The lender decides."),
+    sample_sec("sample", "Sample SBA loan plan", "A sample plan for an SBA 7(a) loan request.", "Six pages from a 24-page plan for Fieldhouse Workspace, a fictional coworking company asking for a $420,000 SBA 7(a) loan to open a second location. Swipe or drag to look through it.", reel, "Sample plan for a fictional company, prepared by DNA Pro Plans. All figures are illustrative.") + SCENARIO_EXAMPLE + related_html([("business-plan-services.html", "Business plans"), ("financial-modeling-services.html", "Financial models"), ("franchise-business-plan-services.html", "Franchise business plans for new locations"), ("visa-business-plan-services.html", "E-2, L-1 and EB-5 visa business plans")]),
+    [("What does a business plan for an SBA loan need to include?", "The funding request and use of funds, a company overview with ownership and management, a market and competitor analysis, an operations and marketing plan, and financial projections that show the loan can be repaid. Your lender’s checklist has the final word, so we write to it."),
+     ("Do you guarantee the loan will be approved?", "No. We make your case clear and check that the numbers hold. The lender decides."),
      ("Why does the plan include Downside and Stress cases?", "Because a lender wants to know the loan is repaid even when sales come in below plan. In the illustrative example on this page, the Downside case is the number to fund."),
      ("Which loan programs do you write plans for?", "Bank loans and SBA loans. The sample on this page is written for an SBA 7(a) request. Your lender’s own checklist decides what the plan must contain, so send it with your inquiry if you have one."),
      ("What do you need from me?", "The amount you want to borrow and what it is for, your existing financials if the business is already trading, and your lender’s checklist if you have one. A full input list follows after your inquiry."),
      ("Can you work from my existing plan or projections?", "Yes. Send what you have with your inquiry and we will tell you what can be kept and what needs rebuilding."),
-     FAQS[5], FAQS[4]],
-    "SBA Business Plan Writing Services | DNA Pro Plans",
-    "Lender-ready business plans for SBA and bank loans, with projections in four scenarios and a debt service view. See a sample SBA 7(a) plan and request a quote.",
+     FAQS[5], FAQS[4], FAQS[7]],
+    "SBA Business Plan Writer for SBA 7(a) and Bank Loans | DNA Pro Plans",
+    "SBA loan business plan writing from $900: a lender-ready plan with projections in four scenarios and a debt service view. See a sample SBA 7(a) plan.",
     "sba")
+
+VISA_GET = [("Investment and use of funds", "How much is being invested and what each part pays for: lease, build-out, equipment, inventory, staff and working capital."),
+            ("The U.S. business and its market", "What the company does, where it operates, who its customers are and who it competes with, from sources the reader can verify."),
+            ("Ownership and management", "Who owns and directs the business, the applicant’s role and the experience behind it."),
+            ("Staffing and hiring plan", "Roles, salaries and a hiring timeline, so the jobs the business will create are stated year by year."),
+            ("Five-year financial projections", "Monthly and annual P&amp;L, cash flow and balance sheet, with the assumptions behind them listed."),
+            ("Written to your attorney’s checklist", "Your immigration attorney sets what the plan must show. We write to that list and handle their comments within the revisions agreed in your quote.")]
+service_page(
+    "visa-business-plan-services.html", "Visa business plans",
+    'Business plans for <span class="nw">E-2</span>, <span class="nw">L-1</span> and <span class="nw">EB-5</span> visa applications.',
+    "An immigration business plan has two readers: your attorney and the officer who decides the case. We write the plan and build the five-year financial projections behind it, so the investment, the hiring plan and the numbers agree on every page. We are business plan writers, not immigration attorneys, and we do not give legal advice.",
+    '<p class="price"><small>plan from</small><strong>$900</strong></p><p class="price__note">Your quote states what is included. Final price depends on scope.</p>',
+    ["E-2 treaty investors starting or buying a business in the United States", "Companies opening a U.S. office and transferring a manager or executive on an L-1 visa", "EB-5 investors and immigration attorneys who need a plan for a client"],
+    "What an immigration business plan covers", VISA_GET, SPEC["business-plan"],
+    sample_sec("sample", "Sample business plan", "See what a finished plan looks like.", "Six pages from a 24-page plan for Fieldhouse Workspace, a fictional coworking company asking for an SBA loan. A visa business plan uses the same structure, with the investment, ownership and hiring plan written for the visa category. Swipe or drag to look through it.", reel, "Sample plan for a fictional company, prepared by DNA Pro Plans. All figures are illustrative.") + related_html([("business-plan-services.html", "Business plans"), ("sba-business-plan-services.html", "SBA business plan writing services"), ("financial-modeling-services.html", "Financial models"), ("market-research-services.html", "Custom market research")]),
+    [("Do you write E-2 visa business plans?", "Yes. An E-2 visa business plan explains the investment, the U.S. business, its market and the staff it will hire, with five-year financial projections. We write it to the checklist your immigration attorney gives you."),
+     ("Do you also write L-1 and EB-5 business plans?", "Yes. An L-1 business plan covers the new U.S. office, its relationship to the company abroad and how the office will grow to support a manager or executive. An EB-5 business plan centres on the investment and the jobs it creates. The requirements differ by category, so your attorney’s checklist decides the content."),
+     ("Are you immigration attorneys?", "No. We write the business plan and build the financial projections. We do not give legal advice or prepare the application itself, and we recommend working with a licensed immigration attorney."),
+     ("Do you guarantee the visa will be approved?", "No. We make the business case clear and check that the numbers hold. The decision belongs to the U.S. authorities."),
+     ("How much does an E-2 visa business plan cost?", "Business plans start from $900. The final price depends on the size of the business and how much market research is needed. You receive a written quote before work starts."),
+     ("Can you work directly with my immigration attorney?", "Yes. Send the attorney’s checklist with your inquiry, and they can review the draft and send comments before the final version."),
+     FAQS[5], FAQS[4]],
+    "E-2 Visa Business Plan Writer: E-2, L-1 and EB-5 Plans | DNA Pro Plans",
+    "Immigration business plans for E-2, L-1 and EB-5 visa applications, with five-year financial projections, written to your attorney's checklist. From $900.",
+    "visa")
 
 
 def topic_page(file, crumb, h1, intro, sections, example, start, cta, proof, rel, title, desc, loc):
@@ -1046,7 +1080,7 @@ topic_page(
 topic_page(
     "investment-fund-pitch-deck-services.html", "Investment fund decks",
     "Investment Fund Pitch Decks for Managers Raising Capital from Limited Partners",
-    "I work with fund managers and their investment teams to turn a fund strategy into a presentation for limited partners. The deck explains which opportunities the fund will pursue, why the team is equipped to identify them and how the portfolio will be built.",
+    "I work with venture capital and private equity fund managers and their investment teams to turn a fund strategy into a presentation for limited partners. The deck explains which opportunities the fund will pursue, why the team is equipped to identify them and how the portfolio will be built.",
     [("Preparing the LP deck", "We start with the fund thesis, target size, investment criteria, portfolio construction and team background. I organize these into an investor narrative, design the slides and show how check sizes and follow-on reserves fit the strategy. Track-record figures and case studies use information your team has approved for that audience."),
      ("Ongoing support for fund associates", 'An associate can brief me on a fund deck update, an LP presentation, a one-page fund overview or <a href="market-research-services.html">research</a> for an investment committee memo. For a deal review, the brief centers on the company, market, competitors and assumptions your committee needs to assess. We agree on the reviewer, source files and deadline for each assignment.')],
     ("A sample of how portfolio construction is presented", "An illustrative $30 million pool available for investment could allocate $18 million to 20 initial investments of $900,000 and retain $12 million for follow-ons. The slide would show the initial allocation and 40% reserve side by side. The example uses hypothetical figures for the investable pool after fees and expenses."),
@@ -1054,23 +1088,24 @@ topic_page(
     "Discuss an investment fund project",
     [("services.html#deck-examples", "Pitch deck examples")],
     [("pitch-deck-services.html", "Investor pitch decks for founders"), ("market-research-services.html", "Custom market research"), ("financial-modeling-services.html", "Financial models")],
-    "Investment Fund and LP Pitch Deck Services | DNA Pro Plans",
-    "Fund pitch deck writing and design for VC managers and investment teams. Present your thesis, track record and portfolio strategy to limited partners.",
+    "Investment Fund Pitch Decks for VC and Private Equity | DNA Pro Plans",
+    "Venture capital and private equity fund pitch deck writing and design. Present your thesis, track record and portfolio strategy to limited partners.",
     "fund_deck")
 
 topic_page(
     "market-research-services.html", "Custom market research",
     "Custom Market Research Reports for Business and Investment Decisions",
     "If you are deciding where to expand, how to size a market for investors or which competitors matter, the report should answer that question directly. I scope the research around your product, customer, geography and decision, then deliver the findings in a document your team can use.",
-    [("What the report covers", "Market sizing sets out the relevant customer population, spending assumptions and calculation method. The customer analysis identifies who buys, what drives adoption and where evidence is thin. The competitive review compares named companies on the factors that matter for your decision, such as pricing, customer segment or distribution."),
+    [("Market sizing for startups and investors: TAM, SAM and SOM", "For a fundraise, the report sizes the total addressable market (TAM), the part your product can serve (SAM) and the share you can realistically win in the first years (SOM). Each figure shows its source and the calculation, so an investor can retrace it. The same research can support a feasibility study for a new location, product or market entry."),
+     ("What the report covers", "Market sizing sets out the relevant customer population, spending assumptions and calculation method. The customer analysis identifies who buys, what drives adoption and where evidence is thin. The competitive review compares named companies on the factors that matter for your decision, such as pricing, customer segment or distribution."),
      ("How the research is documented", 'Each material estimate includes its source or the inputs used to calculate it. Where sources use different definitions, the report explains which definition fits your business. For a <a href="pitch-deck-services.html">pitch deck</a> or investment memo, the findings can be condensed into exhibits while preserving the underlying assumptions.')],
     ("See the work", 'For <a href="case-study-custel.html">Custel</a>, we researched the corporate card market in Türkiye and used the findings in a five-year financial model and seed pitch deck. A separate <a href="services.html#research-sample">illustrative report on U.S. apartment and multifamily EV charging</a> shows how market size, customer demand and market-entry priorities appear in a finished document.'),
     "Send the question the report should answer, the geographic scope, the customer segment and your deadline. Include any source data or competitor names you want us to investigate.",
     "Request a custom research report",
     [("case-study-custel.html", "Custel case study"), ("services.html#research-sample", "Illustrative EV charging sample report")],
     [("pitch-deck-services.html", "Investor pitch decks"), ("financial-modeling-services.html", "Financial models"), ("business-plan-services.html", "Business plans"), ("investment-fund-pitch-deck-services.html", "Research support for investment funds")],
-    "Custom Market Research Services and Reports | DNA Pro Plans",
-    "Commission a custom market research report on market size, customers, demand and competitors. Get cited findings for investment or expansion decisions.",
+    "Custom Market Research Services for Startups | DNA Pro Plans",
+    "Custom market research for startups and investors: market sizing (TAM, SAM, SOM), customer demand and competitors, with every figure sourced. Request a quote.",
     "research")
 
 topic_page(
