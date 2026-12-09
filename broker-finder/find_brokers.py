@@ -392,6 +392,86 @@ def src_centum(cities):
     return out
 
 
+# ------------------------------------------------- AMF firm list (optional)
+# If the AMF register extract (PDF) is saved next to this script as
+# amf_firms.pdf, its firms are added to the workbook on their own sheet.
+
+AMF_PDF = HERE / "amf_firms.pdf"
+AMF_COLS = [("name", 85, 195), ("address", 230, 392), ("city", 392, 437), ("postal", 455, 490),
+            ("phone", 490, 535), ("email", 570, 652), ("region", 652, 735)]
+GM_REGIONS = {"montreal", "laval", "monteregie", "laurentides", "lanaudiere"}
+FREE_MAIL = {"gmail.com", "hotmail.com", "hotmail.ca", "hotmail.fr", "videotron.ca", "outlook.com",
+             "yahoo.ca", "yahoo.com", "icloud.com", "live.ca", "live.com", "sympatico.ca", "me.com",
+             "bell.net", "msn.com"}
+
+
+def load_amf_firms():
+    if not AMF_PDF.exists():
+        return []
+    try:
+        import pdfplumber
+    except ImportError:
+        print("  amf_firms.pdf found, but pdfplumber is not installed (pip install pdfplumber)")
+        return []
+    firms = []
+    with pdfplumber.open(AMF_PDF) as pdf:
+        for page in pdf.pages:
+            words = page.extract_words(y_tolerance=1, x_tolerance=1.5)
+            tops = sorted(w["top"] for w in words if w["text"] == "Firm" and w["x0"] < 60)
+            for i, top in enumerate(tops):
+                lo = (tops[i - 1] + top) / 2 if i else top - 7
+                hi = (top + tops[i + 1]) / 2 if i + 1 < len(tops) else top + 7
+                band = [w for w in words if lo <= w["top"] < hi]
+                f = {}
+                for col, x0, x1 in AMF_COLS:
+                    ws = [w for w in band if x0 <= (w["x0"] + w["x1"]) / 2 < x1]
+                    ws.sort(key=lambda w: (round(w["top"]), w["x0"]))
+                    f[col] = clean(" ".join(w["text"] for w in ws))
+                f["name"] = clean(re.sub(r"\b\d{10}\b", "", f["name"]))
+                f["email"] = f["email"].replace(" ", "").lower()
+                f["region"] = f["region"].replace("- ", "-")
+                f["postal"] = postal(f["postal"])
+                f["phone"] = phone(f["phone"])
+                if f["name"]:
+                    firms.append(f)
+    print(f"  AMF firm list: {len(firms)} firms read from amf_firms.pdf")
+    return firms
+
+
+def match_firms(firms, rows):
+    """Say, for each firm, whether the broker list already has its people."""
+    by_email = {r["email"]: r for r in rows if r["email"]}
+    by_name = {fold(r["first_name"] + " " + r["last_name"]): r for r in rows}
+    by_dom = {}
+    for r in rows:
+        if r["email"]:
+            by_dom.setdefault(r["email"].split("@")[1], []).append(r)
+    for f in firms:
+        dom = f["email"].split("@")[1] if "@" in f["email"] else ""
+        person = fold(re.sub(r"\b(inc|ltee|ltd|hypothecaires?|courtier|hypotheques?|gestion|"
+                             r"services? financiers?|finance)\b\.?", "", fold(f["name"])))
+        f["zone"] = zone_of(f["postal"], f["city"])
+        gm = fold(f["region"]) in GM_REGIONS or f["zone"] not in ("Outside Greater Montreal", "Unknown")
+        f["greater_montreal"] = "Yes" if gm else "No"
+        if f["email"] in by_email:
+            r = by_email[f["email"]]
+            f["in_list"] = f"Yes - same email as {r['first_name']} {r['last_name']}"
+        elif person in by_name:
+            f["in_list"] = "Yes - the owner is in the broker list"
+        elif dom and dom not in FREE_MAIL and dom in by_dom:
+            f["in_list"] = f"Partly - {len(by_dom[dom])} brokers with the same email domain"
+        else:
+            f["in_list"] = "No"
+    return firms
+
+
+FIRM_COLUMNS = [("Firm (as registered with the AMF)", "name", 46), ("Email", "email", 36),
+                ("Phone", "phone", 16), ("City", "city", 22), ("Postal code", "postal", 12),
+                ("AMF region", "region", 16), ("Zone", "zone", 26),
+                ("Greater Montreal", "greater_montreal", 16),
+                ("Already in the broker list?", "in_list", 46), ("Address", "address", 44)]
+
+
 SOURCES = [src_multiprets, src_planipret, src_mortgage_architects, src_dominion, src_centum]
 
 # ------------------------------------------------------------------- output
@@ -428,12 +508,13 @@ def merge(db, rec):
     return False
 
 
-def sheet(wb, title, rows):
+def sheet(wb, title, rows, columns=None):
+    columns = columns or COLUMNS
     ws = wb.create_sheet(title)
-    ws.append([c[0] for c in COLUMNS])
+    ws.append([c[0] for c in columns])
     for r in rows:
-        ws.append([r.get(c[1], "") for c in COLUMNS])
-    for i, c in enumerate(COLUMNS, 1):
+        ws.append([r.get(c[1], "") for c in columns])
+    for i, c in enumerate(columns, 1):
         ws.column_dimensions[get_column_letter(i)].width = c[2]
         cell = ws.cell(row=1, column=i)
         cell.font = Font(bold=True, color="FFFFFF")
@@ -493,6 +574,21 @@ def write_excel(db, log):
     sheet(wb, "Greater Montreal", gm)
     sheet(wb, "Serves Montreal", serves)
     sheet(wb, "All Quebec", rows)
+    firms = match_firms(load_amf_firms(), rows)
+    if firms:
+        firms.sort(key=lambda f: (f["greater_montreal"] != "Yes", f["in_list"] != "No", fold(f["name"])))
+        fgm = [f for f in firms if f["greater_montreal"] == "Yes"]
+        sheet(wb, "AMF firms", firms, FIRM_COLUMNS)
+        for a_, b_ in [("", ""), ("AMF registered firms (from amf_firms.pdf)", ""),
+                       ("   Firms in the AMF list", len(firms)),
+                       ("   In Greater Montreal", len(fgm)),
+                       ("   In Greater Montreal and not yet in the broker list",
+                        sum(1 for f in fgm if f["in_list"] == "No")),
+                       ("   In Greater Montreal with an email", sum(1 for f in fgm if f["email"])),
+                       ("   The AMF list covers firms, not individual brokers. Its emails are firm-level "
+                        "addresses released by the regulator, which is a weaker basis for consent than "
+                        "an email the firm publishes on its own website.", "")]:
+            wb["Summary"].append([a_, b_])
     wb.save(OUT)
     return len(rows), len(gm), len(core)
 
