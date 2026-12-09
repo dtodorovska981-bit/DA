@@ -499,6 +499,101 @@ def match_firms(firms, rows):
     return firms
 
 
+# ------------------------------------------------ firm websites (optional)
+# For firms with their own domain, read the home page and a few about / team
+# / services pages to see whether they offer private or alternative lending,
+# and to find the owner's full name when the AMF list does not give it.
+
+SKIP_DOMAINS = FREE_MAIL | {
+    "multi-prets.ca", "multiprets.ca", "multi-pret.ca", "planipret.com", "hypotheca.ca",
+    "dominionlending.ca", "dlc.ca", "archyp.ca", "centum.ca", "mcap.com", "firstnational.ca",
+    "rbccm.com", "hec.ca", "look.ca", "bellnet.ca", "qc.aira.com", "iainvestia.ca", "bnc.ca",
+    "cbre.com", "deloitte.ca", "century21.ca", "kingsettcapital.com", "quadreal.com", "nesto.ca",
+    "ratehub.ca", "live.fr", "gmail.ca", "agc.ia.ca", "remax-quebec.com", "cmls.ca", "m3-grp.com",
+    "edisonfinancial.ca", "peakhillcapital.com", "acma.ca", "canwise.com"}
+SITE_TERMS = re.compile(
+    r"prets? prives?|preteurs? prives?|hypotheques? privees?|financement prive|private lend\w*|"
+    r"private mortgages?|private loans?|private financing|preteurs? alternatifs?|financement alternatif|"
+    r"alternative lend\w*|alternative mortgages?|b[- ]lenders?|preteurs? b\b|"
+    r"deuxieme hypotheque|2e hypotheque|second mortgages?|prets? relais|bridge (?:loans?|financing)|"
+    r"mauvais credit|bad credit|refus(?:e|es)? par (?:la|les|votre) banques?")
+SITE_LINKS = re.compile(r"propos|about|equipe|team|contact|service|produit|product|prive|private|"
+                        r"alternati|solution|financement|qui-sommes|notre|our-")
+
+
+def scan_site(f):
+    dom = f["email"].split("@")[1] if "@" in f["email"] else ""
+    f["website"] = f["signal"] = f["signal_page"] = f["linkedin"] = ""
+    if not dom or dom in SKIP_DOMAINS:
+        return f
+    home = None
+    for base in (f"https://{dom}/", f"https://www.{dom}/"):
+        home = fetch(base)
+        if home:
+            break
+    if not home:
+        f["website"] = "(site did not answer)"
+        return f
+    f["website"] = base
+    pages, seen = [(base, home)], {base.rstrip("/")}
+    soup = BeautifulSoup(home, "lxml")
+    for a in soup.find_all("a", href=True):
+        url = requests.compat.urljoin(base, a["href"]).split("#")[0]
+        if urlparse(url).netloc.replace("www.", "") != dom or url.rstrip("/") in seen:
+            continue
+        if SITE_LINKS.search(fold(url + " " + a.get_text())) and len(pages) < 7:
+            seen.add(url.rstrip("/"))
+            html = fetch(url)
+            if html:
+                pages.append((url, html))
+    terms, text_all = [], ""
+    for url, html in pages:
+        s = BeautifulSoup(html, "lxml")
+        for a in s.find_all("a", href=True):
+            if "linkedin.com/in/" in a["href"] and not f["linkedin"]:
+                f["linkedin"] = a["href"].split("?")[0]
+        for tag in s(["script", "style", "noscript"]):
+            tag.decompose()
+        text = clean(s.get_text(" "))
+        text_all += " " + text
+        found = sorted(set(SITE_TERMS.findall(fold(text))))
+        if found:
+            terms += [t for t in found if t not in terms]
+            f["signal_page"] = f["signal_page"] or url
+    f["signal"] = ", ".join(terms[:6])
+    local = fold(f["email"].split("@")[0])
+    if not f["owner_first"] and not GENERIC_BOX.match(local):
+        # emails like lx.savard@ or jlbinette@ hold an initial and the surname:
+        # look for "Firstname Surname" on the site, with a matching initial
+        parts = [x for x in re.split(r"[._\-]", re.sub(r"\d+", "", local)) if x]
+        tries = []
+        if len(parts) == 2 and len(parts[0]) <= 2 and len(parts[1]) >= 4:
+            tries.append((parts[0][0], parts[1]))
+        elif len(parts) == 1 and len(local) >= 6:
+            tries += [(local[0], local[1:]), (local[0], local[2:])]
+        plain = "".join(c for c in unicodedata.normalize("NFKD", text_all) if not unicodedata.combining(c))
+        for initial, sur in tries:
+            m = re.search(r"\b(" + initial.upper() + r"[a-z]+(?:-[A-Z][a-z]+)?)\s+(" + re.escape(sur) + r")\b",
+                          plain, re.I)
+            if m and m.group(1)[0].isupper() and m.group(2)[0].isupper():
+                f["owner_first"], f["owner_last"] = m.group(1).title(), m.group(2).title()
+                f["owner_sure"] = "Medium - name found on the firm's website, matching the email"
+                break
+    return f
+
+
+def scan_firm_sites(firms):
+    todo = [f for f in firms if f["greater_montreal"] == "Yes"]
+    for f in firms:
+        f.setdefault("website", ""), f.setdefault("signal", "")
+        f.setdefault("signal_page", ""), f.setdefault("linkedin", "")
+    with ThreadPoolExecutor(8) as ex:
+        list(ex.map(scan_site, todo))
+    hit = sum(1 for f in todo if f["signal"])
+    print(f"  Firm websites: {sum(1 for f in todo if f['website'].startswith('http'))} read, "
+          f"{hit} mention private or alternative lending")
+
+
 FIRM_COLUMNS = [("Owner first name", "owner_first", 16), ("Owner last name", "owner_last", 20),
                 ("How sure is the owner", "owner_sure", 44),
                 ("Firm (as registered with the AMF)", "name", 46), ("Email", "email", 36),
@@ -506,7 +601,10 @@ FIRM_COLUMNS = [("Owner first name", "owner_first", 16), ("Owner last name", "ow
                 ("Phone", "phone", 16), ("City", "city", 22), ("Postal code", "postal", 12),
                 ("AMF region", "region", 16), ("Zone", "zone", 26),
                 ("Greater Montreal", "greater_montreal", 16),
-                ("Already in the broker list?", "in_list", 46), ("Address", "address", 44)]
+                ("Private / alternative lending terms on the website", "signal", 44),
+                ("Website", "website", 34), ("LinkedIn", "linkedin", 40),
+                ("Already in the broker list?", "in_list", 46), ("Address", "address", 44),
+                ("Page where the terms were found", "signal_page", 50)]
 
 
 SOURCES = [src_multiprets, src_planipret, src_mortgage_architects, src_dominion, src_centum]
@@ -615,7 +713,9 @@ def write_excel(db, log):
     if firms:
         firms.sort(key=lambda f: (f["greater_montreal"] != "Yes", f["in_list"] != "No", fold(f["name"])))
         fgm = [f for f in firms if f["greater_montreal"] == "Yes"]
+        scan_firm_sites(firms)
         owners = [f for f in fgm if f["owner_first"] and f["email_type"] == "Personal"]
+        sheet(wb, "Core firms", [f for f in fgm if f["signal"]], FIRM_COLUMNS)
         sheet(wb, "Firm owners", owners, FIRM_COLUMNS)
         sheet(wb, "AMF firms", firms, FIRM_COLUMNS)
         for a_, b_ in [("", ""), ("AMF registered firms (from amf_firms.pdf)", ""),
@@ -625,6 +725,9 @@ def write_excel(db, log):
                         sum(1 for f in fgm if f["in_list"] == "No")),
                        ("   In Greater Montreal with an email", sum(1 for f in fgm if f["email"])),
                        ("   Owner identified with a personal email (sheet Firm owners)", len(owners)),
+                       ("   Firm websites read", sum(1 for f in fgm if f["website"].startswith("http"))),
+                       ("   Websites that mention private or alternative lending (sheet Core firms)",
+                        sum(1 for f in fgm if f["signal"])),
                        ("   Owner not identified (numbered or brand-named company)",
                         sum(1 for f in fgm if not f["owner_first"])),
                        ("   Owner names are worked out from the firm's registered name or the email "
