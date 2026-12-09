@@ -438,6 +438,39 @@ def load_amf_firms():
     return firms
 
 
+GENERIC_BOX = re.compile(r"^(info|admin|bureau|contact|service|office|compliance|conformite|law|legal|"
+                         r"hello|bonjour|reception|courtage|hypotheque|support|comptabilite|direction|accueil)")
+FIRM_WORDS = (r"\b(inc|ltee|ltd|lp|hypothecaires?|courtiere?|courtage|hypotheques?|gestion|services?|"
+              r"financiers?|financiere|finance|financial|groupe|group|mortgages?|consultants?|conseils?|"
+              r"les|the|agence|immobili\w+|prets?|capital|placements?|assurances?|et|de|du|des|la|le|"
+              r"solutions?|equipe|planification|cabinet|corporation|canada|quebec|brokerage|brokers?|"
+              r"advisors?|management|investment|national|first|produits|plus|vision|incorporee|associes|"
+              r"real|estate|omnium)\b\.?")
+
+
+def find_owner(f):
+    """Guess the owner of a firm from its registered name and its email.
+    Returns (first name, last name, how sure, type of email)."""
+    email = f["email"]
+    local = fold(email.split("@")[0]) if email else ""
+    kind = "None" if not email else ("Company mailbox" if GENERIC_BOX.match(local) else "Personal")
+    name = fold(f["name"].split("/")[0])
+    first = last = ""
+    if not re.search(r"\d{4}-\d{4}|\d{6,}", name):
+        w = clean(re.sub(FIRM_WORDS, " ", name)).strip(" .,-").split()
+        if 2 <= len(w) <= 3 and all(re.match(r"^[a-z][a-z'\-.]+$", x) for x in w):
+            first, last = w[0].title(), " ".join(w[1:]).title()
+    if first:
+        sure = "High - firm is named after the owner and the email matches" \
+            if kind == "Personal" and fold(last).split()[-1].replace("-", "") in local.replace("-", "").replace(".", "") \
+            else "Medium - firm is named after a person"
+        return first, last, sure, kind
+    parts = [x for x in re.split(r"[._\-]", re.sub(r"\d+", "", local)) if x]
+    if kind == "Personal" and len(parts) == 2 and all(x.isalpha() and len(x) > 2 for x in parts):
+        return parts[0].title(), parts[1].title(), "Medium - name read from the email address, check it", kind
+    return "", "", "Unknown - look the firm up in the Registraire des entreprises", kind
+
+
 def match_firms(firms, rows):
     """Say, for each firm, whether the broker list already has its people."""
     by_email = {r["email"]: r for r in rows if r["email"]}
@@ -450,6 +483,7 @@ def match_firms(firms, rows):
         dom = f["email"].split("@")[1] if "@" in f["email"] else ""
         person = fold(re.sub(r"\b(inc|ltee|ltd|hypothecaires?|courtier|hypotheques?|gestion|"
                              r"services? financiers?|finance)\b\.?", "", fold(f["name"])))
+        f["owner_first"], f["owner_last"], f["owner_sure"], f["email_type"] = find_owner(f)
         f["zone"] = zone_of(f["postal"], f["city"])
         gm = fold(f["region"]) in GM_REGIONS or f["zone"] not in ("Outside Greater Montreal", "Unknown")
         f["greater_montreal"] = "Yes" if gm else "No"
@@ -465,7 +499,10 @@ def match_firms(firms, rows):
     return firms
 
 
-FIRM_COLUMNS = [("Firm (as registered with the AMF)", "name", 46), ("Email", "email", 36),
+FIRM_COLUMNS = [("Owner first name", "owner_first", 16), ("Owner last name", "owner_last", 20),
+                ("How sure is the owner", "owner_sure", 44),
+                ("Firm (as registered with the AMF)", "name", 46), ("Email", "email", 36),
+                ("Email type", "email_type", 16),
                 ("Phone", "phone", 16), ("City", "city", 22), ("Postal code", "postal", 12),
                 ("AMF region", "region", 16), ("Zone", "zone", 26),
                 ("Greater Montreal", "greater_montreal", 16),
@@ -578,6 +615,8 @@ def write_excel(db, log):
     if firms:
         firms.sort(key=lambda f: (f["greater_montreal"] != "Yes", f["in_list"] != "No", fold(f["name"])))
         fgm = [f for f in firms if f["greater_montreal"] == "Yes"]
+        owners = [f for f in fgm if f["owner_first"] and f["email_type"] == "Personal"]
+        sheet(wb, "Firm owners", owners, FIRM_COLUMNS)
         sheet(wb, "AMF firms", firms, FIRM_COLUMNS)
         for a_, b_ in [("", ""), ("AMF registered firms (from amf_firms.pdf)", ""),
                        ("   Firms in the AMF list", len(firms)),
@@ -585,6 +624,11 @@ def write_excel(db, log):
                        ("   In Greater Montreal and not yet in the broker list",
                         sum(1 for f in fgm if f["in_list"] == "No")),
                        ("   In Greater Montreal with an email", sum(1 for f in fgm if f["email"])),
+                       ("   Owner identified with a personal email (sheet Firm owners)", len(owners)),
+                       ("   Owner not identified (numbered or brand-named company)",
+                        sum(1 for f in fgm if not f["owner_first"])),
+                       ("   Owner names are worked out from the firm's registered name or the email "
+                        "address. Check the Medium ones before using them.", ""),
                        ("   The AMF list covers firms, not individual brokers. Its emails are firm-level "
                         "addresses released by the regulator, which is a weaker basis for consent than "
                         "an email the firm publishes on its own website.", "")]:
