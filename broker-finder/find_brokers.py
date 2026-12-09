@@ -189,8 +189,11 @@ def zone_of(pc, city):
 
 
 def record(**kw):
-    r = {k: clean(v) for k, v in kw.items()}
-    r["email"] = r.get("email", "").lower()
+    r = dict.fromkeys(("first_name", "last_name", "title", "network", "company", "email", "phone",
+                       "mobile", "city", "address", "regions_served", "languages", "specialties",
+                       "website", "linkedin", "email_basis", "source_url"), "")
+    r.update((k, clean(v)) for k, v in kw.items())
+    r["email"] = r["email"].lower()
     if not EMAIL_RE.match(r["email"]):
         r["email"] = ""
     r["postal_code"] = postal(r.get("postal_code") or r.get("address"))
@@ -288,8 +291,9 @@ def src_mortgage_architects(cities):
             break
         for a in res:
             first, last = split_name(a.get("FullName"))
-            addr = clean(a.get("BusAddress") or a.get("CorAddress"))
-            city = re.search(r"([A-Za-zÀ-ÿ.'\- ]+?),?\s+Q[Cc]\b", addr)
+            raw = a.get("BusAddress") or a.get("CorAddress") or ""
+            addr = clean(raw)
+            city = re.search(r"(?:^|[,\n])\s*([A-Za-zÀ-ÿ.'\- ]+?),?\s+Q[Cc]\b", raw)
             out.append(record(
                 first_name=first, last_name=last, title=a.get("Title"), network="Mortgage Architects",
                 company="Mortgage Architects", email=a.get("EmailAddress"),
@@ -374,7 +378,7 @@ def src_centum(cities):
         html = fetch(url) or ""
         text = clean(BeautifulSoup(html, "lxml").get_text(" "))
         first, last = split_name(a.get("name"))
-        firm = re.search(r"(?:\d{4,}\s+)?([^·]{3,60}?) · ([^,]+), Quebec", text)
+        firm = re.search(r" with (.+?) in (.+?)(?: and surrounding area)? - CENTUM", text)
         direct = re.search(r"Direct\s+(\(?\d{3}\)?[ .-]?\d{3}[ .-]?\d{4})", text)
         mob = re.search(r"Mobile\s+(\(?\d{3}\)?[ .-]?\d{3}[ .-]?\d{4})", text)
         addr = re.search(r"Address\s+(.{5,90}?[A-Z]\d[A-Z] ?\d[A-Z]\d)", text)
