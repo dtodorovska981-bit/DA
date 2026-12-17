@@ -216,7 +216,7 @@ textarea.input { height: auto; min-height: 120px; padding: 15px 20px; resize: ve
 
 /* ---------- sign in ---------- */
 .signin { display: flex; min-height: 100vh; background: var(--white); }
-.signin__brand { position: relative; overflow: hidden; flex: 0 0 50%; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 20px; padding: 64px; isolation: isolate; }
+.signin__brand { position: relative; overflow: hidden; flex: 0 0 50%; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-end; text-align: right; gap: 20px; padding: 64px; isolation: isolate; }
 .signin__layer { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .signin__layer > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
 .signin__layer--night::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .2); }
@@ -224,7 +224,7 @@ textarea.input { height: auto; min-height: 120px; padding: 15px 20px; resize: ve
 .signin__layers { position: absolute; inset: 0; z-index: -1; container-type: size; pointer-events: none; }
 .signin__layers .signin__layer { z-index: auto; }
 /* The cover export is pre-cropped to the 720 x 900 panel: keep 4:5 and cover the panel. */
-.signin__layer--cover { inset: auto; left: 50%; bottom: 0; width: max(100cqw, 80cqh); height: max(100cqh, 125cqw); transform: translateX(-50%); }
+.signin__layer--cover { inset: auto; left: 50%; top: 0; width: max(100cqw, 80cqh); height: max(100cqh, 125cqw); transform: translateX(-50%); }
 .signin__layer--cover > img { object-fit: fill; }
 .signin__layer--cover::before, .signin__layer--cover::after { content: ""; position: absolute; inset: 0; z-index: 1; }
 .signin__layer--cover::before { background: rgba(44, 58, 75, .6); mix-blend-mode: soft-light; }
