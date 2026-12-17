@@ -1,0 +1,146 @@
+/* EPL Group investor portal: Opportunities, Opportunity brief, Requests.
+   Loaded after portal.css. Figma frames 03, 04 and 12 of "07 LP portal". */
+
+/* ---------- shared page scaffolding ---------- */
+.main-pad { padding-top: clamp(48px, 5.556vw, 80px); padding-bottom: clamp(56px, 6.667vw, 96px); }
+.stack-48 { display: flex; flex-direction: column; gap: 48px; }
+
+.page-head { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+.page-head--tight { gap: 20px; }
+.page-head__title > span { display: block; }
+.page-head__title .h2-light { color: var(--headline); }
+.page-head .lead { max-width: 720px; }
+
+.split { display: flex; align-items: flex-start; gap: 72px; }
+.split__main { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; }
+.split__side { flex: none; width: 384px; display: flex; flex-direction: column; gap: 24px; }
+
+.h3--flat { line-height: 1.22; letter-spacing: -.01em; }
+.avatar--lg { width: 56px; height: 56px; }
+.avatar--white { background: var(--white); }
+.chip--navy { background: var(--navy); color: var(--white); }
+
+.link-coral {
+  display: inline-block; padding: 0; border: 0; background: none;
+  font-weight: 500; font-size: 15px; line-height: 1.22; color: var(--coral); white-space: nowrap;
+  transition: color .2s;
+}
+.link-coral:hover { color: var(--coral-dark); text-decoration: underline; text-underline-offset: 3px; }
+
+.btn[disabled] { cursor: default; opacity: .72; }
+.btn[disabled]:hover { transform: none; }
+.btn--outline-light[disabled]:hover { background: transparent; }
+.btn--coral[disabled]:hover { background: var(--coral); }
+
+.notice { font-size: 16px; line-height: 1.6; color: var(--body); }
+.notice a { font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.notice--on-dark { color: var(--white); }
+
+/* Big key figures on dark surfaces */
+.figure { display: flex; flex-direction: column; gap: 2px; padding-top: 20px; border-top: 1px solid var(--white); color: var(--white); min-width: 0; }
+.figure__value { font-weight: 500; font-size: clamp(40px, 4.444vw, 64px); line-height: 1.22; letter-spacing: -.03em; white-space: nowrap; }
+.figure__label { font-size: clamp(17px, 1.319vw, 19px); line-height: 1.55; }
+
+.display { font-weight: 500; font-size: clamp(36px, 4.167vw, 60px); line-height: 1.1; letter-spacing: -.03em; color: var(--white); }
+
+/* ---------- 03 Opportunities ---------- */
+.filters { display: flex; flex-wrap: wrap; gap: 10px; }
+.filter {
+  display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 22px;
+  border: 1px solid var(--line); border-radius: 100px; background: var(--white);
+  font-weight: 500; font-size: 15px; line-height: 1.22; color: var(--navy); white-space: nowrap;
+  transition: background-color .2s, border-color .2s, color .2s;
+}
+.filter:hover { border-color: var(--navy); }
+.filter[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: var(--white); }
+
+.featured { position: relative; overflow: hidden; display: flex; align-items: center; gap: 72px; padding: 64px; border-radius: 24px; background: var(--deep); color: var(--white); }
+.featured__glow { position: absolute; top: -300px; left: calc(100% - 440px); width: 600px; height: 600px; pointer-events: none; }
+.featured__glow img { position: absolute; top: -30%; left: -30%; width: 160%; height: 160%; max-width: none; }
+.featured__text { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 28px; }
+.featured__text .lead { color: var(--white); }
+.featured__figures { position: relative; flex: none; width: 380px; display: flex; flex-direction: column; }
+.featured__figures .figure { padding-bottom: 24px; }
+
+.opp-list { display: flex; flex-direction: column; gap: 20px; }
+.opp-row { display: flex; align-items: center; gap: 40px; padding: 36px 40px; transition: border-color .2s, box-shadow .2s; }
+.opp-row:hover { border-color: #cfd5de; box-shadow: 0 18px 40px -28px rgba(28, 38, 50, .35); }
+.opp-row__text { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.opp-row__facts { flex: none; width: 500px; }
+.opp-row .btn { flex: none; }
+
+.prompt { display: flex; align-items: center; gap: 48px; padding: 48px 56px; border-radius: 24px; background: var(--blush); }
+.prompt__text { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.prompt .btn { flex: none; }
+
+/* ---------- 04 Opportunity brief ---------- */
+.brief-hero { position: relative; overflow: hidden; background: var(--deep); color: var(--white); }
+.brief-hero__glow { position: absolute; top: -320px; left: calc(50% + 160px); width: 680px; height: 680px; pointer-events: none; }
+.brief-hero__glow img { position: absolute; top: -26.47%; left: -26.47%; width: 152.94%; height: 152.94%; max-width: none; }
+.brief-hero__inner { position: relative; display: flex; flex-direction: column; gap: 56px; padding-top: 56px; padding-bottom: 72px; }
+.brief-hero__text { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; }
+.brief-hero__text .lead { color: var(--white); max-width: 760px; }
+.crumbs { display: flex; flex-wrap: wrap; gap: 0 16px; }
+.crumbs a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.brief-hero__figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+
+.brief { gap: 64px; }
+.brief__section { display: flex; flex-direction: column; gap: 28px; }
+.brief__section--prose { gap: 20px; }
+.terms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 32px; }
+.term { display: flex; flex-direction: column; gap: 6px; padding-top: 18px; border-top: 1px solid var(--line); min-width: 0; }
+.team { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.team__member { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; padding: 28px; border-radius: 16px; background: var(--cloud); }
+.team__text { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+
+.panel { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; padding: 32px; border-radius: 20px; width: 100%; }
+.panel--cloud { background: var(--cloud); }
+.panel--line { border: 1px solid var(--line); }
+.panel--deep { background: var(--deep); color: var(--white); }
+.doc { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; width: 100%; }
+.doc .lead { font-size: 19px; color: var(--navy); }
+.partner { display: flex; align-items: center; gap: 16px; width: 100%; }
+.partner__text { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.partner__photo { flex: none; width: 64px; height: 64px; border-radius: 200px; background: #000; object-fit: cover; } /* Figma: transparent cut-out over a black disc */
+.panel--deep .h4, .panel--deep .text, .panel--deep .card-title { color: var(--white); }
+.panel--deep .card-title a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.panel .actions { gap: 12px; }
+
+/* ---------- 12 Requests ---------- */
+.requests { gap: 48px; }
+.request-list { display: flex; flex-direction: column; gap: 20px; }
+.request { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: 32px 36px; border: 1px solid var(--line); border-radius: 20px; background: var(--white); }
+.request__text { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.request__text .lead { font-size: 19px; }
+.request:focus { outline: 2px solid var(--coral); outline-offset: 3px; }
+
+.ask { display: flex; flex-direction: column; gap: 24px; }
+.ask__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.ask-option { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 28px; border-radius: 16px; background: var(--cloud); }
+.ask-form { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; padding: 32px 36px; border: 1px solid var(--line); border-radius: 20px; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1100px) {
+  .split { flex-direction: column; align-items: stretch; gap: 56px; }
+  .split__side { width: 100%; }
+  .featured { flex-direction: column; align-items: stretch; gap: 48px; padding: 48px; }
+  .featured__figures { width: 100%; }
+  .opp-row { flex-direction: column; align-items: flex-start; gap: 28px; }
+  .opp-row__text, .opp-row__facts { flex: none; width: 100%; }
+}
+@media (max-width: 900px) {
+  .brief-hero__figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .team { grid-template-columns: minmax(0, 1fr); }
+  .prompt { flex-direction: column; align-items: flex-start; gap: 28px; padding: 40px; }
+  .prompt__text { flex: none; width: 100%; }
+}
+@media (max-width: 560px) {
+  .featured { padding: 32px 24px; border-radius: 20px; }
+  .opp-row { padding: 24px; }
+  .prompt { padding: 32px 24px; border-radius: 20px; }
+  .brief-hero__inner { gap: 40px; padding-top: 40px; padding-bottom: 48px; }
+  .brief-hero__figures { gap: 24px 20px; }
+  .terms, .ask__grid { grid-template-columns: minmax(0, 1fr); }
+  .panel, .request, .ask-form { padding: 24px; }
+  .doc .lead, .request__text .lead { font-size: 17px; }
+}

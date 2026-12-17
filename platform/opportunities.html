@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Opportunities | EPL Group investor portal</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1c2632">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="portal.css">
+  <link rel="stylesheet" href="portal-opportunities.css">
+</head>
+<body class="page">
+
+  <!-- APP NAV -->
+  <header class="nav">
+    <div class="wrap nav__inner">
+      <div class="nav__left">
+        <a class="nav__logo" href="overview.html" aria-label="EPL Group portal home"><img src="assets/logo-nav.svg" alt="EPL Group" width="99" height="46"></a>
+        <nav class="nav__menu" aria-label="Main">
+          <a class="nav__item" href="overview.html"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Overview</a>
+          <a class="nav__item" href="opportunities.html" aria-current="page"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Opportunities</a>
+          <a class="nav__item" href="events.html"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Events</a>
+          <a class="nav__item" href="updates.html"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Updates</a>
+          <a class="nav__item" href="members.html"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Members</a>
+        </nav>
+      </div>
+      <a class="nav__account" href="profile.html" aria-label="Your profile: Alex Morgan">Alex Morgan <span class="avatar avatar--sm" aria-hidden="true">AM</span></a>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap main-pad stack-48">
+
+      <!-- PAGE HEADER -->
+      <header class="page-head">
+        <p class="mono mono--coral">/ Opportunities</p>
+        <h1 class="page-head__title">
+          <span class="h2-light">Four opportunities</span>
+          <span class="h2-em">open to you now.</span>
+        </h1>
+        <p class="lead">Funds, co-investments and direct rounds for invited investors. Open a brief to see the terms and request materials.</p>
+      </header>
+
+      <!-- FILTERS -->
+      <div class="filters" role="group" aria-label="Filter opportunities by type" data-filters>
+        <button class="filter" type="button" data-filter="all" aria-pressed="true">All <span>4</span></button>
+        <button class="filter" type="button" data-filter="fund" aria-pressed="false">Funds <span>2</span></button>
+        <button class="filter" type="button" data-filter="co-investment" aria-pressed="false">Co-investments <span>1</span></button>
+        <button class="filter" type="button" data-filter="direct" aria-pressed="false">Direct <span>1</span></button>
+      </div>
+      <p class="sr-only" role="status" aria-live="polite" data-filter-status></p>
+
+      <!-- FEATURED -->
+      <article class="featured" data-opp data-type="fund">
+        <div class="featured__glow" aria-hidden="true"><img src="assets/glow-featured.svg" alt=""></div>
+        <div class="featured__text">
+          <div class="chips">
+            <span class="chip chip--navy"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Featured fund</span>
+            <span class="chip chip--coral"><img src="assets/dot-white.svg" alt="" width="6" height="6">Open</span>
+          </div>
+          <h2 class="display">xpansionIQ Evergreen Fund</h2>
+          <p class="lead">Evergreen fund investing at Seed and Series A in US B2B technology companies serving defense, energy and manufacturing.</p>
+          <div class="actions">
+            <a class="btn btn--coral" href="brief.html" aria-label="View brief: xpansionIQ Evergreen Fund">View brief</a>
+            <button class="btn btn--outline-light" type="button" data-request="featured-materials" data-done-label="Materials requested">Request materials</button>
+          </div>
+          <p class="notice notice--on-dark" role="status" data-request-status="featured-materials" hidden>Your request went to Jerome Davant, your EPL partner. <a href="requests.html">Follow it in your requests</a>.</p>
+        </div>
+        <dl class="featured__figures">
+          <div class="figure"><dd class="figure__value">$50M</dd><dt class="figure__label">First close target</dt></div>
+          <div class="figure"><dd class="figure__value">$500K</dd><dt class="figure__label">Minimum commitment</dt></div>
+          <div class="figure"><dd class="figure__value">$1M</dd><dt class="figure__label">Initial check</dt></div>
+        </dl>
+      </article>
+
+      <!-- MORE OPPORTUNITIES -->
+      <div class="opp-list" data-opp-list>
+          <article class="card opp-row" data-opp data-type="co-investment">
+            <div class="opp-row__text">
+              <div class="chips">
+                <span class="chip"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Co-investment</span>
+                <span class="chip chip--blush"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Open</span>
+              </div>
+              <h2 class="h3">Series A cybersecurity co-investment</h2>
+              <p class="lead">Co-investment alongside the lead in a US cybersecurity company raising its Series A. The company name is shared with approved investors.</p>
+            </div>
+            <dl class="facts opp-row__facts">
+              <div class="fact"><dd class="h4">Series A</dd><dt class="text">Stage</dt></div>
+              <div class="fact"><dd class="h4">Cybersecurity</dd><dt class="text">Sector</dt></div>
+              <div class="fact"><dd class="h4">$300K</dd><dt class="text">Minimum</dt></div>
+            </dl>
+            <a class="btn btn--outline" href="brief.html" aria-label="View brief: Series A cybersecurity co-investment">View brief</a>
+          </article>
+          <article class="card opp-row" data-opp data-type="fund">
+            <div class="opp-row__text">
+              <div class="chips">
+                <span class="chip"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Fund</span>
+                <span class="chip chip--blush"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Preview</span>
+              </div>
+              <h2 class="h3">Pre-seed AI Evergreen Fund</h2>
+              <p class="lead">Evergreen fund investing in AI companies at the pre-seed stage. Materials are in preparation.</p>
+            </div>
+            <dl class="facts opp-row__facts">
+              <div class="fact"><dd class="h4">Pre-seed</dd><dt class="text">Stage</dt></div>
+              <div class="fact"><dd class="h4">AI</dd><dt class="text">Sector</dt></div>
+              <div class="fact"><dd class="h4">On request</dd><dt class="text">Minimum</dt></div>
+            </dl>
+            <a class="btn btn--outline" href="brief.html" aria-label="View brief: Pre-seed AI Evergreen Fund">View brief</a>
+          </article>
+          <article class="card opp-row" data-opp data-type="direct">
+            <div class="opp-row__text">
+              <div class="chips">
+                <span class="chip"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Direct</span>
+                <span class="chip chip--blush"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Open</span>
+              </div>
+              <h2 class="h3">MortgageFlow</h2>
+              <p class="lead">Pre-seed round in MortgageFlow, a software company for mortgage workflows.</p>
+            </div>
+            <dl class="facts opp-row__facts">
+              <div class="fact"><dd class="h4">Pre-seed</dd><dt class="text">Stage</dt></div>
+              <div class="fact"><dd class="h4">Fintech SaaS</dd><dt class="text">Sector</dt></div>
+              <div class="fact"><dd class="h4">On request</dd><dt class="text">Minimum</dt></div>
+            </dl>
+            <a class="btn btn--outline" href="brief.html" aria-label="View brief: MortgageFlow">View brief</a>
+          </article>
+      </div>
+
+      <!-- MANDATE PROMPT -->
+      <section class="prompt" aria-labelledby="mandate-title">
+        <div class="prompt__text">
+          <h2 class="h3" id="mandate-title">Keep your mandate current</h2>
+          <p class="lead">Tell us the stages, sectors and check sizes you are looking at, and we will match opportunities and dinners to you.</p>
+        </div>
+        <a class="btn btn--navy" href="profile.html">Update mandate</a>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <p>For invited investors only. Information on this portal is confidential and is not an offer to sell securities.</p>
+      <p class="mono">app.eplgroup.co</p>
+    </div>
+  </footer>
+
+  <script src="portal.js"></script>
+  <script src="portal-opportunities.js"></script>
+</body>
+</html>

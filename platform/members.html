@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Members | EPL Group investor portal</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1c2632">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="portal.css">
+  <link rel="stylesheet" href="portal-community.css">
+</head>
+<body class="page">
+
+  <!-- APP NAV -->
+  <header class="nav">
+    <div class="wrap nav__inner">
+      <div class="nav__left">
+        <a class="nav__logo" href="overview.html" aria-label="EPL Group portal home"><img src="assets/logo-nav.svg" alt="EPL Group" width="99" height="46"></a>
+        <nav class="nav__menu" aria-label="Main">
+          <a class="nav__item" href="overview.html"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Overview</a>
+          <a class="nav__item" href="opportunities.html"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Opportunities</a>
+          <a class="nav__item" href="events.html"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Events</a>
+          <a class="nav__item" href="updates.html"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Updates</a>
+          <a class="nav__item" href="members.html" aria-current="page"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Members</a>
+        </nav>
+      </div>
+      <a class="nav__account" href="profile.html" aria-label="Your profile: Alex Morgan">Alex Morgan <span class="avatar avatar--sm" aria-hidden="true">AM</span></a>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap page-main page-main--stack">
+
+      <header class="page-head page-head--wide">
+        <p class="mono mono--coral">/ Members</p>
+        <h1 class="page-head__title">
+          <span class="h2-light">Investors in the EPL network.</span>
+          <span class="h2-em">We make the introduction.</span>
+        </h1>
+        <p class="lead">Members choose what others can see. Contact details stay private until both sides agree to meet.</p>
+      </header>
+
+      <div class="pills" role="group" aria-label="Filter members by type" data-member-filters>
+        <button class="pill" type="button" data-filter="all" aria-pressed="true">All  <span data-filter-count>6</span></button>
+        <button class="pill" type="button" data-filter="family-office" aria-pressed="false">Family offices  <span data-filter-count>3</span></button>
+        <button class="pill" type="button" data-filter="corporate-venture" aria-pressed="false">Corporate venture  <span data-filter-count>2</span></button>
+        <button class="pill" type="button" data-filter="fund-of-funds" aria-pressed="false">Funds of funds  <span data-filter-count>1</span></button>
+      </div>
+
+      <p class="sr-only" role="status" data-member-status></p>
+
+      <ul class="members" data-member-list>
+        <li class="member" data-member data-type="family-office">
+          <span class="avatar avatar--64" aria-hidden="true">ME</span>
+          <div class="member__text">
+            <h2 class="card-title">Maria Estevez</h2>
+            <p class="lead">CIO · Family office</p>
+            <p class="text">Miami, FL</p>
+          </div>
+          <div class="chips">
+            <span class="chip">Cybersecurity</span>
+            <span class="chip">Series A</span>
+          </div>
+          <div class="member__footer">
+            <a class="btn btn--outline" href="requests.html" aria-label="Request introduction to Maria Estevez">Request introduction</a>
+            <a class="link-coral member__link" href="member.html" aria-label="View profile: Maria Estevez">View profile</a>
+          </div>
+        </li>
+        <li class="member" data-member data-type="corporate-venture">
+          <span class="avatar avatar--64" aria-hidden="true">DR</span>
+          <div class="member__text">
+            <h2 class="card-title">Daniel Roth</h2>
+            <p class="lead">Partner · Corporate venture</p>
+            <p class="text">New York, NY</p>
+          </div>
+          <div class="chips">
+            <span class="chip">Industrial tech</span>
+            <span class="chip">Seed</span>
+          </div>
+          <div class="member__footer">
+            <a class="btn btn--outline" href="requests.html" aria-label="Request introduction to Daniel Roth">Request introduction</a>
+            <a class="link-coral member__link" href="member.html" aria-label="View profile: Daniel Roth">View profile</a>
+          </div>
+        </li>
+        <li class="member" data-member data-type="family-office">
+          <span class="avatar avatar--64" aria-hidden="true">PN</span>
+          <div class="member__text">
+            <h2 class="card-title">Priya Nair</h2>
+            <p class="lead">Principal · Family office</p>
+            <p class="text">Houston, TX</p>
+          </div>
+          <div class="chips">
+            <span class="chip">Energy</span>
+            <span class="chip">Series A</span>
+          </div>
+          <div class="member__footer">
+            <a class="btn btn--outline" href="requests.html" aria-label="Request introduction to Priya Nair">Request introduction</a>
+            <a class="link-coral member__link" href="member.html" aria-label="View profile: Priya Nair">View profile</a>
+          </div>
+        </li>
+        <li class="member" data-member data-type="fund-of-funds">
+          <span class="avatar avatar--64" aria-hidden="true">TK</span>
+          <div class="member__text">
+            <h2 class="card-title">Thomas Keller</h2>
+            <p class="lead">Partner · Fund of funds</p>
+            <p class="text">Zurich</p>
+          </div>
+          <div class="chips">
+            <span class="chip">Funds</span>
+            <span class="chip">Evergreen</span>
+          </div>
+          <div class="member__footer">
+            <a class="btn btn--outline" href="requests.html" aria-label="Request introduction to Thomas Keller">Request introduction</a>
+            <a class="link-coral member__link" href="member.html" aria-label="View profile: Thomas Keller">View profile</a>
+          </div>
+        </li>
+        <li class="member" data-member data-type="family-office">
+          <span class="avatar avatar--64" aria-hidden="true">SM</span>
+          <div class="member__text">
+            <h2 class="card-title">Sofia Marin</h2>
+            <p class="lead">Director · Family office</p>
+            <p class="text">Bogota</p>
+          </div>
+          <div class="chips">
+            <span class="chip">Fintech</span>
+            <span class="chip">Pre-seed</span>
+          </div>
+          <div class="member__footer">
+            <a class="btn btn--outline" href="requests.html" aria-label="Request introduction to Sofia Marin">Request introduction</a>
+            <a class="link-coral member__link" href="member.html" aria-label="View profile: Sofia Marin">View profile</a>
+          </div>
+        </li>
+        <li class="member" data-member data-type="corporate-venture">
+          <span class="avatar avatar--64" aria-hidden="true">JO</span>
+          <div class="member__text">
+            <h2 class="card-title">James Okafor</h2>
+            <p class="lead">Venture partner · Corporate venture</p>
+            <p class="text">Austin, TX</p>
+          </div>
+          <div class="chips">
+            <span class="chip">AI</span>
+            <span class="chip">Seed</span>
+          </div>
+          <div class="member__footer">
+            <a class="btn btn--outline" href="requests.html" aria-label="Request introduction to James Okafor">Request introduction</a>
+            <a class="link-coral member__link" href="member.html" aria-label="View profile: James Okafor">View profile</a>
+          </div>
+        </li>
+      </ul>
+
+      <p class="lead members-empty" data-member-empty hidden>No members to show.</p>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <p>For invited investors only. Information on this portal is confidential and is not an offer to sell securities.</p>
+      <p class="mono">app.eplgroup.co</p>
+    </div>
+  </footer>
+
+  <script src="portal.js"></script>
+  <script src="portal-community.js"></script>
+</body>
+</html>

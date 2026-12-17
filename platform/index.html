@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in | EPL Group investor portal</title>
+  <meta name="claude:search" content="Design preview of an investor portal with thirteen screens: sign in, overview, opportunities, opportunity brief, events, invitation, seat confirmed, event recap, updates, members, member profile, your profile and requests. Sample data only; nothing is sent. Navy, coral and white layout with Montserrat type.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1c2632">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="portal.css">
+</head>
+<body>
+  <div class="signin">
+
+    <!-- BRAND PANEL -->
+    <section class="signin__brand" aria-label="EPL Group investor portal">
+      <div class="signin__layers" aria-hidden="true">
+        <div class="signin__layer signin__layer--night"><img src="assets/signin-brand.png" alt=""></div>
+        <div class="signin__layer signin__layer--cover"><img src="assets/signin-cover.png" alt=""></div>
+        <div class="signin__layer signin__layer--shade"></div>
+      </div>
+      <p class="mono mono--peach">/ Investor portal</p>
+      <h1 class="h2-light">Opportunities and events for <span class="is-coral">EPL investors.</span></h1>
+      <p class="lead">Review current opportunities, reply to invitations and follow your requests with the EPL team.</p>
+    </section>
+
+    <!-- SIGN IN PANEL -->
+    <main class="signin__panel">
+      <img src="assets/logo.svg" alt="EPL Group" width="112" height="52">
+
+      <form class="signin__form" id="signin-form" novalidate>
+        <div class="signin__heading">
+          <h2 class="heading">Sign in</h2>
+          <p class="lead">Enter the email address your invitation was sent to. We will email you a secure sign-in link.</p>
+        </div>
+        <div class="field">
+          <label class="mono" for="email">Email address</label>
+          <input class="input" id="email" name="email" type="email" placeholder="name@firm.com" autocomplete="email" required aria-describedby="email-error">
+          <p class="field__error" id="email-error" role="alert" hidden>Enter a valid email address.</p>
+        </div>
+        <button class="btn-pill" type="submit">
+          Send sign-in link
+          <span class="btn-pill__icon" aria-hidden="true"><img src="assets/arrow.svg" alt=""></span>
+        </button>
+        <hr class="divider">
+        <p class="text">Access is by invitation. To request access, speak with your EPL partner.</p>
+      </form>
+
+      <div class="signin__sent" id="signin-sent" role="status" hidden>
+        <div class="signin__heading">
+          <h2 class="heading">Check your email</h2>
+          <p class="lead">We sent a secure sign-in link to <strong class="is-navy" id="signin-sent-email"></strong>. It is valid for 15 minutes.</p>
+        </div>
+        <a class="btn-pill" href="overview.html">
+          Continue to the portal
+          <span class="btn-pill__icon" aria-hidden="true"><img src="assets/arrow.svg" alt=""></span>
+        </a>
+        <hr class="divider">
+        <p class="text">Preview build: no email is sent. <button class="linkbtn" type="button" id="signin-back">Use a different address</button></p>
+      </div>
+
+      <p class="mono mono--muted">app.eplgroup.co</p>
+    </main>
+  </div>
+  <script src="portal.js"></script>
+</body>
+</html>

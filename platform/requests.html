@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Requests | EPL Group investor portal</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1c2632">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="portal.css">
+  <link rel="stylesheet" href="portal-opportunities.css">
+</head>
+<body class="page">
+
+  <!-- APP NAV -->
+  <header class="nav">
+    <div class="wrap nav__inner">
+      <div class="nav__left">
+        <a class="nav__logo" href="overview.html" aria-label="EPL Group portal home"><img src="assets/logo-nav.svg" alt="EPL Group" width="99" height="46"></a>
+        <nav class="nav__menu" aria-label="Main">
+          <a class="nav__item" href="overview.html"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Overview</a>
+          <a class="nav__item" href="opportunities.html"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Opportunities</a>
+          <a class="nav__item" href="events.html"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Events</a>
+          <a class="nav__item" href="updates.html"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Updates</a>
+          <a class="nav__item" href="members.html"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Members</a>
+        </nav>
+      </div>
+      <a class="nav__account" href="profile.html" aria-label="Your profile: Alex Morgan">Alex Morgan <span class="avatar avatar--sm" aria-hidden="true">AM</span></a>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap main-pad split">
+
+      <!-- REQUESTS -->
+      <div class="split__main requests">
+        <header class="page-head page-head--tight">
+          <p class="mono mono--coral">/ Requests</p>
+          <h1 class="page-head__title">
+            <span class="h2-light">Your requests.</span>
+            <span class="h2-em">Follow each one here.</span>
+          </h1>
+          <p class="lead">Every request goes to your EPL partner. You see who is working on it and when it is due.</p>
+        </header>
+
+        <div class="request-list" id="request-list">
+            <article class="request">
+              <span class="chip chip--blush"><img src="assets/dot-coral.svg" alt="" width="6" height="6">In progress</span>
+              <div class="request__text">
+                <h2 class="card-title">Introduction to the founder</h2>
+                <p class="lead is-navy">Series A cybersecurity co-investment</p>
+                <p class="lead">Jerome is arranging the call. Due 18 Dec 2026.</p>
+              </div>
+            </article>
+            <article class="request">
+              <span class="chip"><img src="assets/dot-navy.svg" alt="" width="6" height="6">Shared</span>
+              <div class="request__text">
+                <h2 class="card-title">Fund materials</h2>
+                <p class="lead is-navy">xpansionIQ Evergreen Fund</p>
+                <p class="lead">The investor deck was shared on 15 Dec 2026.</p>
+              </div>
+              <a class="link-coral" href="brief.html#materials">Open files<span class="sr-only">: xpansionIQ Evergreen Fund</span></a>
+            </article>
+            <article class="request">
+              <span class="chip"><img src="assets/dot-navy.svg" alt="" width="6" height="6">Booked</span>
+              <div class="request__text">
+                <h2 class="card-title">Call with Jerome</h2>
+                <p class="lead is-navy">Friday 18 Dec 2026, 10:00 AM ET</p>
+                <p class="lead">You will get a calendar invite by email.</p>
+              </div>
+              <button class="link-coral" type="button" data-ask="Reschedule the call with Jerome">Reschedule<span class="sr-only"> the call with Jerome</span></button>
+            </article>
+        </div>
+
+        <template id="request-template">
+          <article class="request" tabindex="-1">
+            <span class="chip chip--blush"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Sent</span>
+            <div class="request__text">
+              <h2 class="card-title" data-slot="title"></h2>
+              <p class="lead is-navy" data-slot="note"></p>
+              <p class="lead">Sent to Jerome Davant, who replies within two business days.</p>
+            </div>
+          </article>
+        </template>
+
+        <section class="ask" aria-labelledby="ask-title">
+          <h2 class="h3" id="ask-title">Ask for something new</h2>
+          <div class="ask__grid">
+              <article class="ask-option">
+                <h3 class="h4">An introduction</h3>
+                <p class="text">Meet a founder or another member.</p>
+                <button class="link-coral" type="button" data-ask="An introduction">Start<span class="sr-only">: an introduction</span></button>
+              </article>
+              <article class="ask-option">
+                <h3 class="h4">Fund materials</h3>
+                <p class="text">Get the deck, the financial plan or the data room.</p>
+                <button class="link-coral" type="button" data-ask="Fund materials">Start<span class="sr-only">: fund materials</span></button>
+              </article>
+              <article class="ask-option">
+                <h3 class="h4">A call</h3>
+                <p class="text">Speak with your EPL partner.</p>
+                <button class="link-coral" type="button" data-ask="A call">Start<span class="sr-only">: a call</span></button>
+              </article>
+              <article class="ask-option">
+                <h3 class="h4">A seat at an event</h3>
+                <p class="text">Join a dinner or a breakfast.</p>
+                <a class="link-coral" href="events.html">Start<span class="sr-only">: a seat at an event</span></a>
+              </article>
+          </div>
+
+          <form class="ask-form" id="ask-form" novalidate hidden aria-labelledby="ask-form-title">
+            <h3 class="h4" id="ask-form-title" tabindex="-1"></h3>
+            <div class="field">
+              <label class="ui" for="ask-note">What do you need?</label>
+              <textarea class="input" id="ask-note" name="note" rows="4" required aria-describedby="ask-note-error"></textarea>
+              <p class="field__error" id="ask-note-error" hidden>Add a short note so your partner knows what you need.</p>
+            </div>
+            <div class="actions">
+              <button class="btn btn--navy" type="submit">Send request</button>
+              <button class="btn btn--outline" type="button" id="ask-cancel">Cancel</button>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <!-- SIDE PANEL -->
+      <aside class="split__side">
+        <section class="panel panel--deep" aria-label="Your EPL partner">
+          <div class="partner">
+            <img class="partner__photo" src="assets/partner-jerome.png" alt="" width="64" height="64">
+            <div class="partner__text"><h2 class="h4">Jerome Davant</h2><p class="text">Your EPL partner</p></div>
+          </div>
+          <p class="card-title"><a href="tel:+13053171922">Call 305-317-1922</a></p>
+          <div class="actions">
+            <button class="btn btn--coral" type="button" data-ask="A call">Book a call</button>
+            <button class="btn btn--outline-light" type="button" data-ask="A message for Jerome">Message</button>
+          </div>
+        </section>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <p>For invited investors only. Information on this portal is confidential and is not an offer to sell securities.</p>
+      <p class="mono">app.eplgroup.co</p>
+    </div>
+  </footer>
+
+  <script src="portal.js"></script>
+  <script src="portal-opportunities.js"></script>
+</body>
+</html>

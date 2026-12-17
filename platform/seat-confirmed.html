@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seat confirmed | EPL Group investor portal</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1c2632">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="portal.css">
+  <link rel="stylesheet" href="portal-events.css">
+</head>
+<body class="page">
+
+  <!-- APP NAV -->
+  <header class="nav">
+    <div class="wrap nav__inner">
+      <div class="nav__left">
+        <a class="nav__logo" href="overview.html" aria-label="EPL Group portal home"><img src="assets/logo-nav.svg" alt="EPL Group" width="99" height="46"></a>
+        <nav class="nav__menu" aria-label="Main">
+          <a class="nav__item" href="overview.html"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Overview</a>
+          <a class="nav__item" href="opportunities.html"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Opportunities</a>
+          <a class="nav__item" href="events.html" aria-current="page"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Events</a>
+          <a class="nav__item" href="updates.html"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Updates</a>
+          <a class="nav__item" href="members.html"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Members</a>
+        </nav>
+      </div>
+      <a class="nav__account" href="profile.html" aria-label="Your profile: Alex Morgan">Alex Morgan <span class="avatar avatar--sm" aria-hidden="true">AM</span></a>
+    </div>
+  </header>
+
+  <main>
+
+    <div class="wrap ev-confirm">
+      <div class="ev-confirm__text">
+        <span class="chip chip--coral"><img src="assets/dot-white.svg" alt="" width="6" height="6">Confirmed</span>
+        <h1>
+          <span class="h2-light ev-ink" style="display:block">Your seat is confirmed.</span>
+          <span class="h2-em" style="display:block">See you in Miami.</span>
+        </h1>
+        <dl class="ev-confirm__details">
+          <div class="ev-confirm__row"><dt class="lead">Event</dt><dd class="lead">Circle Dinner, Miami</dd></div>
+          <div class="ev-confirm__row"><dt class="lead">Date</dt><dd class="lead">Thursday 21 January 2027, 7:00 PM</dd></div>
+          <div class="ev-confirm__row"><dt class="lead">Venue</dt><dd class="lead">Sent to you by email with this confirmation</dd></div>
+          <div class="ev-confirm__row"><dt class="lead">Host</dt><dd class="lead">Jerome Davant</dd></div>
+          <div class="ev-confirm__row"><dt class="lead">Guests</dt><dd class="lead">Selected investors</dd></div>
+        </dl>
+        <div class="actions">
+          <button class="btn btn--coral" type="button" data-calendar
+            data-title="Circle Dinner, Miami"
+            data-start="20270122T000000Z" data-end="20270122T030000Z"
+            data-location="Miami, FL"
+            data-description="EPL Group Circle Dinner. Thursday 21 January 2027, 7:00 PM (Miami). Host: Jerome Davant. The venue is sent to you by email with your confirmation."
+            data-filename="circle-dinner-miami.ics">Add to calendar</button>
+          <a class="btn btn--outline" href="requests.html">Request an introduction</a>
+        </div>
+        <a class="ev-link" href="invitation.html#reply" data-reply-reset>Change my reply</a>
+      </div>
+      <div class="photo ev-confirm__photo"><img class="photo__img" src="assets/event-reception.png" alt="Guests talking at an EPL Group reception"></div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <p>For invited investors only. Information on this portal is confidential and is not an offer to sell securities.</p>
+      <p class="mono">app.eplgroup.co</p>
+    </div>
+  </footer>
+
+  <script src="portal.js"></script>
+  <script src="portal-events.js"></script>
+</body>
+</html>

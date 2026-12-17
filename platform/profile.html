@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your profile | EPL Group investor portal</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1c2632">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="portal.css">
+  <link rel="stylesheet" href="portal-community.css">
+</head>
+<body class="page">
+
+  <!-- APP NAV -->
+  <header class="nav">
+    <div class="wrap nav__inner">
+      <div class="nav__left">
+        <a class="nav__logo" href="overview.html" aria-label="EPL Group portal home"><img src="assets/logo-nav.svg" alt="EPL Group" width="99" height="46"></a>
+        <nav class="nav__menu" aria-label="Main">
+          <a class="nav__item" href="overview.html"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Overview</a>
+          <a class="nav__item" href="opportunities.html"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Opportunities</a>
+          <a class="nav__item" href="events.html"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Events</a>
+          <a class="nav__item" href="updates.html"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Updates</a>
+          <a class="nav__item" href="members.html"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Members</a>
+        </nav>
+      </div>
+      <a class="nav__account" href="profile.html" aria-current="page" aria-label="Your profile: Alex Morgan">Alex Morgan <span class="avatar avatar--sm" aria-hidden="true">AM</span></a>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap page-main split">
+
+      <form class="split__main pform" id="profile-form" novalidate>
+        <header class="page-head">
+          <p class="mono mono--coral">/ Your profile</p>
+          <h1 class="page-head__title">
+            <span class="h2-light">Your profile.</span>
+            <span class="h2-em">Your mandate.</span>
+          </h1>
+          <p class="lead">We use your mandate to choose which opportunities and dinners to send you.</p>
+        </header>
+
+        <section class="pform__section" aria-labelledby="about-you">
+          <h2 class="h3" id="about-you">About you</h2>
+          <div class="pform__rows">
+            <div class="pform__row">
+              <div class="field">
+                <label for="full-name">Full name</label>
+                <input class="input input--lg" id="full-name" name="full-name" type="text" value="Alex Morgan" autocomplete="name" aria-describedby="full-name-error" required>
+                <p class="field__error" id="full-name-error" hidden></p>
+              </div>
+              <div class="field">
+                <label for="firm">Firm</label>
+                <input class="input input--lg" id="firm" name="firm" type="text" value="Morgan Family Office" autocomplete="organization" aria-describedby="firm-error" required>
+                <p class="field__error" id="firm-error" hidden></p>
+              </div>
+            </div>
+            <div class="pform__row">
+              <div class="field">
+                <label for="role">Role</label>
+                <input class="input input--lg" id="role" name="role" type="text" value="Principal" autocomplete="organization-title" aria-describedby="role-error" required>
+                <p class="field__error" id="role-error" hidden></p>
+              </div>
+              <div class="field">
+                <label for="city">City</label>
+                <input class="input input--lg" id="city" name="city" type="text" value="Miami, FL" autocomplete="address-level2" aria-describedby="city-error" required>
+                <p class="field__error" id="city-error" hidden></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="pform__section pform__section--mandate" aria-labelledby="mandate">
+          <h2 class="h3" id="mandate">What you invest in</h2>
+          <fieldset class="pform__group" id="stages-group" aria-describedby="stages-error">
+            <legend class="pform__label">Stages</legend>
+            <div class="pills">
+              <input class="pill-check" type="checkbox" id="stages-pre-seed" name="stages" value="Pre-seed"><label class="pill" for="stages-pre-seed">Pre-seed</label>
+              <input class="pill-check" type="checkbox" id="stages-seed" name="stages" value="Seed" checked><label class="pill" for="stages-seed">Seed</label>
+              <input class="pill-check" type="checkbox" id="stages-series-a" name="stages" value="Series A" checked><label class="pill" for="stages-series-a">Series A</label>
+              <input class="pill-check" type="checkbox" id="stages-series-b" name="stages" value="Series B"><label class="pill" for="stages-series-b">Series B</label>
+            </div>
+            <p class="field__error" id="stages-error" hidden></p>
+          </fieldset>
+          <fieldset class="pform__group" id="sectors-group" aria-describedby="sectors-error">
+            <legend class="pform__label">Sectors</legend>
+            <div class="pills">
+              <input class="pill-check" type="checkbox" id="sectors-cybersecurity" name="sectors" value="Cybersecurity" checked><label class="pill" for="sectors-cybersecurity">Cybersecurity</label>
+              <input class="pill-check" type="checkbox" id="sectors-ai" name="sectors" value="AI" checked><label class="pill" for="sectors-ai">AI</label>
+              <input class="pill-check" type="checkbox" id="sectors-fintech" name="sectors" value="Fintech"><label class="pill" for="sectors-fintech">Fintech</label>
+              <input class="pill-check" type="checkbox" id="sectors-energy" name="sectors" value="Energy"><label class="pill" for="sectors-energy">Energy</label>
+              <input class="pill-check" type="checkbox" id="sectors-manufacturing" name="sectors" value="Manufacturing"><label class="pill" for="sectors-manufacturing">Manufacturing</label>
+              <input class="pill-check" type="checkbox" id="sectors-defense" name="sectors" value="Defense"><label class="pill" for="sectors-defense">Defense</label>
+            </div>
+            <p class="field__error" id="sectors-error" hidden></p>
+          </fieldset>
+          <div class="pform__check">
+            <div class="pform__row">
+              <div class="field">
+                <label for="smallest-check">Smallest check</label>
+                <input class="input input--lg" id="smallest-check" name="smallest-check" type="text" value="$300K" autocomplete="off" aria-describedby="smallest-check-error">
+                <p class="field__error" id="smallest-check-error" hidden></p>
+              </div>
+              <div class="field">
+                <label for="largest-check">Largest check</label>
+                <input class="input input--lg" id="largest-check" name="largest-check" type="text" value="$1M" autocomplete="off" aria-describedby="largest-check-error">
+                <p class="field__error" id="largest-check-error" hidden></p>
+              </div>
+            </div>
+            <p class="text">Only the EPL team sees your check size.</p>
+          </div>
+        </section>
+
+        <section class="pform__section pform__section--visibility" aria-labelledby="visibility">
+          <h2 class="h3" id="visibility">Who can see you</h2>
+          <ul class="settings">
+            <li class="setting">
+              <span class="lead lead--navy" id="show-profile-label">Show my profile to other members</span>
+              <button class="toggle" type="button" role="switch" id="show-profile" aria-checked="true" data-default="true" aria-labelledby="show-profile-label"><img class="toggle__on" src="assets/toggle-on.svg" alt="" width="52" height="30"><img class="toggle__off" src="assets/toggle-off.svg" alt="" width="52" height="30"></button>
+            </li>
+            <li class="setting">
+              <span class="lead lead--navy" id="show-guest-lists-label">Show me on event guest lists</span>
+              <button class="toggle" type="button" role="switch" id="show-guest-lists" aria-checked="true" data-default="true" aria-labelledby="show-guest-lists-label"><img class="toggle__on" src="assets/toggle-on.svg" alt="" width="52" height="30"><img class="toggle__off" src="assets/toggle-off.svg" alt="" width="52" height="30"></button>
+            </li>
+            <li class="setting">
+              <span class="lead lead--navy" id="show-check-size-label">Show my check size to other members</span>
+              <button class="toggle" type="button" role="switch" id="show-check-size" aria-checked="false" data-default="false" aria-labelledby="show-check-size-label"><img class="toggle__on" src="assets/toggle-on.svg" alt="" width="52" height="30"><img class="toggle__off" src="assets/toggle-off.svg" alt="" width="52" height="30"></button>
+            </li>
+          </ul>
+        </section>
+
+        <div class="pform__actions">
+          <button class="btn btn--coral" type="submit">Save changes</button>
+          <button class="btn btn--outline" type="button" id="profile-cancel">Cancel</button>
+          <p class="text is-navy pform__saved" id="profile-saved" role="status" hidden><img src="assets/dot-coral.svg" alt="" width="6" height="6">Saved</p>
+        </div>
+      </form>
+
+      <aside class="split__side" aria-label="Your card and your EPL partner">
+        <section class="panel" aria-label="Your profile card">
+          <span class="avatar avatar--96 avatar--white avatar--initials avatar--photo" id="profile-avatar"><span id="profile-initials">AM</span></span>
+          <div class="panel__text">
+            <p class="card-title" id="profile-card-name">Alex Morgan</p>
+            <p class="lead"><span id="profile-card-role">Principal</span> · Family office</p>
+          </div>
+          <input class="photo-input" type="file" id="profile-photo" accept="image/*">
+          <label class="link-coral" for="profile-photo">Add a photo</label>
+        </section>
+        <section class="panel panel--deep" aria-label="Your EPL partner">
+          <div class="partner">
+            <span class="avatar avatar--64 avatar--photo"><img src="assets/partner-jerome.png" alt="" width="64" height="64"></span>
+            <div class="partner__text">
+              <p class="h4">Jerome Davant</p>
+              <p class="text">Your EPL partner</p>
+            </div>
+          </div>
+          <p class="card-title">Call <a href="tel:+13053171922">305-317-1922</a></p>
+          <div class="panel__actions">
+            <a class="btn btn--coral" href="requests.html">Book a call</a>
+            <a class="btn btn--outline-light" href="requests.html">Message</a>
+          </div>
+        </section>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <p>For invited investors only. Information on this portal is confidential and is not an offer to sell securities.</p>
+      <p class="mono">app.eplgroup.co</p>
+    </div>
+  </footer>
+
+  <script src="portal.js"></script>
+  <script src="portal-community.js"></script>
+</body>
+</html>
