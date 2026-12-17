@@ -39,7 +39,7 @@
         <div class="field">
           <label class="mono" for="email">Email address</label>
           <input class="input" id="email" name="email" type="email" placeholder="name@firm.com" autocomplete="email" required aria-describedby="email-error">
-          <p class="field__error" id="email-error" role="alert" hidden>Enter a valid email address.</p>
+          <p class="field__error" id="email-error" role="alert" hidden></p>
         </div>
         <button class="btn-pill" type="submit">
           Send sign-in link
@@ -48,19 +48,6 @@
         <hr class="divider">
         <p class="text">Access is by invitation. To request access, speak with your EPL partner.</p>
       </form>
-
-      <div class="signin__sent" id="signin-sent" role="status" hidden>
-        <div class="signin__heading">
-          <h2 class="heading">Check your email</h2>
-          <p class="lead">We sent a secure sign-in link to <strong class="is-navy" id="signin-sent-email"></strong>. It is valid for 15 minutes.</p>
-        </div>
-        <a class="btn-pill" href="overview.html">
-          Continue to the portal
-          <span class="btn-pill__icon" aria-hidden="true"><img src="assets/arrow.svg" alt=""></span>
-        </a>
-        <hr class="divider">
-        <p class="text">Preview build: no email is sent. <button class="linkbtn" type="button" id="signin-back">Use a different address</button></p>
-      </div>
 
       <p class="mono mono--muted">app.eplgroup.co</p>
     </main>
