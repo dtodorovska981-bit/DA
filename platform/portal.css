@@ -84,6 +84,8 @@ button { cursor: pointer; }
 .btn:hover { transform: translateY(-1px); }
 .btn--coral { background: var(--coral); color: var(--white); }
 .btn--coral:hover { background: #e04b55; }
+.btn--coral::after { content: ""; flex: none; width: 18px; height: 18px; margin-left: 12px; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%2012h14%22%2F%3E%3Cpath%20d%3D%22M13%206l6%206-6%206%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat; transition: transform .2s; }
+.btn--coral:hover::after { transform: translateX(3px); }
 .btn--navy { background: var(--navy); color: var(--white); }
 .btn--navy:hover { background: var(--deep); }
 .btn--outline { background: var(--white); border-color: var(--line); color: var(--navy); }
@@ -280,3 +282,19 @@ textarea.input { height: auto; min-height: 120px; padding: 15px 20px; resize: ve
 @media (max-width: 560px) {
   .welcome__form .pform__row { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ---------- readability pass (all pages) ---------- */
+:root { --body: #46505f; --muted: #6f7786; }
+.h2-light { font-weight: 400; }
+.nav__item { font-size: 16px; }
+.nav__item[aria-current="page"] { font-weight: 600; }
+.caption { font-size: 13px; }
+.footer__inner { font-size: 13px; }
+.band__glow { opacity: .8; }
+.band__text .lead { font-weight: 500; color: rgba(255, 255, 255, .94); }
+body .link-coral, body .ev-link { color: var(--coral-dark); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(185, 58, 68, .35); }
+body .link-coral:hover, body .ev-link:hover { text-decoration-color: var(--coral-dark); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; }
+.input:focus-visible { outline: 2px solid var(--coral); outline-offset: 1px; }
+@media (min-width: 901px) { .nav { position: sticky; top: 0; z-index: 30; } }
+@media (max-width: 900px) { .band__glow { opacity: .45; } }

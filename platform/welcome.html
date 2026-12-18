@@ -11,13 +11,76 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="portal.css">
   <link rel="stylesheet" href="portal-community.css">
+  <style>
+    /* centred intro with four options in one row */
+    #welcome-intro .band__text { align-items: center; text-align: center; max-width: 900px; margin: 0 auto; }
+    #welcome-intro .band__text .lead { max-width: 760px; }
+    #welcome-intro .section-head__text { align-items: center; text-align: center; }
+    #welcome-intro > .section:not(.section--cloud) { background: var(--cloud); }
+    #welcome-intro .section--cloud { background: var(--white); }
+    .welcome__list { grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; padding: 0; margin: 0; }
+    .welcome__item { position: relative; overflow: hidden; gap: 16px; padding: 32px; border: 0; border-radius: 24px; background: var(--white); transition: transform .2s, box-shadow .2s; }
+    .welcome__item:hover { transform: translateY(-3px); box-shadow: 0 22px 44px -30px rgba(28, 38, 50, .45); }
+    .welcome__item::before { content: ""; position: relative; z-index: 1; width: 76px; height: 76px; border-radius: 22px; background: var(--ico) center / 34px 34px no-repeat, linear-gradient(135deg, #eb5a5d, #2c3a4b); }
+    .welcome__item::after { content: ""; position: absolute; top: -130px; right: -130px; width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(closest-side, rgba(235, 90, 93, .26), rgba(44, 58, 75, .08) 55%, rgba(44, 58, 75, 0)); pointer-events: none; }
+    .welcome__item > * { position: relative; z-index: 1; }
+    .welcome__item:nth-child(1) { --ico: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2017l6-6%204%204%208-8%22%2F%3E%3Cpath%20d%3D%22M15%207h6v6%22%2F%3E%3C%2Fsvg%3E"); }
+    .welcome__item:nth-child(2) { --ico: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%2218%22%20height%3D%2216%22%20rx%3D%222.5%22%2F%3E%3Cpath%20d%3D%22M3%2010h18M8%203v4M16%203v4%22%2F%3E%3Cpath%20d%3D%22M8%2015h3%22%2F%3E%3C%2Fsvg%3E"); }
+    .welcome__item:nth-child(3) { --ico: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%229%22%20cy%3D%228.5%22%20r%3D%223.5%22%2F%3E%3Cpath%20d%3D%22M2.5%2020c0-3.6%202.9-6%206.5-6s6.5%202.4%206.5%206%22%2F%3E%3Ccircle%20cx%3D%2217.5%22%20cy%3D%229.5%22%20r%3D%222.5%22%2F%3E%3Cpath%20d%3D%22M17.5%2014.6c2.6.3%204%202.3%204%205%22%2F%3E%3C%2Fsvg%3E"); }
+    .welcome__item:nth-child(4) { --ico: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%205h16v11H9l-5%204z%22%2F%3E%3Cpath%20d%3D%22M8%209.5h8M8%2012.5h5%22%2F%3E%3C%2Fsvg%3E"); }
+    .welcome__photo { display: block; width: 100%; height: clamp(200px, 23.6vw, 340px); object-fit: cover; object-position: center 30%; border-radius: 24px; }
+    @media (max-width: 1100px) { .welcome__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .welcome__list { grid-template-columns: minmax(0, 1fr); } }
+    /* --- readability and guidance (welcome only) --- */
+    .nav { position: sticky; top: 0; z-index: 20; }
+    .steps { display: flex; align-items: center; gap: 14px; }
+    .steps .mono { font-size: 13px; color: var(--navy); }
+    .steps__bar { display: flex; gap: 6px; }
+    .steps__bar i { width: 44px; height: 5px; border-radius: 5px; background: var(--line); transition: background .25s; }
+    .steps__bar i:first-child { background: var(--coral); }
+    body:has(#welcome-intro[hidden]) .steps__bar i { background: var(--coral); }
+    /* hero: keep the glow off the words so the coral line stays readable */
+    #welcome-intro .band__glow { top: -360px; left: auto; right: -240px; opacity: .7; }
+    #welcome-intro .band::after { content: ""; position: absolute; left: -260px; bottom: -380px; width: 620px; height: 620px; border-radius: 50%; background: radial-gradient(closest-side, rgba(235, 90, 93, .22), rgba(235, 90, 93, 0)); pointer-events: none; }
+    #welcome-intro .band__inner { padding-top: clamp(64px, 7vw, 104px); padding-bottom: clamp(64px, 7vw, 104px); }
+    #welcome-intro .band__text { gap: 28px; }
+    #welcome-intro .band__text .mono { font-size: 13px; letter-spacing: 1.6px; }
+    #welcome-intro h1 .h2-light { font-weight: 400; font-size: clamp(34px, 4vw, 58px); }
+    #welcome-intro h1 .h2-em { font-size: clamp(34px, 4vw, 58px); color: #f4767a; margin-top: 6px; }
+    #welcome-intro .band__text .lead { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.6; font-weight: 500; color: rgba(255, 255, 255, .94); }
+    .welcome__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 22px; margin-top: 4px; }
+    .welcome__actions .btn { min-height: 56px; padding-left: 30px; padding-right: 30px; font-size: 17px; }
+    .welcome__more { font-weight: 500; font-size: 16px; color: var(--white); text-decoration: underline; text-underline-offset: 5px; text-decoration-color: rgba(255, 255, 255, .5); }
+    .welcome__more:hover { text-decoration-color: var(--white); }
+    .welcome__hint { font-size: 15px; line-height: 1.5; color: rgba(255, 255, 255, .78); }
+    /* body copy a step darker and larger than the default grey */
+    #welcome-intro .section .lead { color: #46505f; }
+    #welcome-intro .welcome__item .mono { font-size: 13px; color: var(--coral-dark); }
+    #welcome-intro .welcome__item .card-title { font-size: 22px; line-height: 1.3; color: var(--navy); }
+    #welcome-intro .welcome__item .lead { font-size: 16px; line-height: 1.6; }
+    #welcome-intro .welcome__notes > li { position: relative; padding-left: 34px; color: #3a4453; }
+    #welcome-intro .welcome__notes > li::before { content: ""; position: absolute; left: 0; top: 21px; width: 20px; height: 20px; border-radius: 50%; background: var(--blush) url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23b93a44%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M7%207l10%2010M17%207L7%2017%22%2F%3E%3C%2Fsvg%3E") center / 10px 10px no-repeat; }
+    .welcome__cta { box-shadow: 0 24px 48px -34px rgba(28, 38, 50, .5); border-radius: 24px; }
+    .welcome__cta .btn-pill { width: 100%; justify-content: space-between; }
+    /* step 2 form */
+    #welcome-details .pform .field > label, #welcome-details .pform__label { font-weight: 600; }
+    #welcome-details .lead, #welcome-details .text, #welcome-details .small { color: #46505f; }
+    #welcome-details .pform__actions { position: sticky; bottom: 0; padding: 16px 0; background: linear-gradient(rgba(255, 255, 255, 0), var(--white) 30%); }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; }
+    @media (max-width: 640px) { .steps__bar i { width: 28px; } .welcome__actions { flex-direction: column; } .welcome__actions .btn { width: 100%; } }
+    @media (max-width: 900px) { #welcome-intro .band__glow { top: -470px; right: -400px; opacity: .45; } #welcome-intro .band::after { display: none; } }
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  </style>
 </head>
 <body class="page" data-onboarding>
 
   <header class="nav">
     <div class="wrap nav__inner">
       <img src="assets/logo-nav.svg" alt="EPL Group" width="99" height="46">
-      <p class="mono mono--muted" id="welcome-step-label" aria-live="polite">Step 1 of 2</p>
+      <div class="steps">
+        <p class="mono" id="welcome-step-label" aria-live="polite">Step 1 of 2</p>
+        <span class="steps__bar" aria-hidden="true"><i></i><i></i></span>
+      </div>
     </div>
   </header>
 
@@ -35,12 +98,18 @@
               <span class="h2-em" style="display:block">A private space for invited investors.</span>
             </h1>
             <p class="lead">It is where EPL Group shares what it is investing in, invites you to events and introduces you to other investors in the network. It is by invitation only, and everything you see here is confidential.</p>
+            <div class="welcome__actions">
+              <button class="btn btn--coral" type="button" onclick="document.getElementById('welcome-continue').click()">Set up my profile</button>
+              <a class="welcome__more" href="#welcome-features">See what is inside</a>
+            </div>
+            <p class="welcome__hint">One short form, about two minutes.</p>
           </div>
         </div>
       </section>
 
-      <section class="section">
+      <section class="section" id="welcome-features" style="scroll-margin-top:88px">
         <div class="wrap section__stack">
+          <img class="welcome__photo" src="assets/event-breakfast.png" alt="">
           <div class="section-head__text">
             <p class="mono mono--coral">/ What you can do here</p>
             <h2 class="heading">Four things, in one place</h2>
