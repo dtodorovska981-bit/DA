@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Welcome | EPL Group investor portal</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1c2632">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="portal.css">
+  <link rel="stylesheet" href="portal-community.css">
+</head>
+<body class="page" data-onboarding>
+
+  <header class="nav">
+    <div class="wrap nav__inner">
+      <img src="assets/logo-nav.svg" alt="EPL Group" width="99" height="46">
+      <p class="mono mono--muted" id="welcome-step-label" aria-live="polite">Step 1 of 2</p>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- STEP 1: WHAT THIS PLATFORM IS -->
+    <div id="welcome-intro">
+      <section class="band">
+        <div class="band__glow" aria-hidden="true"><img src="assets/glow.svg" alt=""></div>
+        <div class="wrap band__inner">
+          <div class="band__text">
+            <p class="mono mono--peach">/ Before you start</p>
+            <h1 tabindex="-1" id="welcome-intro-title">
+              <span class="h2-light" style="display:block">This is the EPL investor portal.</span>
+              <span class="h2-em" style="display:block">A private space for invited investors.</span>
+            </h1>
+            <p class="lead">It is where EPL Group shares what it is investing in, invites you to events and introduces you to other investors in the network. It is by invitation only, and everything you see here is confidential.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap section__stack">
+          <div class="section-head__text">
+            <p class="mono mono--coral">/ What you can do here</p>
+            <h2 class="heading">Four things, in one place</h2>
+          </div>
+          <ol class="grid-2 welcome__list">
+            <li class="card welcome__item">
+              <p class="mono mono--coral">01 / Opportunities</p>
+              <h3 class="card-title">See what EPL is investing in.</h3>
+              <p class="lead">Funds, co-investments and direct rounds that are open to you. Open a brief to read the terms and ask for the materials.</p>
+            </li>
+            <li class="card welcome__item">
+              <p class="mono mono--coral">02 / Events</p>
+              <h3 class="card-title">Reply to your invitations.</h3>
+              <p class="lead">Dinners, breakfasts and briefings in small rooms. Each invitation is matched to your mandate, and you accept or decline here.</p>
+            </li>
+            <li class="card welcome__item">
+              <p class="mono mono--coral">03 / Members</p>
+              <h3 class="card-title">Meet other investors.</h3>
+              <p class="lead">Tell us who you would like to meet and EPL makes the introduction. Contact details stay private until both sides agree.</p>
+            </li>
+            <li class="card welcome__item">
+              <p class="mono mono--coral">04 / Updates and requests</p>
+              <h3 class="card-title">Stay in touch with your EPL partner.</h3>
+              <p class="lead">Read news from EPL and follow every request you make. You always see who is working on it and when it is due.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section section--cloud">
+        <div class="wrap welcome__next">
+          <div class="welcome__next-text">
+            <p class="mono mono--coral">/ Good to know</p>
+            <h2 class="heading">What this portal is not</h2>
+            <ul class="welcome__notes">
+              <li class="lead">It is not a public website. Only investors invited by EPL can sign in.</li>
+              <li class="lead">It is not an offer to sell securities. Briefs are for information, and any investment is agreed with EPL directly.</li>
+              <li class="lead">It is not a trading or payment system. No money moves through the portal.</li>
+            </ul>
+          </div>
+          <div class="card card--plain welcome__cta">
+            <p class="mono mono--coral">/ Next</p>
+            <h3 class="card-title">Tell us about you.</h3>
+            <p class="lead">One short form, about two minutes. We use it to choose which opportunities and invitations to send you.</p>
+            <button class="btn-pill" type="button" id="welcome-continue">
+              Continue
+              <span class="btn-pill__icon" aria-hidden="true"><img src="assets/arrow.svg" alt="" width="16" height="16"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- STEP 2: YOUR INFORMATION -->
+    <section class="section" id="welcome-details" hidden>
+      <div class="wrap">
+        <form class="pform welcome__form" id="welcome-form" novalidate>
+          <header class="page-head">
+            <p class="mono mono--coral">/ Your information</p>
+            <h1 class="page-head__title" tabindex="-1" id="welcome-details-title">
+              <span class="h2-light">Tell us about you.</span>
+              <span class="h2-em">We match the rest.</span>
+            </h1>
+            <p class="lead">We use your answers to choose which opportunities and invitations to send you. You can change them at any time in your profile.</p>
+          </header>
+
+          <section class="pform__section" aria-labelledby="w-about">
+            <h2 class="h3" id="w-about">About you</h2>
+            <div class="pform__rows">
+              <div class="pform__row">
+                <div class="field">
+                  <label for="w-name">Full name</label>
+                  <input class="input input--lg" id="w-name" name="name" type="text" autocomplete="name" aria-describedby="w-name-error" required>
+                  <p class="field__error" id="w-name-error" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="w-email">Email address</label>
+                  <input class="input input--lg" id="w-email" name="email" type="email" readonly aria-describedby="w-email-note">
+                  <p class="small" id="w-email-note">The address you signed in with.</p>
+                </div>
+              </div>
+              <div class="pform__row">
+                <div class="field">
+                  <label for="w-firm">Firm</label>
+                  <input class="input input--lg" id="w-firm" name="firm" type="text" autocomplete="organization" aria-describedby="w-firm-error" required>
+                  <p class="field__error" id="w-firm-error" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="w-role">Role</label>
+                  <input class="input input--lg" id="w-role" name="role" type="text" autocomplete="organization-title" aria-describedby="w-role-error" required>
+                  <p class="field__error" id="w-role-error" hidden></p>
+                </div>
+              </div>
+              <div class="pform__row">
+                <div class="field">
+                  <label for="w-city">City</label>
+                  <input class="input input--lg" id="w-city" name="city" type="text" placeholder="Miami, FL" autocomplete="address-level2" aria-describedby="w-city-error" required>
+                  <p class="field__error" id="w-city-error" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="w-phone">Phone <span class="is-muted">(optional)</span></label>
+                  <input class="input input--lg" id="w-phone" name="phone" type="tel" autocomplete="tel">
+                </div>
+              </div>
+            </div>
+            <fieldset class="pform__group" id="w-type-group" aria-describedby="w-type-error">
+              <legend class="pform__label">You invest as</legend>
+              <div class="pills">
+                <input class="pill-check" type="radio" id="w-type-fo" name="type" value="Family office"><label class="pill" for="w-type-fo">Family office</label>
+                <input class="pill-check" type="radio" id="w-type-cv" name="type" value="Corporate venture"><label class="pill" for="w-type-cv">Corporate venture</label>
+                <input class="pill-check" type="radio" id="w-type-fof" name="type" value="Fund of funds"><label class="pill" for="w-type-fof">Fund of funds</label>
+                <input class="pill-check" type="radio" id="w-type-ind" name="type" value="Individual investor"><label class="pill" for="w-type-ind">Individual investor</label>
+              </div>
+              <p class="field__error" id="w-type-error" hidden></p>
+            </fieldset>
+          </section>
+
+          <section class="pform__section pform__section--mandate" aria-labelledby="w-mandate">
+            <h2 class="h3" id="w-mandate">What you invest in</h2>
+            <fieldset class="pform__group" id="w-stages-group" aria-describedby="w-stages-error">
+              <legend class="pform__label">Stages</legend>
+              <div class="pills">
+                <input class="pill-check" type="checkbox" id="w-stage-pre-seed" name="stages" value="Pre-seed"><label class="pill" for="w-stage-pre-seed">Pre-seed</label>
+                <input class="pill-check" type="checkbox" id="w-stage-seed" name="stages" value="Seed"><label class="pill" for="w-stage-seed">Seed</label>
+                <input class="pill-check" type="checkbox" id="w-stage-series-a" name="stages" value="Series A"><label class="pill" for="w-stage-series-a">Series A</label>
+                <input class="pill-check" type="checkbox" id="w-stage-series-b" name="stages" value="Series B"><label class="pill" for="w-stage-series-b">Series B</label>
+              </div>
+              <p class="field__error" id="w-stages-error" hidden></p>
+            </fieldset>
+            <fieldset class="pform__group" id="w-sectors-group" aria-describedby="w-sectors-error">
+              <legend class="pform__label">Sectors</legend>
+              <div class="pills">
+                <input class="pill-check" type="checkbox" id="w-sector-cybersecurity" name="sectors" value="Cybersecurity"><label class="pill" for="w-sector-cybersecurity">Cybersecurity</label>
+                <input class="pill-check" type="checkbox" id="w-sector-ai" name="sectors" value="AI"><label class="pill" for="w-sector-ai">AI</label>
+                <input class="pill-check" type="checkbox" id="w-sector-fintech" name="sectors" value="Fintech"><label class="pill" for="w-sector-fintech">Fintech</label>
+                <input class="pill-check" type="checkbox" id="w-sector-energy" name="sectors" value="Energy"><label class="pill" for="w-sector-energy">Energy</label>
+                <input class="pill-check" type="checkbox" id="w-sector-manufacturing" name="sectors" value="Manufacturing"><label class="pill" for="w-sector-manufacturing">Manufacturing</label>
+                <input class="pill-check" type="checkbox" id="w-sector-defense" name="sectors" value="Defense"><label class="pill" for="w-sector-defense">Defense</label>
+              </div>
+              <p class="field__error" id="w-sectors-error" hidden></p>
+            </fieldset>
+            <div class="pform__check">
+              <div class="pform__row">
+                <div class="field">
+                  <label for="w-smallest">Smallest check <span class="is-muted">(optional)</span></label>
+                  <input class="input input--lg" id="w-smallest" name="smallest" type="text" placeholder="$300K" autocomplete="off">
+                </div>
+                <div class="field">
+                  <label for="w-largest">Largest check <span class="is-muted">(optional)</span></label>
+                  <input class="input input--lg" id="w-largest" name="largest" type="text" placeholder="$1M" autocomplete="off">
+                </div>
+              </div>
+              <p class="text">Only the EPL team sees your check size.</p>
+            </div>
+          </section>
+
+          <div class="pform__actions">
+            <button class="btn btn--coral" type="submit">Enter the portal</button>
+            <button class="btn btn--outline" type="button" id="welcome-back">Back</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <p>For invited investors only. Information on this portal is confidential and is not an offer to sell securities.</p>
+      <p class="mono">app.eplgroup.co</p>
+    </div>
+  </footer>
+
+  <script src="portal.js"></script>
+</body>
+</html>

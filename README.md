@@ -24,7 +24,8 @@ Serve it over HTTP rather than opening the file directly: the sign-in photo
 uses a CSS mask that browsers block on `file://`.
 
 ## Screens
-index.html (sign in), overview.html, opportunities.html, brief.html,
+index.html (sign in), welcome.html (first sign in: what the portal is, then
+your information), overview.html, opportunities.html, brief.html,
 events.html, invitation.html, seat-confirmed.html, recap.html, updates.html,
 members.html, member.html, profile.html, requests.html
 

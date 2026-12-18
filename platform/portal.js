@@ -5,24 +5,33 @@
 
   /* Emails that may enter the portal. Add more addresses here, in lower case. */
   var INVITED = ['dragana@dnaproplans.com'];
-  var KEY = 'epl-portal-access';
+  var KEY = 'epl-portal-access';      /* signed-in email, for this browser tab */
+  var PROFILE = 'epl-portal-profile'; /* answers from the welcome form, kept in this browser */
 
+  /* Each returns undefined when storage is unavailable; then nothing is gated. */
   function read() { try { return sessionStorage.getItem(KEY); } catch (e) { return undefined; } }
   function write(v) { try { sessionStorage.setItem(KEY, v); } catch (e) { /* storage unavailable */ } }
-
-  var form = document.getElementById('signin-form');
-
-  /* ---------- portal pages: require sign in ---------- */
-  /* read() is undefined when storage is unavailable; then the pages stay open. */
-  if (!form && read() === null) {
-    location.replace('index.html');
-    return;
+  function readProfile() {
+    try { var raw = localStorage.getItem(PROFILE); return raw ? JSON.parse(raw) : null; } catch (e) { return undefined; }
   }
+  function writeProfile(p) { try { localStorage.setItem(PROFILE, JSON.stringify(p)); } catch (e) { /* storage unavailable */ } }
+  function byId(id) { return document.getElementById(id); }
+
+  var form = byId('signin-form');
+  var welcome = document.body.hasAttribute('data-onboarding');
+  var signedIn = read();
+  var profile = readProfile();
+  /* A profile belongs to the address that filled it in. */
+  if (profile && signedIn && profile.email && profile.email !== signedIn) profile = null;
+
+  /* ---------- every page but sign in: require sign in, then the welcome form ---------- */
+  if (!form && signedIn === null) { location.replace('index.html'); return; }
+  if (!form && !welcome && profile === null) { location.replace('welcome.html'); return; }
 
   /* ---------- sign in ---------- */
   if (form) {
-    var email = document.getElementById('email');
-    var error = document.getElementById('email-error');
+    var email = byId('email');
+    var error = byId('email-error');
 
     var fail = function (message) {
       error.textContent = message;
@@ -37,11 +46,105 @@
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) { fail('Enter a valid email address.'); return; }
       if (INVITED.indexOf(value) === -1) { fail('This address is not on the invitation list. Speak with your EPL partner.'); return; }
       write(value);
-      location.href = 'overview.html';
+      var known = readProfile();
+      location.href = known && known.email === value ? 'overview.html' : 'welcome.html';
     });
     email.addEventListener('input', function () {
       email.removeAttribute('aria-invalid');
       error.hidden = true;
     });
+    return;
+  }
+
+  /* ---------- welcome: what the portal is, then your information ---------- */
+  if (welcome) {
+    var intro = byId('welcome-intro');
+    var details = byId('welcome-details');
+    var stepLabel = byId('welcome-step-label');
+    var wform = byId('welcome-form');
+
+    var show = function (step) {
+      intro.hidden = step !== 1;
+      details.hidden = step !== 2;
+      stepLabel.textContent = 'Step ' + step + ' of 2';
+      window.scrollTo(0, 0);
+      byId(step === 1 ? 'welcome-intro-title' : 'welcome-details-title').focus({ preventScroll: true });
+    };
+    byId('welcome-continue').addEventListener('click', function () { show(2); });
+    byId('welcome-back').addEventListener('click', function () { show(1); });
+    if (signedIn) byId('w-email').value = signedIn;
+
+    var setError = function (id, message) {
+      var el = byId(id + '-error');
+      var input = byId(id);
+      el.textContent = message || '';
+      el.hidden = !message;
+      if (input) { if (message) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid'); }
+    };
+    var checked = function (name) {
+      return Array.prototype.map.call(wform.querySelectorAll('[name="' + name + '"]:checked'), function (i) { return i.value; });
+    };
+    var REQUIRED = [['w-name', 'Enter your full name.'], ['w-firm', 'Enter your firm.'], ['w-role', 'Enter your role.'], ['w-city', 'Enter your city.']];
+    var GROUPS = [['type', 'w-type', 'Choose how you invest.'], ['stages', 'w-stages', 'Choose at least one stage.'], ['sectors', 'w-sectors', 'Choose at least one sector.']];
+
+    wform.addEventListener('input', function (e) {
+      var t = e.target;
+      if (t.id && byId(t.id + '-error')) setError(t.id, '');
+      GROUPS.forEach(function (g) { if (t.name === g[0]) setError(g[1], ''); });
+    });
+    wform.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var first = null;
+      REQUIRED.forEach(function (pair) {
+        var bad = !byId(pair[0]).value.trim();
+        setError(pair[0], bad ? pair[1] : '');
+        if (bad && !first) first = byId(pair[0]);
+      });
+      GROUPS.forEach(function (g) {
+        var bad = !checked(g[0]).length;
+        setError(g[1], bad ? g[2] : '');
+        if (bad && !first) first = wform.querySelector('[name="' + g[0] + '"]');
+      });
+      if (first) { first.focus(); return; }
+      writeProfile({
+        email: signedIn || '',
+        name: byId('w-name').value.trim(), firm: byId('w-firm').value.trim(),
+        role: byId('w-role').value.trim(), city: byId('w-city').value.trim(),
+        phone: byId('w-phone').value.trim(), type: checked('type')[0],
+        stages: checked('stages'), sectors: checked('sectors'),
+        smallest: byId('w-smallest').value.trim(), largest: byId('w-largest').value.trim()
+      });
+      location.href = 'overview.html';
+    });
+    return;
+  }
+
+  /* ---------- portal pages: show the member's own details ---------- */
+  if (profile && profile.name) {
+    var parts = profile.name.split(/\s+/);
+    var initials = (parts[0].charAt(0) + (parts.length > 1 ? parts[parts.length - 1].charAt(0) : '')).toUpperCase();
+    var account = document.querySelector('.nav__account');
+    if (account) {
+      account.firstChild.nodeValue = profile.name + ' ';
+      account.setAttribute('aria-label', 'Your profile: ' + profile.name);
+      var avatar = account.querySelector('.avatar');
+      if (avatar) avatar.textContent = initials;
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-first-name]'), function (el) { el.textContent = parts[0]; });
+
+    /* Your profile: start from the welcome answers (as defaults, so Cancel returns to them). */
+    var pform = byId('profile-form');
+    if (pform) {
+      var fill = function (id, value) { var el = byId(id); if (el && value) { el.value = value; el.defaultValue = value; } };
+      fill('full-name', profile.name); fill('firm', profile.firm); fill('role', profile.role); fill('city', profile.city);
+      fill('smallest-check', profile.smallest); fill('largest-check', profile.largest);
+      var card = { 'profile-card-name': profile.name, 'profile-card-role': profile.role, 'profile-card-type': profile.type, 'profile-initials': initials };
+      Object.keys(card).forEach(function (id) { var el = byId(id); if (el && card[id]) el.textContent = card[id]; });
+      [['stages', profile.stages], ['sectors', profile.sectors]].forEach(function (pair) {
+        Array.prototype.forEach.call(pform.querySelectorAll('[name="' + pair[0] + '"]'), function (box) {
+          box.checked = box.defaultChecked = (pair[1] || []).indexOf(box.value) !== -1;
+        });
+      });
+    }
   }
 })();
