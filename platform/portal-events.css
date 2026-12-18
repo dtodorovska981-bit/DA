@@ -31,7 +31,7 @@
   position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); max-width: none;
   width: 100%; height: 100%;
   width: max(100cqw, 100cqh * (var(--ar))); height: max(100cqh, 100cqw / (var(--ar)));
-  object-fit: fill;
+  object-fit: cover;
 }
 .ev-featured__media::before, .ev-featured__media::after { content: ""; position: absolute; inset: 0; z-index: 1; }
 .ev-featured__media::before { background: rgba(44, 58, 75, .6); mix-blend-mode: soft-light; }

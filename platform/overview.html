@@ -10,6 +10,22 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="portal.css">
+  <style>
+    .intro-photo .photo__img { object-fit: cover; object-position: center top; filter: grayscale(1) contrast(1.1); }
+    .story { display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; color: inherit; text-decoration: none; transition: border-color .2s, transform .2s; }
+    .story:hover { border-color: var(--navy); transform: translateY(-2px); }
+    .story__img { display: block; width: 100%; height: 260px; object-fit: cover; object-position: center 30%; }
+    .story__img--low { object-position: center 65%; }
+    .story__body { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 32px; flex: 1 1 auto; }
+    .story__body .btn { margin-top: 8px; }
+    .need { display: flex; align-items: center; gap: 72px; }
+    .need__text { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+    .need__text .btn { margin-top: 8px; }
+    .need__card { flex: 0 0 384px; display: flex; flex-direction: column; gap: 20px; padding: 32px; border-radius: 20px; background: var(--deep); }
+    .need__partner { display: flex; align-items: center; gap: 16px; }
+    .need__partner img { width: 64px; height: 64px; border-radius: 200px; background: #f2f4f7; object-fit: cover; object-position: 50% 0; }
+    @media (max-width: 900px) { .need { flex-direction: column; align-items: stretch; gap: 32px; } .need__card { flex: none; } .story__img { height: 200px; } }
+  </style>
 </head>
 <body class="page">
 
@@ -37,118 +53,94 @@
       <div class="band__glow" aria-hidden="true"><img src="assets/glow.svg" alt=""></div>
       <div class="wrap band__inner">
         <div class="band__text">
-          <p class="mono mono--peach">/ Your EPL access</p>
+          <p class="mono mono--peach">/ EPL investor portal</p>
           <h1>
-            <span class="h2-light" style="display:block">Welcome back, Alex.</span>
-            <span class="h2-em" style="display:block">One invitation is waiting.</span>
+            <span class="h2-light" style="display:block">Welcome, Alex.</span>
+            <span class="h2-em" style="display:block">Your private access to EPL.</span>
           </h1>
-          <p class="lead">You are one of the selected guests for the Circle Dinner in Miami on 21 January.</p>
+          <p class="lead">See what EPL is investing in, reply to event invitations and meet other investors in the network.</p>
           <div class="actions">
-            <a class="btn btn--coral" href="invitation.html">Reply to invitation</a>
-            <a class="btn btn--outline-light" href="events.html">See all events</a>
+            <a class="btn btn--coral" href="opportunities.html">See opportunities</a>
+            <a class="btn btn--outline-light" href="events.html">See events</a>
           </div>
         </div>
-        <a class="photo band__photo" href="invitation.html" aria-label="Circle Dinner, Thursday 21 January 2027, Miami, FL. Selected guests only.">
-          <img class="photo__img" src="assets/event-dinner.png" alt="">
-          <span class="chip chip--coral">Selected guests only</span>
-          <span class="chip chip--white"><img src="assets/dot-coral.svg" alt="" width="6" height="6"><span style="white-space:pre">Thu 21 Jan 2027  ·  Miami, FL</span></span>
-        </a>
+        <div class="photo band__photo intro-photo" aria-hidden="true">
+          <img class="photo__img" src="assets/signin-cover.png" alt="">
+        </div>
       </div>
     </section>
 
-    <!-- NEW OPPORTUNITIES -->
+    <!-- START HERE -->
     <section class="section">
       <div class="wrap section__stack">
         <div class="section-head">
           <div class="section-head__text">
-            <p class="mono mono--coral">/ Open to you now</p>
-            <h2 class="heading">New opportunities</h2>
+            <p class="mono mono--coral">/ Start here</p>
+            <h2 class="heading">What you can do here</h2>
           </div>
-          <a class="btn btn--outline" href="opportunities.html">All opportunities</a>
         </div>
         <div class="grid-2">
-          <article class="card opp">
-            <div class="chips">
-              <span class="chip"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Fund</span>
-              <span class="chip chip--blush"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Open</span>
+          <a class="story" href="opportunities.html">
+            <img class="story__img" src="assets/event-breakfast.png" alt="">
+            <div class="story__body">
+              <p class="mono mono--coral">01 / Opportunities</p>
+              <h3 class="h3">Four opportunities are open to you.</h3>
+              <p class="lead">Two funds, one co-investment and one direct round. Open a brief to see the terms and ask for the materials.</p>
+              <span class="btn btn--outline">See opportunities</span>
             </div>
-            <div class="opp__text">
-              <h3 class="h3">xpansionIQ Evergreen Fund</h3>
-              <p class="lead">Evergreen fund investing at Seed and Series A in US B2B technology companies serving defense, energy and manufacturing.</p>
+          </a>
+          <a class="story" href="events.html">
+            <img class="story__img" src="assets/event-dinner.png" alt="">
+            <div class="story__body">
+              <p class="mono mono--coral">02 / Events</p>
+              <h3 class="h3">You are invited to the Circle Dinner.</h3>
+              <p class="lead">It takes place in Miami on 21 January. Two more events follow in February.</p>
+              <span class="btn btn--outline">See events</span>
             </div>
-            <dl class="facts">
-              <div class="fact"><dd class="h4">Seed, Series A</dd><dt class="text">Stage</dt></div>
-              <div class="fact"><dd class="h4">$50M target</dd><dt class="text">First close</dt></div>
-              <div class="fact"><dd class="h4">$500K</dd><dt class="text">Minimum</dt></div>
-            </dl>
-            <div class="opp__footer">
-              <p class="text is-muted">Updated 14 Dec 2026</p>
-              <a class="btn btn--outline" href="brief.html" aria-label="View brief: xpansionIQ Evergreen Fund">View brief</a>
+          </a>
+          <a class="story" href="updates.html">
+            <img class="story__img" src="assets/recap-photo-1.jpg" alt="">
+            <div class="story__body">
+              <p class="mono mono--coral">03 / Updates</p>
+              <h3 class="h3">Notes and photos from the Sunbelt event.</h3>
+              <p class="lead">Jerome posts news from EPL here. You can comment on any post.</p>
+              <span class="btn btn--outline">Read updates</span>
             </div>
-          </article>
-          <article class="card opp">
-            <div class="chips">
-              <span class="chip"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Co-investment</span>
-              <span class="chip chip--blush"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Open</span>
+          </a>
+          <a class="story" href="members.html">
+            <img class="story__img story__img--low" src="assets/event-reception.png" alt="">
+            <div class="story__body">
+              <p class="mono mono--coral">04 / Members</p>
+              <h3 class="h3">Meet other investors in the network.</h3>
+              <p class="lead">Tell us who you would like to meet, and EPL makes the introduction.</p>
+              <span class="btn btn--outline">See members</span>
             </div>
-            <div class="opp__text">
-              <h3 class="h3">Series A cybersecurity co-investment</h3>
-              <p class="lead">Co-investment alongside the lead in a US cybersecurity company raising its Series A. The company name is shared with approved investors.</p>
-            </div>
-            <dl class="facts">
-              <div class="fact"><dd class="h4">Series A</dd><dt class="text">Stage</dt></div>
-              <div class="fact"><dd class="h4">Cybersecurity</dd><dt class="text">Sector</dt></div>
-              <div class="fact"><dd class="h4">$300K</dd><dt class="text">Minimum</dt></div>
-            </dl>
-            <div class="opp__footer">
-              <p class="text is-muted">Updated 11 Dec 2026</p>
-              <a class="btn btn--outline" href="brief.html" aria-label="View brief: Series A cybersecurity co-investment">View brief</a>
-            </div>
-          </article>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- YOUR REQUESTS -->
+    <!-- NEED SOMETHING -->
     <section class="section section--cloud">
-      <div class="wrap section__stack">
-        <div class="section-head">
-          <div class="section-head__text">
-            <p class="mono mono--coral">/ In progress</p>
-            <h2 class="heading">Your requests</h2>
-          </div>
+      <div class="wrap need">
+        <div class="need__text">
+          <h2 class="heading">Need something?</h2>
+          <p class="lead">Ask for an introduction, fund materials or a call. Your EPL partner answers every request.</p>
+          <a class="btn btn--navy" href="requests.html">Make a request</a>
         </div>
-        <div class="grid-2">
-          <a class="card card--plain req" href="requests.html">
-            <span class="chip chip--blush"><img src="assets/dot-coral.svg" alt="" width="6" height="6">In progress</span>
-            <div class="req__text">
-              <h3 class="card-title">Introduction to the founder</h3>
-              <p class="lead">Series A cybersecurity co-investment</p>
+        <div class="need__card">
+          <div class="need__partner">
+            <img src="assets/partner-jerome.png" alt="" width="64" height="64">
+            <div>
+              <p class="h4" style="color:#fff">Jerome Davant</p>
+              <p class="text" style="color:rgba(255,255,255,.7)">Your EPL partner</p>
             </div>
-            <hr class="divider">
-            <div class="owner">
-              <span class="avatar" aria-hidden="true">JD</span>
-              <div class="owner__text">
-                <p class="ui">Jerome Davant</p>
-                <p class="text">Due 18 Dec 2026</p>
-              </div>
-            </div>
-          </a>
-          <a class="card card--plain req" href="requests.html">
-            <span class="chip"><img src="assets/dot-navy.svg" alt="" width="6" height="6">Shared</span>
-            <div class="req__text">
-              <h3 class="card-title">Fund materials</h3>
-              <p class="lead">xpansionIQ Evergreen Fund</p>
-            </div>
-            <hr class="divider">
-            <div class="owner">
-              <span class="avatar" aria-hidden="true">JD</span>
-              <div class="owner__text">
-                <p class="ui">Jerome Davant</p>
-                <p class="text">Shared with you on 15 Dec 2026</p>
-              </div>
-            </div>
-          </a>
+          </div>
+          <p class="card-title" style="color:#fff">Call <a href="tel:+13053171922" style="color:inherit">305-317-1922</a></p>
+          <div class="actions">
+            <a class="btn btn--coral" href="requests.html">Book a call</a>
+            <a class="btn btn--outline-light" href="requests.html">Message</a>
+          </div>
         </div>
       </div>
     </section>

@@ -172,9 +172,8 @@ button { cursor: pointer; }
 
 /* Event photo treatment: photo, navy soft-light wash, navy tint. */
 .photo { position: relative; overflow: hidden; border-radius: 20px; isolation: isolate; }
-/* Figma exports each photo already cropped to its slot and resampled, so the
-   image is stretched back to the slot (fill) and the slot keeps its design ratio. */
-.photo__img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: fill; z-index: -1; }
+/* Photos carry their true proportions, so they simply cover their slot. */
+.photo__img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; z-index: -1; }
 .photo::before, .photo::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .photo::before { background: rgba(44, 58, 75, .6); mix-blend-mode: soft-light; }
 .photo::after { background: rgba(44, 58, 75, .16); }
@@ -216,7 +215,7 @@ textarea.input { height: auto; min-height: 120px; padding: 15px 20px; resize: ve
 
 /* ---------- sign in ---------- */
 .signin { display: flex; min-height: 100vh; background: var(--white); }
-.signin__brand { position: relative; overflow: hidden; flex: 0 0 50%; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-end; text-align: right; gap: 20px; padding: 64px; isolation: isolate; }
+.signin__brand { position: relative; overflow: hidden; flex: 0 0 50%; display: flex; flex-direction: column; justify-content: center; align-items: flex-end; text-align: right; gap: 20px; padding: 64px; isolation: isolate; }
 .signin__layer { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .signin__layer > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
 .signin__layer--night::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .2); }
@@ -225,16 +224,17 @@ textarea.input { height: auto; min-height: 120px; padding: 15px 20px; resize: ve
 .signin__layers .signin__layer { z-index: auto; }
 /* The cover export is pre-cropped to the 720 x 900 panel: keep 4:5 and cover the panel. */
 .signin__layer--cover { inset: auto; left: 50%; top: 0; width: max(100cqw, 80cqh); height: max(100cqh, 125cqw); transform: translateX(-50%); }
-.signin__layer--cover > img { object-fit: fill; }
+.signin__layer--cover > img { object-fit: cover; }
 .signin__layer--cover::before, .signin__layer--cover::after { content: ""; position: absolute; inset: 0; z-index: 1; }
 .signin__layer--cover::before { background: rgba(44, 58, 75, .6); mix-blend-mode: soft-light; }
 .signin__layer--cover::after { background: rgba(44, 58, 75, .16); }
-.signin__layer--shade { background: linear-gradient(to bottom, rgba(20, 28, 36, .25), rgba(20, 28, 36, .1) 45%, rgba(20, 28, 36, .85)); }
+.signin__layer--shade { background: linear-gradient(to bottom, rgba(20, 28, 36, .3), rgba(20, 28, 36, .6) 45%, rgba(20, 28, 36, .85)); }
 .signin__brand .h2-light, .signin__brand .lead { max-width: 520px; }
 .signin__brand .lead { color: var(--white); }
 .signin__panel { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 48px; padding: 64px clamp(24px, 9.722vw, 140px); }
 .signin__form { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; width: 100%; }
 .signin__heading { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+.signin__sent { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; width: 100%; }
 
 /* ---------- responsive ---------- */
 @media (max-width: 1100px) {
@@ -262,3 +262,4 @@ textarea.input { height: auto; min-height: 120px; padding: 15px 20px; resize: ve
   * { transition: none !important; scroll-behavior: auto !important; }
 }
 
+.linkbtn { background: none; border: 0; padding: 0; color: var(--navy); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }

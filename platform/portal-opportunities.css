@@ -101,7 +101,7 @@
 .doc .lead { font-size: 19px; color: var(--navy); }
 .partner { display: flex; align-items: center; gap: 16px; width: 100%; }
 .partner__text { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-.partner__photo { flex: none; width: 64px; height: 64px; border-radius: 200px; background: #000; object-fit: cover; } /* Figma: transparent cut-out over a black disc */
+.partner__photo { flex: none; width: 64px; height: 64px; border-radius: 200px; background: #f2f4f7; object-fit: cover; object-position: 50% 0; }
 .panel--deep .h4, .panel--deep .text, .panel--deep .card-title { color: var(--white); }
 .panel--deep .card-title a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .panel .actions { gap: 12px; }
