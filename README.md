@@ -36,3 +36,30 @@ and behaviour. assets/: images and icons exported from Figma.
 
 All data is sample data from the design. Forms, replies, comments and requests
 work in the page only; nothing is sent or stored on a server.
+
+## Events from Luma (optional)
+`platform/events.html` can show EPL's real events and record replies in Luma.
+It needs a host that runs the two server functions in `netlify/functions/`
+(the Luma API key must never be in the pages themselves).
+
+1. Luma Plus is required for API access. In Luma, open the calendar's
+   settings > API keys and create a key.
+2. In the Netlify site's environment variables set:
+   - `LUMA_API_KEY`: the key from step 1.
+   - `PORTAL_INVITED_EMAILS`: comma-separated emails allowed to use the portal
+     (keep it in step with `INVITED` in `platform/portal.js`).
+   - `LUMA_ACCEPT_STATUS` (optional): what "Request a seat" does for someone not
+     yet on the guest list. `pending_approval` (default, EPL confirms in Luma),
+     `approved` or `waitlist`.
+3. Deploy. The events page then lists upcoming events from the calendar with
+   the member's status; without the functions it keeps the sample events.
+
+How replies map to Luma: a guest EPL invited in Luma who accepts becomes
+"Going"; someone not on the list is added with `LUMA_ACCEPT_STATUS`; declining
+sets the guest to declined. Luma sends its own confirmation emails. Keep events
+private and approval-required in Luma; the portal only shows the city, never
+the address.
+
+Not production security yet: the functions trust the email the browser sends
+and only check it against `PORTAL_INVITED_EMAILS`. Add real sign-in (for
+example emailed magic links) before using this with real investors.

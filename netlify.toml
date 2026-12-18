@@ -2,6 +2,11 @@
 [build]
   publish = "."
 
+# Server functions for the EPL portal (Luma event registrations).
+# Needs LUMA_API_KEY and PORTAL_INVITED_EMAILS set in the site's environment variables.
+[functions]
+  directory = "netlify/functions"
+
 # Security headers
 [[headers]]
   for = "/*"

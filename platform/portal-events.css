@@ -196,3 +196,8 @@
   .ev-comment-form__row { flex-wrap: wrap; }
   .ev-comment-form__input { flex-basis: 100%; }
 }
+
+/* ---------- live Luma events ---------- */
+.luma-card__photo { background: var(--deep); }
+.luma-card__note:empty { display: none; }
+.ev-card__footer .actions { gap: 10px; }

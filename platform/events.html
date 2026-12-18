@@ -61,7 +61,7 @@
       </header>
 
       <!-- FEATURED EVENT -->
-      <article class="ev-featured" aria-labelledby="featured-title">
+      <article class="ev-featured" data-luma-sample aria-labelledby="featured-title">
         <div class="ev-featured__media" aria-hidden="true"><img src="assets/event-dinner-featured.png" alt=""></div>
         <div class="chips">
           <span class="chip chip--coral"><img src="assets/dot-white.svg" alt="" width="6" height="6">You are invited</span>
@@ -78,7 +78,7 @@
       </article>
 
       <!-- CALENDAR -->
-      <section class="ev-block" aria-labelledby="calendar-title">
+      <section class="ev-block" aria-labelledby="calendar-title" data-luma-sample>
         <div>
           <h2 class="heading" id="calendar-title">Calendar</h2>
           <p class="lead" style="margin-top:12px">Pick a date marked in coral to see the event and sign up.</p>
@@ -100,9 +100,10 @@
       </section>
 
       <!-- ALSO COMING UP -->
-      <section class="ev-block" aria-labelledby="upcoming-title">
-        <h2 class="heading" id="upcoming-title">Also coming up</h2>
-        <div class="grid-2">
+      <!-- With Luma connected, portal-luma.js replaces this list with the live events. -->
+      <section class="ev-block" aria-labelledby="upcoming-title" data-luma-events>
+        <h2 class="heading" id="upcoming-title" data-luma-title>Also coming up</h2>
+        <div class="grid-2" data-luma-list>
           <article class="ev-card">
             <div class="photo ev-card__photo">
               <img class="photo__img" src="assets/event-breakfast.png" alt="">
@@ -207,6 +208,7 @@
 
   <script src="portal.js"></script>
   <script src="portal-events.js"></script>
+  <script src="portal-luma.js"></script>
   <script>
     (function () {
       var EVENTS = {
