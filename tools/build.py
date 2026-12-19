@@ -9,7 +9,7 @@ import re, sys, pathlib, json
 
 OUT = pathlib.Path(sys.argv[1])
 SITE = "https://dnaproplans.com"
-BUILD = "2026-12-08.1"  # shown in <meta name="dna-build"> and /version.txt; change on every release
+BUILD = "2026-12-19.1"  # shown in <meta name="dna-build"> and /version.txt; change on every release
 CAL = "https://calendly.com/draganatodorovskajaneva/30min"
 FORM = "https://app.pipefy.com/public/form/WjXLnOMX"
 GA_ID = "G-HCBH87S9EE"  # Google tag in the shared head; analytics cookies only after the visitor accepts
@@ -362,7 +362,7 @@ home = f"""  <main id="main">
         <div class="hero__grid">
           <div>
             <h1 class="h1 hero__h1" data-reveal style="--d:4">Investor pitch decks, business plans and financial models built on research.</h1>
-            <p class="hero__sub" data-reveal style="--d:6">I write business plans, build financial models, and develop pitch decks and custom market research reports. I work with founders preparing to raise capital, franchisors planning new franchisee locations, and investment teams preparing materials for limited partners and investment committees.</p>
+            <p class="hero__sub" data-reveal style="--d:6">We write business plans, build financial models and design investor pitch decks, backed by custom market research, for founders, franchise groups and investment funds.</p>
             <div class="hero__actions" data-reveal style="--d:8">
               <a href="contact.html" class="btn" data-cta="request_quote" data-loc="hero">Request a project quote</a>
               <a href="#work" class="btn btn--ghost" data-cta="view_work" data-loc="hero">View relevant work</a>
@@ -1065,8 +1065,8 @@ def topic_page(file, crumb, h1, intro, sections, example, start, cta, proof, rel
 topic_page(
     "franchise-business-plan-services.html", "Franchise business plans",
     "Franchise Business Plans and Financial Projections for New Locations",
-    "When a franchisee is ready to open, the lender wants to understand that location. I work with your franchise development team and the operator to build a business plan and an editable Excel model using the proposed lease, opening budget, local market and staffing plan.",
-    [("One planning partner across your franchise network", "For the first location, we agree on the brand information and assumptions your team can reuse. For each new site, I update rent, build-out, local wages, opening dates, sales assumptions and funding needs. Your team gets a consistent format across the network, and each operator gets numbers they can explain."),
+    "When a franchisee is ready to open, the lender wants to understand that location. We work with your franchise development team and the operator to build a business plan and an editable Excel model using the proposed lease, opening budget, local market and staffing plan.",
+    [("One planning partner across your franchise network", "For the first location, we agree on the brand information and assumptions your team can reuse. For each new site, we update rent, build-out, local wages, opening dates, sales assumptions and funding needs. Your team gets a consistent format across the network, and each operator gets numbers they can explain."),
      ("What the franchisor and franchisee receive", 'The written plan covers the operator, trade area, local competition, launch plan and funding request. The <a href="financial-modeling-services.html">financial model</a> connects startup costs, royalties, staffing and working capital to monthly cash flow, break-even sales and debt repayment. Your team can test the effect of a later opening or a slower sales ramp. If a lender is involved, see <a href="sba-business-plan-services.html">SBA business plan writing services</a>.')],
     ("A question to answer before signing a lease", "Suppose one site costs $2,000 more per month in rent. At an assumed 60% contribution margin after variable costs, it needs about $3,333 in additional monthly sales to cover the difference. This illustrative calculation shows how a location model can make a lease decision easier to evaluate."),
     "Share the brand, proposed market, expected opening date and number of locations in your pipeline. If a lender is involved, include its requested format. We can scope the first location and agree how your team will brief subsequent openings.",
@@ -1080,9 +1080,9 @@ topic_page(
 topic_page(
     "investment-fund-pitch-deck-services.html", "Investment fund decks",
     "Investment Fund Pitch Decks for Managers Raising Capital from Limited Partners",
-    "I work with venture capital and private equity fund managers and their investment teams to turn a fund strategy into a presentation for limited partners. The deck explains which opportunities the fund will pursue, why the team is equipped to identify them and how the portfolio will be built.",
-    [("Preparing the LP deck", "We start with the fund thesis, target size, investment criteria, portfolio construction and team background. I organize these into an investor narrative, design the slides and show how check sizes and follow-on reserves fit the strategy. Track-record figures and case studies use information your team has approved for that audience."),
-     ("Ongoing support for fund associates", 'An associate can brief me on a fund deck update, an LP presentation, a one-page fund overview or <a href="market-research-services.html">research</a> for an investment committee memo. For a deal review, the brief centers on the company, market, competitors and assumptions your committee needs to assess. We agree on the reviewer, source files and deadline for each assignment.')],
+    "We work with venture capital and private equity fund managers and their investment teams to turn a fund strategy into a presentation for limited partners. The deck explains which opportunities the fund will pursue, why the team is equipped to identify them and how the portfolio will be built.",
+    [("Preparing the LP deck", "We start with the fund thesis, target size, investment criteria, portfolio construction and team background. We organize these into an investor narrative, design the slides and show how check sizes and follow-on reserves fit the strategy. Track-record figures and case studies use information your team has approved for that audience."),
+     ("Ongoing support for fund associates", 'An associate can brief us on a fund deck update, an LP presentation, a one-page fund overview or <a href="market-research-services.html">research</a> for an investment committee memo. For a deal review, the brief centers on the company, market, competitors and assumptions your committee needs to assess. We agree on the reviewer, source files and deadline for each assignment.')],
     ("A sample of how portfolio construction is presented", "An illustrative $30 million pool available for investment could allocate $18 million to 20 initial investments of $900,000 and retain $12 million for follow-ons. The slide would show the initial allocation and 40% reserve side by side. The example uses hypothetical figures for the investable pool after fees and expenses."),
     "Send your fund stage, intended audience and existing materials. If you need ongoing support, include your next LP or committee deadline and the documents your team updates most often.",
     "Discuss an investment fund project",
@@ -1095,7 +1095,7 @@ topic_page(
 topic_page(
     "market-research-services.html", "Custom market research",
     "Custom Market Research Reports for Business and Investment Decisions",
-    "If you are deciding where to expand, how to size a market for investors or which competitors matter, the report should answer that question directly. I scope the research around your product, customer, geography and decision, then deliver the findings in a document your team can use.",
+    "If you are deciding where to expand, how to size a market for investors or which competitors matter, the report should answer that question directly. We scope the research around your product, customer, geography and decision, then deliver the findings in a document your team can use.",
     [("Market sizing for startups and investors: TAM, SAM and SOM", "For a fundraise, the report sizes the total addressable market (TAM), the part your product can serve (SAM) and the share you can realistically win in the first years (SOM). Each figure shows its source and the calculation, so an investor can retrace it. The same research can support a feasibility study for a new location, product or market entry."),
      ("What the report covers", "Market sizing sets out the relevant customer population, spending assumptions and calculation method. The customer analysis identifies who buys, what drives adoption and where evidence is thin. The competitive review compares named companies on the factors that matter for your decision, such as pricing, customer segment or distribution."),
      ("How the research is documented", 'Each material estimate includes its source or the inputs used to calculate it. Where sources use different definitions, the report explains which definition fits your business. For a <a href="pitch-deck-services.html">pitch deck</a> or investment memo, the findings can be condensed into exhibits while preserving the underlying assumptions.')],
@@ -1111,11 +1111,11 @@ topic_page(
 topic_page(
     "franchise-pitch-deck-services.html", "Franchise pitch decks",
     "Franchise Pitch Decks for Franchisee Recruitment and Site Expansion",
-    "A prospective franchisee wants to understand the investment, the operating model and the support they will receive. A landlord wants to know why your brand, operator and concept fit a particular property. I write and design the presentation around the decision the reader needs to make.",
+    "A prospective franchisee wants to understand the investment, the operating model and the support they will receive. A landlord wants to know why your brand, operator and concept fit a particular property. We write and design the presentation around the decision the reader needs to make.",
     [("For franchise development teams", "The franchise sales deck introduces the concept, customer demand, network footprint, operator profile and path to opening. Your team supplies the approved investment information and any performance figures available for use. The finished deck gives development managers an editable presentation for candidate conversations."),
      ("For landlords and leasing teams", "A site presentation can show the brand experience, operator background, customer profile, space requirements and fit with the surrounding tenants. For multiple leasing conversations, the core brand story stays consistent while the local information and site-specific slides change.")],
     ("A franchise deck in practice", 'For <a href="case-study-haraz.html">Haraz Coffee House</a>, we developed a 23-slide franchise opportunity deck for prospective franchisees and investors. The deck organized the brand story, network growth and investment information into three chapters and included an editable PowerPoint export.'),
-    "Tell me whether the reader is a franchise candidate or landlord. Share the current brand materials, approved figures, proposed market and the date of your next conversation.",
+    "Tell us whether the reader is a franchise candidate or landlord. Share the current brand materials, approved figures, proposed market and the date of your next conversation.",
     "Request a franchise deck quote",
     [("case-study-haraz.html", "Haraz Coffee House case study")],
     [("franchise-business-plan-services.html", "Franchise business plans for new locations"), ("pitch-deck-services.html", "Investor pitch decks"), ("market-research-services.html", "Custom market research")],
