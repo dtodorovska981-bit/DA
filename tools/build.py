@@ -9,7 +9,7 @@ import re, sys, pathlib, json
 
 OUT = pathlib.Path(sys.argv[1])
 SITE = "https://dnaproplans.com"
-BUILD = "2026-12-19.1"  # shown in <meta name="dna-build"> and /version.txt; change on every release
+BUILD = "2026-12-19.2"  # shown in <meta name="dna-build"> and /version.txt; change on every release
 CAL = "https://calendly.com/draganatodorovskajaneva/30min"
 FORM = "https://app.pipefy.com/public/form/WjXLnOMX"
 GA_ID = "G-HCBH87S9EE"  # Google tag in the shared head; analytics cookies only after the visitor accepts
@@ -385,8 +385,12 @@ home = f"""  <main id="main">
             </ul>
             <p class="hero__label hero__label--gap">Who we work with</p>
             <ul class="squares">
-              <li><a href="franchise-business-plan-services.html">For franchise groups</a></li>
-              <li><a href="investment-fund-pitch-deck-services.html">For investment funds</a></li>
+              <li><a href="pitch-deck-services.html">Founders raising from investors</a></li>
+              <li><a href="sba-business-plan-services.html">Owners applying for an SBA or bank loan</a></li>
+              <li><a href="business-plan-services.html">Businesses that need a plan for a landlord</a></li>
+              <li><a href="pitch-deck-services.html">Companies that need a sales deck</a></li>
+              <li><a href="franchise-business-plan-services.html">Franchise groups opening new locations</a></li>
+              <li><a href="investment-fund-pitch-deck-services.html">Investment funds raising from LPs</a></li>
             </ul>
           </aside>
         </div>
