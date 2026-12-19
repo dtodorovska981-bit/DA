@@ -9,7 +9,7 @@ import re, sys, pathlib, json
 
 OUT = pathlib.Path(sys.argv[1])
 SITE = "https://dnaproplans.com"
-BUILD = "2026-12-19.4"  # shown in <meta name="dna-build"> and /version.txt; change on every release
+BUILD = "2026-12-19.5"  # shown in <meta name="dna-build"> and /version.txt; change on every release
 CAL = "https://calendly.com/draganatodorovskajaneva/30min"
 FORM = "https://app.pipefy.com/public/form/WjXLnOMX"
 GA_ID = "G-HCBH87S9EE"  # Google tag in the shared head; analytics cookies only after the visitor accepts
@@ -382,6 +382,8 @@ home = f"""  <main id="main">
               <li><a href="business-plan-services.html">Business plans</a></li>
               <li><a href="financial-modeling-services.html">Financial models</a></li>
               <li><a href="market-research-services.html">Custom market research</a></li>
+              <li><a href="services.html#graphic-design">Brand design</a></li>
+              <li><a href="services.html#graphic-design">Websites, online presence and systems</a></li>
             </ul>
             <p class="hero__label hero__label--gap">Who we work with</p>
             <ul class="squares">
