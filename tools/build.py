@@ -9,7 +9,7 @@ import re, sys, pathlib, json
 
 OUT = pathlib.Path(sys.argv[1])
 SITE = "https://dnaproplans.com"
-BUILD = "2026-12-19.5"  # shown in <meta name="dna-build"> and /version.txt; change on every release
+BUILD = "2026-12-19.6"  # shown in <meta name="dna-build"> and /version.txt; change on every release
 CAL = "https://calendly.com/draganatodorovskajaneva/30min"
 FORM = "https://app.pipefy.com/public/form/WjXLnOMX"
 GA_ID = "G-HCBH87S9EE"  # Google tag in the shared head; analytics cookies only after the visitor accepts
@@ -383,7 +383,7 @@ home = f"""  <main id="main">
               <li><a href="financial-modeling-services.html">Financial models</a></li>
               <li><a href="market-research-services.html">Custom market research</a></li>
               <li><a href="services.html#graphic-design">Brand design</a></li>
-              <li><a href="services.html#graphic-design">Websites, online presence and systems</a></li>
+              <li><a href="services.html#online-presence">Websites, online presence and systems</a></li>
             </ul>
             <p class="hero__label hero__label--gap">Who we work with</p>
             <ul class="squares">
@@ -775,7 +775,7 @@ services_body = f"""  <main id="main">
         <p class="eyebrow" data-reveal="fade">Services and pricing</p>
         <h1 class="h1" data-reveal style="--d:1">What we build, what you receive and what it costs.</h1>
         <p class="lead" data-reveal style="--d:3">Business plans, financial plans, pitch decks, market research and graphic design. Business plans start from $900 and financial plans from $360; the rest are quoted individually. Every price is confirmed in a written quote before work starts.</p>
-        <nav class="jump" aria-label="Services on this page" data-reveal style="--d:4"><a href="#business-plan">Business plans</a><a href="#financial-plan">Financial plans</a><a href="#pitch-decks">Pitch decks</a><a href="#market-research">Market research</a><a href="#graphic-design">Graphic design</a></nav>
+        <nav class="jump" aria-label="Services on this page" data-reveal style="--d:4"><a href="#business-plan">Business plans</a><a href="#financial-plan">Financial plans</a><a href="#pitch-decks">Pitch decks</a><a href="#market-research">Market research</a><a href="#graphic-design">Graphic design</a><a href="#online-presence">Online presence</a></nav>
       </div>
     </section>
 {offer("business-plan", "Business plans", "A written plan built for investors, banks and visa programs.",
@@ -814,6 +814,20 @@ services_body = f"""  <main id="main">
                                  ("Designed documents", "Reports, one-pagers, proposals and ads on one identity."),
                                  ("Website design and build", "Pages that point to the decision you need.")]) + SPEC["graphic-design"])}
 {sample_sec("brand-sample", "Brand guidelines", "One identity for every deck, plan and page.", "Our own brand guidelines: logo, colour, type, pattern, photography and icons. This is the kind of system we build for clients.", brand_reel, "DNA Pro Plans brand guidelines.", wide=True)}
+{offer("online-presence", "Online presence and systems", "A website, and the system behind it that turns visitors into inquiries.",
+       "Your plan and deck send people to look you up. What they find should tell the same story and make it easy to reach you.",
+       QUOTE, "Online presence",
+       contents("What you get", [("Website", "Designed and built on your brand, with each page pointing to the inquiry or booking you want."),
+                                 ("Inquiry form and call booking", "A form and a booking calendar on your own site, so every lead arrives in one place with the details you need."),
+                                 ("Analytics and cookie consent", "Visitor analytics with a consent notice, set up to count inquiries and booked calls, not only page views."),
+                                 ("Search setup", "Page titles and descriptions, sitemap, Google Search Console and redirects from your old addresses."),
+                                 ("Company profiles and newsletter", "LinkedIn and other profiles matched to the brand, and a newsletter page you can publish to."),
+                                 ("Handover", "Everything is set up on accounts you own, with written instructions for updating it.")]) + facts([
+        ("Who it is for", "Founders and owners who need a credible website and one place where inquiries and bookings arrive."),
+        ("What we need from you", "What the company does, who it sells to, your existing website and accounts, and what a good inquiry looks like for you." + INPUT_NOTE),
+        ("Delivery", "Websites and online systems follow a timeline agreed in your quote."),
+        ("Revisions", REVISIONS),
+        ("How to request a quote", HOW)]))}
 {faq_html(FAQS, band=False)}
 
     <section class="cta-plain">
