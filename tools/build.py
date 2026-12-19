@@ -9,7 +9,7 @@ import re, sys, pathlib, json
 
 OUT = pathlib.Path(sys.argv[1])
 SITE = "https://dnaproplans.com"
-BUILD = "2026-12-19.2"  # shown in <meta name="dna-build"> and /version.txt; change on every release
+BUILD = "2026-12-19.3"  # shown in <meta name="dna-build"> and /version.txt; change on every release
 CAL = "https://calendly.com/draganatodorovskajaneva/30min"
 FORM = "https://app.pipefy.com/public/form/WjXLnOMX"
 GA_ID = "G-HCBH87S9EE"  # Google tag in the shared head; analytics cookies only after the visitor accepts
@@ -362,7 +362,7 @@ home = f"""  <main id="main">
         <div class="hero__grid">
           <div>
             <h1 class="h1 hero__h1" data-reveal style="--d:4">Investor pitch decks, business plans and financial models built on research.</h1>
-            <p class="hero__sub" data-reveal style="--d:6">We write business plans, build financial models and design investor pitch decks, backed by custom market research, for founders, franchise groups and investment funds.</p>
+            <p class="hero__sub" data-reveal style="--d:6">We write business plans, build financial models and design investor-ready pitch decks and sales decks, backed by custom market research, for founders, franchise groups and investment funds.</p>
             <div class="hero__actions" data-reveal style="--d:8">
               <a href="contact.html" class="btn" data-cta="request_quote" data-loc="hero">Request a project quote</a>
               <a href="#work" class="btn btn--ghost" data-cta="view_work" data-loc="hero">View relevant work</a>
@@ -378,7 +378,7 @@ home = f"""  <main id="main">
             <hr>
             <p class="hero__label">What we build</p>
             <ul class="squares">
-              <li><a href="pitch-deck-services.html">Investor pitch decks</a></li>
+              <li><a href="pitch-deck-services.html">Investor-ready pitch decks and sales decks</a></li>
               <li><a href="business-plan-services.html">Business plans</a></li>
               <li><a href="financial-modeling-services.html">Financial models</a></li>
               <li><a href="market-research-services.html">Custom market research</a></li>
