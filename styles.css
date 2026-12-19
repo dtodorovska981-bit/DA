@@ -890,3 +890,8 @@ main { padding-top: var(--nav-h); }
 @media (max-width: 1280px) and (min-width: 961px) { .nav__links { gap: 18px; padding-left: 16px; } .nav__links a { font-size: 15px; } }
 
 .nw{white-space:nowrap}
+
+.post ul { padding-left: 22px; list-style: square; display: grid; gap: 12px; margin-top: 8px; }
+.post ul li::marker { color: var(--blue); }
+.post .post__sources li { font-size: 16px; line-height: 1.5; overflow-wrap: anywhere; }
+.post ul + p { margin-top: 20px; }

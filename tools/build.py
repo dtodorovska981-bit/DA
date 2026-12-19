@@ -9,7 +9,7 @@ import re, sys, pathlib, json
 
 OUT = pathlib.Path(sys.argv[1])
 SITE = "https://dnaproplans.com"
-BUILD = "2026-12-19.6"  # shown in <meta name="dna-build"> and /version.txt; change on every release
+BUILD = "2026-12-19.7"  # shown in <meta name="dna-build"> and /version.txt; change on every release
 CAL = "https://calendly.com/draganatodorovskajaneva/30min"
 FORM = "https://app.pipefy.com/public/form/WjXLnOMX"
 GA_ID = "G-HCBH87S9EE"  # Google tag in the shared head; analytics cookies only after the visitor accepts
@@ -1147,6 +1147,50 @@ topic_page(
 # To publish an issue: add a dict to ISSUES (newest first) and run the build.
 ISSUES = [
     dict(
+        n=2, file="franchise-business-plan-sba-loan.html", date="2026-12-19", date_text="19 December 2026", read="4 min read",
+        h1="Franchise business plan for an SBA loan: what lenders want in 2027",
+        title="Franchise Business Plan for an SBA Loan: 2027 Lender Guide",
+        desc="Franchise SBA loans reached $7.37B in FY2026 while lenders tightened the rules. See what a franchise business plan needs to get an SBA loan approved in 2027.",
+        teaser="Franchise loans grew 18% in fiscal 2026 while SBA lending as a whole fell, and approval got harder. What lenders want to see in a franchise business plan in 2027.",
+        body="""
+        <p>A <a href="franchise-business-plan-services.html">franchise business plan</a> now carries more weight in an SBA loan decision than it did a year ago. Franchise lending grew in fiscal year 2026 while the SBA program as a whole shrank, and the SBA opened fiscal 2027 with tighter underwriting. Demand is strong, and approval is harder to earn.</p>
+        <h2>Franchise financing grew while SBA lending fell</h2>
+        <p>The SBA approved 56,130 7(a) loans worth $32.4 billion in fiscal 2026, plus 6,075 504 loans worth $7.1 billion (<a href="https://www.sba.gov/sba-newsroom/2026/11/02/sba-fuels-main-street-growth-100-billion-delivered-fy26" rel="noopener">SBA</a>). Both the loan count and the dollar total fell by double digits from fiscal 2025 (<a href="https://www.americanbanker.com/news/sba-starts-new-fiscal-year-with-even-tighter-credit-box" rel="noopener">American Banker</a>).</p>
+        <p>Franchise financing moved the other way. An analysis of SBA approval data counts 7,418 franchise loans worth $7.37 billion in fiscal 2026, up 18% in dollars from $6.24 billion (<a href="https://peersense.com/research/sba-franchise-lending-fiscal-2026" rel="noopener">PeerSense</a>). SBA loans for franchises rose from 8.8% to 11.9% of all approvals, and the average franchise loan grew from $842,000 to $993,000. These figures cover approvals, so some loans may never have closed, and conventional bank loans are excluded.</p>
+        <p>The pipeline behind those loans is growing too. The International Franchise Association expects more than 12,000 new franchise units in 2026, taking the US total to about 845,000 (<a href="https://www.franchise.org/2026/02/ifa-predicts-steady-growth-for-franchising-in-2026-economic-outlook" rel="noopener">IFA</a>).</p>
+        <h2>Where the money is coming from</h2>
+        <p>Investors are rethinking where they keep their capital. US investors pulled about $75 billion out of US equity funds in six months, the fastest pace in at least 16 years (<a href="https://www.aol.com/articles/analysis-buy-america-bye-america-151403106.html" rel="noopener">Reuters via AOL</a>). Most of that money went into overseas stock markets, and no dataset yet tracks how much reached franchising. Still, the appetite for assets outside the stock market is real, and a wave of corporate layoffs has added experienced professionals who want to own a business.</p>
+        <p>Operators with several units are driving much of the growth. Only 19.3% of franchisees run more than one unit, yet they control 58.8% of all franchised locations, up from 54% in 2019 (<a href="https://www.mmcginvest.com/post/us-franchise-market-report-2026" rel="noopener">MMCG Invest</a>).</p>
+        <h2>Why approval got harder</h2>
+        <p>The SBA’s updated rulebook, SOP 50 10 8.1, took effect on October 1, 2026. It tightens lending for changes of ownership, which is now the largest and fastest-growing part of SBA lending (<a href="https://frandata.com/sba-sop-50-10-8-1-franchise-lending-changes/" rel="noopener">FRANdata</a>). Lenders describe credits as more demanding and deals as more complicated.</p>
+        <p>Banks are also pulling back after heavy losses on franchise loans, and they look closely at each brand’s track record (<a href="https://frandata.com/what-are-lenders-learning-after-losing-200-million-a-quarter/" rel="noopener">FRANdata</a>). Buying an existing unit is treated as lower risk than opening a new one. A first-time owner with a new location faces the hardest questions.</p>
+        <h2>How to get a loan for a franchise in 2027</h2>
+        <p>A loan-ready business plan answers the underwriter’s questions before they are asked. Whether you write an <a href="sba-business-plan-services.html">SBA business plan</a> for a first unit or a franchise business plan for investors, it should include:</p>
+        <ul>
+          <li><strong>Sources and uses of funds.</strong> Every dollar of the loan and of your own cash, matched to the franchisor’s disclosed startup costs.</li>
+          <li><strong>Projections tied to the brand’s data.</strong> Revenue and cost assumptions that trace back to the Franchise Disclosure Document and to comparable units.</li>
+          <li><strong>Debt service coverage.</strong> Monthly cash flow that shows the loan can be repaid, with room to spare.</li>
+          <li><strong>Three scenarios.</strong> A base case, an upside case and a downside case, so the lender sees what happens if sales start slowly.</li>
+          <li><strong>Your own track record.</strong> Management experience, your cash contribution and the working capital you hold in reserve.</li>
+          <li><strong>A local market case.</strong> Demand, competition and site details for your territory.</li>
+        </ul>
+        <p>A business plan for an SBA loan fails most often when the story and the numbers disagree. If the narrative promises fast growth and the model shows thin cash in month six, the underwriter will find it.</p>
+        <h2>How DNA Pro Plans helps</h2>
+        <p>DNA Pro Plans prepares the franchisee business plan, the <a href="financial-modeling-services.html">financial model</a> and the lender presentation as one package, so every figure matches across all three. We work with first-time franchisees, multi-unit operators and the groups that run several brands.</p>
+        <p>Planning to open or buy a franchise in 2027? <a href="contact.html#book">Book a 30-minute call</a> and we will review what your lender will ask for.</p>
+        <h2>Sources</h2>
+        <ul class="post__sources">
+          <li><a href="https://www.sba.gov/sba-newsroom/2026/11/02/sba-fuels-main-street-growth-100-billion-delivered-fy26" rel="noopener">SBA, “SBA Fuels Main Street Growth with $100 Billion Delivered in FY26”, November 2026</a></li>
+          <li><a href="https://www.americanbanker.com/news/sba-starts-new-fiscal-year-with-even-tighter-credit-box" rel="noopener">American Banker, “SBA starts new fiscal year with even tighter credit box”, 2026</a></li>
+          <li><a href="https://peersense.com/research/sba-franchise-lending-fiscal-2026" rel="noopener">PeerSense, “Which Franchise Brands Got SBA Loans in 2026?”, November 2026</a></li>
+          <li><a href="https://www.franchise.org/2026/02/ifa-predicts-steady-growth-for-franchising-in-2026-economic-outlook" rel="noopener">International Franchise Association, “IFA Predicts Steady Growth for Franchising in 2026 Economic Outlook”, February 2026</a></li>
+          <li><a href="https://www.aol.com/articles/analysis-buy-america-bye-america-151403106.html" rel="noopener">Reuters via AOL, “From ‘buy America’ to ‘bye America’, Wall Street exodus gathers pace”, February 2026</a></li>
+          <li><a href="https://www.mmcginvest.com/post/us-franchise-market-report-2026" rel="noopener">MMCG Invest, “U.S. Franchise Market Report 2026”, October 2026</a></li>
+          <li><a href="https://frandata.com/sba-sop-50-10-8-1-franchise-lending-changes/" rel="noopener">FRANdata, “SBA Tightens Change-of-Ownership Lending”, August 2026</a></li>
+          <li><a href="https://frandata.com/what-are-lenders-learning-after-losing-200-million-a-quarter/" rel="noopener">FRANdata, “What are lenders learning after losing $200 million a quarter?”, May 2026</a></li>
+        </ul>
+        <p><em>The checklist of what a lender-ready plan includes reflects standard lending practice and is not drawn from a single source.</em></p>"""),
+    dict(
         n=1, file="startup-budget-what-10000-really-costs.html", date="2026-12-02", date_text="2 December 2026", read="5 min read",
         h1="What $10,000 really costs you: how to budget the money you put into a startup",
         title="How to Budget $10,000 for a Startup | Ready to Raise",
@@ -1181,7 +1225,7 @@ ISSUES = [
           <li>What is the first thing a lender or investor will ask me for?</li>
           <li>Who will make sure every document tells the same story?</li>
         </ol>
-        <p><em>Next issue: the questions investors ask in every first meeting, and how to have the answers ready.</em></p>
+        <p><em>Next issue: <a href="franchise-business-plan-sba-loan.html">what lenders want in a franchise business plan for an SBA loan in 2027</a>.</em></p>
         <p>See <a href="services.html">what each service includes</a> and <a href="case-studies.html">examples of plans, models and decks</a>.</p>
         <p>Dragana</p>"""),
 ]
