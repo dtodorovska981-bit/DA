@@ -9,7 +9,7 @@ import re, sys, pathlib, json
 
 OUT = pathlib.Path(sys.argv[1])
 SITE = "https://dnaproplans.com"
-BUILD = "2026-12-19.7"  # shown in <meta name="dna-build"> and /version.txt; change on every release
+BUILD = "2026-12-20.1"  # shown in <meta name="dna-build"> and /version.txt; change on every release
 CAL = "https://calendly.com/draganatodorovskajaneva/30min"
 FORM = "https://app.pipefy.com/public/form/WjXLnOMX"
 GA_ID = "G-HCBH87S9EE"  # Google tag in the shared head; analytics cookies only after the visitor accepts
@@ -91,6 +91,7 @@ def nav(current=""):
         <a href="index.html#approach">Approach</a>
         <a href="index.html#founder">Founder</a>
         <a href="ready-to-raise.html"{cur('news')}>Newsletter</a>
+        <a href="fundraising-calculators.html"{cur('tools')}>Calculators</a>
         <a href="index.html#faq">FAQ</a>
         <a class="nav__only-menu" href="contact.html#book" data-cta="book_call" data-loc="menu">Book a call</a>
       </nav>
@@ -115,6 +116,7 @@ def footer(note=""):
         <a href="services.html">Services</a>
         <a href="case-studies.html">Work</a>
         <a href="ready-to-raise.html">Newsletter</a>
+        <a href="fundraising-calculators.html">Calculators</a>
         <a href="contact.html" data-cta="request_quote" data-loc="footer">Request a quote</a>
         <a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a>
         <a href="privacy.html">Privacy</a>
@@ -1142,6 +1144,110 @@ topic_page(
     "Franchise Pitch Deck and Sales Deck Design | DNA Pro Plans",
     "Franchise sales decks for recruiting franchisees and landlord presentations for new sites. Explore the Haraz Coffee House deck and request a quote.",
     "franchise_deck")
+
+# ------------------------------------------------------------------ FUNDRAISING CALCULATORS
+page("fundraising-calculators.html", "Startup Runway, Raise and Dilution Calculators | DNA Pro Plans",
+     "Free startup fundraising calculators: how many months of runway you have, how much to raise, and how much dilution the round costs you. Nothing is stored.",
+     """  <main id="main">
+    <section class="page-head calc-head">
+      <div class="wrap">
+        <p class="mono-eyebrow" data-reveal="fade">Free tools for founders</p>
+        <h1 class="h1" data-reveal style="--d:1">Startup fundraising calculators.</h1>
+        <p class="lead" data-reveal style="--d:3">Three quick answers before you talk to an investor in 2027: how long your cash lasts, how much to raise, and what the round costs you. Type your figures. Nothing is stored.</p>
+      </div>
+    </section>
+
+    <section class="band calcs" id="calculators">
+      <div class="wrap">
+        <div class="calcs__grid">
+          <article class="calc" data-calc="runway" data-reveal>
+            <h2>Runway</h2>
+            <p class="calc__sub">How many months of cash do you have?</p>
+            <label class="calc__label" for="runway-cash">Cash in the bank</label>
+            <div class="calc__input"><span class="calc__ad" aria-hidden="true">$</span><input id="runway-cash" data-in="cash" type="text" inputmode="decimal" autocomplete="off" value="420,000" aria-label="Cash in the bank in dollars"></div>
+            <label class="calc__label" for="runway-burn">Monthly net burn</label>
+            <div class="calc__input"><span class="calc__ad" aria-hidden="true">$</span><input id="runway-burn" data-in="burn" type="text" inputmode="decimal" autocomplete="off" value="35,000" aria-label="Monthly net burn in dollars"></div>
+            <div class="calc__out" aria-live="polite">
+              <p class="calc__label">Months of runway</p>
+              <p class="calc__big" data-out="main">12.0</p>
+              <p class="calc__label">Cash runs out</p>
+              <p class="calc__mid" data-out="second">Dec 2027</p>
+              <p class="calc__formula">Runway = cash ÷ monthly net burn.</p>
+            </div>
+          </article>
+          <article class="calc" data-calc="raise" data-reveal>
+            <h2>How much to raise</h2>
+            <p class="calc__sub">What should the round be?</p>
+            <label class="calc__label" for="raise-burn">Monthly burn after the raise</label>
+            <div class="calc__input"><span class="calc__ad" aria-hidden="true">$</span><input id="raise-burn" data-in="burn" type="text" inputmode="decimal" autocomplete="off" value="60,000" aria-label="Monthly burn after the raise in dollars"></div>
+            <label class="calc__label" for="raise-months">Months to fund</label>
+            <div class="calc__input"><input id="raise-months" data-in="months" type="text" inputmode="decimal" autocomplete="off" value="18" aria-label="Months to fund"></div>
+            <label class="calc__label" for="raise-buffer">Safety buffer</label>
+            <div class="calc__input"><input id="raise-buffer" data-in="buffer" type="text" inputmode="decimal" autocomplete="off" value="20" aria-label="Safety buffer in percent"><span class="calc__ad" aria-hidden="true">%</span></div>
+            <div class="calc__out" aria-live="polite">
+              <p class="calc__label">Raise target</p>
+              <p class="calc__big" data-out="main">$ 1,296,000</p>
+              <p class="calc__label">Runway after close</p>
+              <p class="calc__mid" data-out="second">21.6 months</p>
+              <p class="calc__formula">Target = burn × months × (1 + buffer).</p>
+            </div>
+          </article>
+          <article class="calc" data-calc="dilution" data-reveal>
+            <h2>Dilution</h2>
+            <p class="calc__sub">What does the round cost you?</p>
+            <label class="calc__label" for="dilution-raise">Amount raised</label>
+            <div class="calc__input"><span class="calc__ad" aria-hidden="true">$</span><input id="dilution-raise" data-in="raise" type="text" inputmode="decimal" autocomplete="off" value="1,300,000" aria-label="Amount raised in dollars"></div>
+            <label class="calc__label" for="dilution-pre">Pre-money valuation</label>
+            <div class="calc__input"><span class="calc__ad" aria-hidden="true">$</span><input id="dilution-pre" data-in="pre" type="text" inputmode="decimal" autocomplete="off" value="6,500,000" aria-label="Pre-money valuation in dollars"></div>
+            <label class="calc__label" for="dilution-own">Your ownership today</label>
+            <div class="calc__input"><input id="dilution-own" data-in="own" type="text" inputmode="decimal" autocomplete="off" value="80" aria-label="Your ownership today in percent"><span class="calc__ad" aria-hidden="true">%</span></div>
+            <div class="calc__out" aria-live="polite">
+              <p class="calc__label">Dilution this round</p>
+              <p class="calc__big" data-out="main">16.7 %</p>
+              <p class="calc__label">Your ownership after</p>
+              <p class="calc__mid" data-out="second">66.7 %</p>
+              <p class="calc__formula">Dilution = raise ÷ (pre-money + raise).</p>
+            </div>
+          </article>
+        </div>
+        <p class="calcs__note">Example figures. Replace them with your own.</p>
+      </div>
+    </section>
+
+    <section class="docs3">
+      <div class="wrap">
+        <h2 class="h2" data-reveal>Once the numbers work, <br>investors ask for three documents.</h2>
+        <ol class="docs3__grid" data-reveal style="--d:2">
+          <li>
+            <p class="docs3__n">01</p>
+            <h3>Pitch deck</h3>
+            <p>Twelve to fifteen slides, one conclusion per slide.</p>
+            <a class="ulink" href="pitch-deck-services.html">See the service<span class="sr">: Pitch deck</span></a>
+          </li>
+          <li>
+            <p class="docs3__n">02</p>
+            <h3>Financial plan</h3>
+            <p>Four scenarios: base, upside, downside and stress.</p>
+            <a class="ulink" href="financial-modeling-services.html">See the service<span class="sr">: Financial plan</span></a>
+          </li>
+          <li>
+            <p class="docs3__n">03</p>
+            <h3>Business plan</h3>
+            <p>The research and the reasoning behind the deck.</p>
+            <a class="ulink" href="business-plan-services.html">See the service<span class="sr">: Business plan</span></a>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="cta-plain">
+      <div class="wrap">
+        <h2 class="lines"><span class="line"><span>Need the documents built?</span></span><span class="line"><span>We deliver all three together.</span></span></h2>
+        <div class="cta-row" data-reveal style="--d:3"><a href="contact.html#book" class="btn btn--on-dark" data-cta="book_call" data-loc="calculators_bottom">Book a 30-minute call</a><a class="ulink" href="contact.html" data-cta="request_quote" data-loc="calculators_bottom">Or request a project quote</a></div>
+      </div>
+    </section>
+  </main>
+""", current="tools")
 
 # ------------------------------------------------------------------ NEWSLETTER: READY TO RAISE
 # To publish an issue: add a dict to ISSUES (newest first) and run the build.

@@ -321,3 +321,50 @@
   var year = $('#year');
   if (year) year.textContent = new Date().getFullYear();
 })();
+
+/* ---------- fundraising calculators ---------- */
+(function () {
+  var cards = document.querySelectorAll("[data-calc]");
+  if (!cards.length) return;
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function num(el) { var v = parseFloat(String(el.value).replace(/[^0-9.]/g, "")); return isFinite(v) ? v : NaN; }
+  function money(n) { return "$ " + Math.round(n).toLocaleString("en-US"); }
+  function one(n) { return n.toFixed(1); }
+  function group(el) {
+    var raw = String(el.value).replace(/[^0-9.]/g, ""), parts = raw.split(".");
+    var whole = parts[0].replace(/^0+(?=\d)/, "").replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    el.value = parts.length > 1 ? whole + "." + parts.slice(1).join("").slice(0, 2) : whole;
+  }
+  var rules = {
+    runway: function (v) {
+      if (!(v.cash >= 0) || isNaN(v.burn)) return null;
+      if (v.burn <= 0) return ["No burn", "Cash is not running out"];
+      var m = v.cash / v.burn; if (m > 600) return ["50+ years", "Not in sight"];
+      var d = new Date(); d.setDate(1); d.setMonth(d.getMonth() + Math.floor(m));
+      return [one(m), MONTHS[d.getMonth()] + " " + d.getFullYear()];
+    },
+    raise: function (v) {
+      if (!(v.burn > 0) || !(v.months > 0) || !(v.buffer >= 0)) return null;
+      var t = v.burn * v.months * (1 + v.buffer / 100);
+      return [money(t), one(t / v.burn) + " months"];
+    },
+    dilution: function (v) {
+      if (!(v.raise >= 0) || !(v.pre >= 0) || !(v.raise + v.pre > 0) || !(v.own >= 0) || v.own > 100) return null;
+      var d = v.raise / (v.pre + v.raise);
+      return [one(d * 100) + " %", one(v.own * (1 - d)) + " %"];
+    }
+  };
+  cards.forEach(function (card) {
+    var ins = card.querySelectorAll("[data-in]"), main = card.querySelector('[data-out="main"]'), second = card.querySelector('[data-out="second"]');
+    function run() {
+      var v = {}; ins.forEach(function (i) { v[i.getAttribute("data-in")] = num(i); });
+      var r = rules[card.getAttribute("data-calc")](v) || ["—", "Enter your figures"];
+      main.textContent = r[0]; second.textContent = r[1];
+    }
+    ins.forEach(function (i) {
+      i.addEventListener("input", function () { group(i); run(); });
+      i.parentNode.addEventListener("click", function () { i.focus(); });
+    });
+    run();
+  });
+})();
