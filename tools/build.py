@@ -9,7 +9,7 @@ import re, sys, pathlib, json
 
 OUT = pathlib.Path(sys.argv[1])
 SITE = "https://dnaproplans.com"
-BUILD = "2026-12-20.1"  # shown in <meta name="dna-build"> and /version.txt; change on every release
+BUILD = "2026-12-20.2"  # shown in <meta name="dna-build"> and /version.txt; change on every release
 CAL = "https://calendly.com/draganatodorovskajaneva/30min"
 FORM = "https://app.pipefy.com/public/form/WjXLnOMX"
 GA_ID = "G-HCBH87S9EE"  # Google tag in the shared head; analytics cookies only after the visitor accepts
@@ -92,10 +92,7 @@ def nav(current=""):
         <a href="index.html#founder">Founder</a>
         <a href="ready-to-raise.html"{cur('news')}>Newsletter</a>
         <a href="fundraising-calculators.html"{cur('tools')}>Calculators</a>
-        <a href="index.html#faq">FAQ</a>
-        <a class="nav__only-menu" href="contact.html#book" data-cta="book_call" data-loc="menu">Book a call</a>
       </nav>
-      <a class="nav__alt" href="contact.html#book" data-cta="book_call" data-loc="nav">Book a call</a>
       <a href="contact.html" class="btn btn--dark nav__cta" data-cta="request_quote" data-loc="nav">Request a quote</a>
       <button class="nav__toggle" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
     </div>
