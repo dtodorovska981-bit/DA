@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My investors | EPL Group investor portal</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1c2632">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="portal.css">
+  <link rel="stylesheet" href="portal-opportunities.css">
+</head>
+<body class="page" data-levels="bizdev internal">
+
+  <!-- APP NAV -->
+  <header class="nav">
+    <div class="wrap nav__inner">
+      <div class="nav__left">
+        <a class="nav__logo" href="overview.html" aria-label="EPL Group portal home"><img src="assets/logo-nav.svg" alt="EPL Group" width="99" height="46"></a>
+        <nav class="nav__menu" aria-label="Main">
+          <a class="nav__item" href="overview.html"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Overview</a>
+          <a class="nav__item" href="opportunities.html"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Opportunities</a>
+          <a class="nav__item" href="events.html"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Events</a>
+          <a class="nav__item" href="updates.html"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Updates</a>
+          <a class="nav__item" href="members.html"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Members</a>
+        </nav>
+      </div>
+      <a class="nav__account" href="profile.html" aria-label="Your profile: Alex Morgan">Alex Morgan <span class="avatar avatar--sm" aria-hidden="true">AM</span></a>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap main-pad">
+      <header class="page-head page-head--tight">
+        <p class="mono mono--coral">/ My investors</p>
+        <h1 class="page-head__title">
+          <span class="h2-light">Your links.</span>
+          <span class="h2-em">Your investors.</span>
+        </h1>
+        <p class="lead" style="max-width:720px">Share an opportunity with your own investor base. Each link carries your name, so every investor who opens it is recorded under you.</p>
+      </header>
+
+      <section class="stack" aria-labelledby="links-title">
+        <h2 class="h3" id="links-title">Your personal links</h2>
+        <p class="text">An investor who opens a link sees the name and the summary. The figures, terms and materials stay hidden until EPL approves access.</p>
+        <div class="reflink">
+          <p class="h4">xpansionIQ Evergreen Fund</p>
+          <div class="reflink__row"><input class="input" type="text" readonly aria-label="Your link for xpansionIQ Evergreen Fund" data-ref-link="brief.html"><button class="btn btn--navy" type="button" data-copy>Copy link</button></div>
+          <a class="link-coral" href="brief.html">Open the brief</a>
+        </div>
+        <div class="reflink">
+          <p class="h4">Circle Dinner, Miami</p>
+          <div class="reflink__row"><input class="input" type="text" readonly aria-label="Your link for Circle Dinner, Miami" data-ref-link="invitation.html"><button class="btn btn--navy" type="button" data-copy>Copy link</button></div>
+          <a class="link-coral" href="invitation.html">Open the event</a>
+        </div>
+        <p class="text" role="status" id="copy-status" hidden>Link copied.</p>
+      </section>
+
+      <section class="stack" aria-labelledby="inv-title">
+        <h2 class="h3" id="inv-title">Investors from your links</h2>
+        <p class="text">Sample data. You see the investors you brought in, not the rest of the network.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="inv-title">
+          <table class="table">
+            <thead><tr><th scope="col">Investor</th><th scope="col">Opened</th><th scope="col">Date</th><th scope="col">Status</th></tr></thead>
+            <tbody>
+              <tr><td>Maria Estevez</td><td>xpansionIQ Evergreen Fund</td><td>14 Dec 2026</td><td><span class="chip chip--blush"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Access approved</span></td></tr>
+              <tr><td>Daniel Roth</td><td>xpansionIQ Evergreen Fund</td><td>16 Dec 2026</td><td><span class="chip chip--cloud"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Requested access</span></td></tr>
+              <tr><td>Priya Nair</td><td>Circle Dinner, Miami</td><td>18 Dec 2026</td><td><span class="chip chip--cloud"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Opened the link</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <p>For invited investors only. Information on this portal is confidential and is not an offer to sell securities.</p>
+      <p class="mono">app.eplgroup.co</p>
+    </div>
+  </footer>
+
+  <script src="portal.js"></script>
+  <script>
+    (function () {
+      var status = document.getElementById('copy-status');
+      Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (b) {
+        b.addEventListener('click', function () {
+          var input = b.parentNode.querySelector('input');
+          var done = function () { status.hidden = false; };
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(input.value).then(done, function () { input.select(); });
+          else { input.select(); try { document.execCommand('copy'); done(); } catch (e) { /* select only */ } }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

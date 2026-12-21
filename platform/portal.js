@@ -3,8 +3,13 @@
 (function () {
   'use strict';
 
-  /* Emails that may enter the portal. Add more addresses here, in lower case. */
-  var INVITED = ['dragana@dnaproplans.com'];
+  /* Who may enter the portal, and at which access level. Add addresses here, in lower case.
+       internal  the EPL team: sees everything, plus the Team page and "View as"
+       bizdev    a capital raiser in the EPL network: opportunities, events and their own links
+       investor  an invited investor (LP): the portal as designed */
+  var LEVELS = { 'dragana@dnaproplans.com': 'internal' };
+  var INVITED = Object.keys(LEVELS);
+  var VIEW = 'epl-portal-view-as';    /* the level an internal user is previewing */
   var KEY = 'epl-portal-access';      /* signed-in email, for this browser tab */
   var PROFILE = 'epl-portal-profile'; /* answers from the welcome form, kept in this browser */
 
@@ -120,6 +125,55 @@
     });
     return;
   }
+
+  /* ---------- portal pages: access level ---------- */
+  var own = (signedIn && LEVELS[signedIn]) || 'investor';
+  var level = own;
+  if (own === 'internal') { try { level = sessionStorage.getItem(VIEW) || 'internal'; } catch (e) { /* keep internal */ } }
+  var allows = function (el) { return (' ' + el.getAttribute('data-levels') + ' ').indexOf(' ' + level + ' ') !== -1; };
+  if (!sharedView) {
+    if (document.body.hasAttribute('data-levels') && !allows(document.body)) { location.replace('overview.html'); return; }
+    document.documentElement.setAttribute('data-level', level);
+    Array.prototype.forEach.call(document.querySelectorAll('body [data-levels]'), function (el) { if (!allows(el)) el.parentNode.removeChild(el); });
+
+    var menu = document.querySelector('.nav__menu');
+    var here = location.pathname.split('/').pop();
+    if (menu) {
+      /* Business developers do not see the investor directory. */
+      if (level === 'bizdev') Array.prototype.forEach.call(menu.querySelectorAll('[href="members.html"]'), function (a) { menu.removeChild(a); });
+      [['referrals.html', 'My investors', 'bizdev internal'], ['team.html', 'Team', 'internal']].forEach(function (item) {
+        if ((' ' + item[2] + ' ').indexOf(' ' + level + ' ') === -1) return;
+        var a = document.createElement('a'); a.className = 'nav__item'; a.href = item[0];
+        var dot = document.createElement('img'); dot.src = 'assets/dot-coral.svg'; dot.alt = ''; dot.width = 6; dot.height = 6;
+        a.appendChild(dot); a.appendChild(document.createTextNode(item[1]));
+        if (here === item[0]) a.setAttribute('aria-current', 'page');
+        menu.appendChild(a);
+      });
+    }
+
+    /* The EPL team can look at the portal as each level. */
+    if (own === 'internal') {
+      var bar = document.createElement('div'); bar.className = 'viewas';
+      var inner = document.createElement('div'); inner.className = 'wrap viewas__inner';
+      var label = document.createElement('span'); label.className = 'mono mono--white'; label.textContent = 'View as';
+      inner.appendChild(label);
+      [['internal', 'EPL team'], ['bizdev', 'Business developer'], ['investor', 'Investor']].forEach(function (opt) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'viewas__btn'; b.textContent = opt[1];
+        b.setAttribute('aria-pressed', String(opt[0] === level));
+        b.addEventListener('click', function () { try { sessionStorage.setItem(VIEW, opt[0]); } catch (e) { return; } location.reload(); });
+        inner.appendChild(b);
+      });
+      bar.appendChild(inner);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+  /* Personal links carry the name of the person who shares them. */
+  var ref = profile && profile.name ? profile.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') : 'partner';
+  Array.prototype.forEach.call(document.querySelectorAll('[data-share-ref]'), function (el) { el.setAttribute('data-share-ref', ref); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-ref-link]'), function (el) {
+    el.value = new URL(el.getAttribute('data-ref-link'), location.href).href + '?share=1&ref=' + ref;
+    el.addEventListener('focus', function () { el.select(); });
+  });
 
   /* ---------- portal pages: show the member's own details ---------- */
   if (profile && profile.name) {

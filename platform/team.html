@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Team | EPL Group investor portal</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1c2632">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="portal.css">
+  <link rel="stylesheet" href="portal-opportunities.css">
+</head>
+<body class="page" data-levels="internal">
+
+  <!-- APP NAV -->
+  <header class="nav">
+    <div class="wrap nav__inner">
+      <div class="nav__left">
+        <a class="nav__logo" href="overview.html" aria-label="EPL Group portal home"><img src="assets/logo-nav.svg" alt="EPL Group" width="99" height="46"></a>
+        <nav class="nav__menu" aria-label="Main">
+          <a class="nav__item" href="overview.html"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Overview</a>
+          <a class="nav__item" href="opportunities.html"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Opportunities</a>
+          <a class="nav__item" href="events.html"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Events</a>
+          <a class="nav__item" href="updates.html"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Updates</a>
+          <a class="nav__item" href="members.html"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Members</a>
+        </nav>
+      </div>
+      <a class="nav__account" href="profile.html" aria-label="Your profile: Alex Morgan">Alex Morgan <span class="avatar avatar--sm" aria-hidden="true">AM</span></a>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap main-pad">
+      <header class="page-head page-head--tight">
+        <p class="mono mono--coral">/ Team</p>
+        <h1 class="page-head__title">
+          <span class="h2-light">People and access.</span>
+          <span class="h2-em">Three levels.</span>
+        </h1>
+        <p class="lead" style="max-width:720px">Only the EPL team sees this page. Use "View as" at the top to see the portal the way a business developer or an investor sees it.</p>
+      </header>
+
+      <section class="stack" aria-labelledby="levels-title">
+        <h2 class="h3" id="levels-title">What each level sees</h2>
+        <ul class="levels">
+          <li><p class="h4">EPL team</p><p class="text">Everything in the portal, this page, every business developer's investors, and access requests.</p></li>
+          <li><p class="h4">Business developer</p><p class="text">Opportunities, events and updates, a personal link for each one, and the investors who came through those links. No member directory.</p></li>
+          <li><p class="h4">Investor</p><p class="text">Opportunities, events, updates, requests and the member directory. Can share a link with a friend.</p></li>
+        </ul>
+      </section>
+
+      <section class="stack" aria-labelledby="req-title">
+        <h2 class="h3" id="req-title">Access requests</h2>
+        <p class="text">Sample data. People who opened a shared link and asked for access.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="req-title">
+          <table class="table">
+            <thead><tr><th scope="col">Name</th><th scope="col">Came from</th><th scope="col">Asked to see</th><th scope="col">Decision</th></tr></thead>
+            <tbody>
+              <tr><td>Daniel Roth</td><td>Lucas Meyer, business developer</td><td>xpansionIQ Evergreen Fund</td><td data-decision><button class="btn btn--navy" type="button" data-decide="Approved as investor">Approve</button> <button class="btn btn--outline" type="button" data-decide="Declined">Decline</button></td></tr>
+              <tr><td>Thomas Keller</td><td>Maria Estevez, investor</td><td>Circle Dinner, Miami</td><td data-decision><button class="btn btn--navy" type="button" data-decide="Approved as investor">Approve</button> <button class="btn btn--outline" type="button" data-decide="Declined">Decline</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sr-only" role="status" id="decision-status"></p>
+      </section>
+
+      <section class="stack" aria-labelledby="people-title">
+        <h2 class="h3" id="people-title">People</h2>
+        <p class="text">Sample data, apart from your own row.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="people-title">
+          <table class="table">
+            <thead><tr><th scope="col">Name</th><th scope="col">Level</th><th scope="col">Brought in by</th><th scope="col">Last sign in</th></tr></thead>
+            <tbody>
+              <tr><td id="team-me">You</td><td><span class="chip chip--navy"><img src="assets/dot-white.svg" alt="" width="6" height="6">EPL team</span></td><td>EPL</td><td>Today</td></tr>
+              <tr><td>Jerome Davant</td><td><span class="chip chip--navy"><img src="assets/dot-white.svg" alt="" width="6" height="6">EPL team</span></td><td>EPL</td><td>20 Dec 2026</td></tr>
+              <tr><td>Lucas Meyer</td><td><span class="chip chip--blush"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Business developer</span></td><td>Jerome Davant</td><td>19 Dec 2026</td></tr>
+              <tr><td>Maria Estevez</td><td><span class="chip chip--cloud"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Investor</span></td><td>Lucas Meyer</td><td>18 Dec 2026</td></tr>
+              <tr><td>Priya Nair</td><td><span class="chip chip--cloud"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Investor</span></td><td>Jerome Davant</td><td>15 Dec 2026</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <p>For invited investors only. Information on this portal is confidential and is not an offer to sell securities.</p>
+      <p class="mono">app.eplgroup.co</p>
+    </div>
+  </footer>
+
+  <script src="portal.js"></script>
+  <script>
+    (function () {
+      var status = document.getElementById('decision-status');
+      Array.prototype.forEach.call(document.querySelectorAll('[data-decide]'), function (b) {
+        b.addEventListener('click', function () {
+          var cell = b.closest('[data-decision]'); var text = b.getAttribute('data-decide');
+          cell.textContent = text; status.textContent = cell.parentNode.cells[0].textContent + ': ' + text + '.';
+        });
+      });
+      var name = document.querySelector('.nav__account'); var me = document.getElementById('team-me');
+      if (name && me && name.firstChild) me.textContent = name.firstChild.nodeValue.trim() + ' (you)';
+    })();
+  </script>
+</body>
+</html>

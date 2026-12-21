@@ -63,3 +63,13 @@ the address.
 Not production security yet: the functions trust the email the browser sends
 and only check it against `PORTAL_INVITED_EMAILS`. Add real sign-in (for
 example emailed magic links) before using this with real investors.
+
+### Access levels
+
+`platform/portal.js` lists who may sign in and at which level (`LEVELS`):
+
+- `internal`: the EPL team. Sees everything, plus `team.html` and a "View as" bar to look at the portal as the other two levels.
+- `bizdev`: a capital raiser in the EPL network. Sees opportunities, events and updates, gets a personal link per opportunity, and sees the investors from those links on `referrals.html`. No member directory.
+- `investor`: an invited investor. The portal as designed.
+
+Pages and blocks are limited with a `data-levels` attribute. Like the sign-in check, this runs in the browser only and is not security; the tables on the two new pages are sample data.

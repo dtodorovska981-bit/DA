@@ -15,3 +15,4 @@
 .share-banner__inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 18px; padding-bottom: 18px; flex-wrap: wrap; }
 .share-banner .lead { color: var(--navy); }
 .is-shared .ev-hero .chip { display: none; }
+.share__bizdev { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; width: 100%; }
