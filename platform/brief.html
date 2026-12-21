@@ -11,8 +11,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="portal.css">
   <link rel="stylesheet" href="portal-opportunities.css">
+  <link rel="stylesheet" href="portal-share.css">
 </head>
-<body class="page">
+<body class="page" data-share-private=".brief-hero__figures, .brief-hero__text .actions, .brief__section:not(.brief__section--prose), .split__side .panel:not(.share)" data-share-kind="opportunity">
 
   <!-- APP NAV -->
   <header class="nav">
@@ -124,6 +125,17 @@
           </div>
           <p class="text">Requests go to your partner, who replies within two business days.</p>
         </section>
+        <section class="panel panel--line share" aria-labelledby="share-title">
+          <h2 class="card-title" id="share-title">Share with a friend</h2>
+          <p class="text">Your friend sees the name and the summary. The figures, terms and materials stay blurred until EPL approves access.</p>
+          <div class="share__row"><input class="input share__link" type="text" readonly aria-label="Share link" data-share-link><button class="btn btn--navy" type="button" data-share-copy>Copy link</button></div>
+          <p class="text" role="status" data-share-status hidden>Link copied.</p>
+          <a class="link-coral" href="brief.html?share=1" target="_blank" rel="noopener">See what your friend sees</a>
+          <hr class="divider">
+          <p class="ui" style="color:var(--navy);font-weight:500">Business developer link</p>
+          <p class="text">A personal link for a capital raiser in the EPL network. Investors who open it are recorded under that name.</p>
+          <div class="share__row"><input class="input share__link" type="text" readonly aria-label="Business developer link" data-share-link data-share-ref="sample-partner"></div>
+        </section>
       </aside>
 
     </div>
@@ -139,5 +151,6 @@
 
   <script src="portal.js"></script>
   <script src="portal-opportunities.js"></script>
+  <script src="portal-share.js"></script>
 </body>
 </html>

@@ -11,6 +11,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="portal.css">
   <link rel="stylesheet" href="portal-events.css">
+  <style>
+    .guests { display: flex; flex-direction: column; gap: 12px; width: 100%; padding-top: 28px; border-top: 1px solid var(--line); }
+    .guests__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; margin-top: 8px; list-style: none; padding: 0; }
+    .guests__list li { display: flex; align-items: center; gap: 14px; }
+    .guests__list .ui { color: var(--navy); font-weight: 500; }
+    @media (max-width: 640px) { .guests__list { grid-template-columns: minmax(0, 1fr); } }
+  </style>
 </head>
 <body class="page">
 
@@ -43,6 +50,7 @@
         <dl class="ev-confirm__details">
           <div class="ev-confirm__row"><dt class="lead">Event</dt><dd class="lead">Circle Dinner, Miami</dd></div>
           <div class="ev-confirm__row"><dt class="lead">Date</dt><dd class="lead">Thursday 21 January 2027, 7:00 PM</dd></div>
+          <div class="ev-confirm__row"><dt class="lead">Theme</dt><dd class="lead">After the midterms: what changes for investors</dd></div>
           <div class="ev-confirm__row"><dt class="lead">Venue</dt><dd class="lead">Sent to you by email with this confirmation</dd></div>
           <div class="ev-confirm__row"><dt class="lead">Host</dt><dd class="lead">Jerome Davant</dd></div>
           <div class="ev-confirm__row"><dt class="lead">Guests</dt><dd class="lead">Selected investors</dd></div>
@@ -56,7 +64,17 @@
             data-filename="circle-dinner-miami.ics">Add to calendar</button>
           <a class="btn btn--outline" href="requests.html">Request an introduction</a>
         </div>
-        <a class="ev-link" href="invitation.html#reply" data-reply-reset>Change my reply</a>
+        <a class="ev-link" href="invitation.html#reply" data-reply-reset>Change my RSVP</a>
+        <section class="guests" aria-labelledby="guests-title">
+          <h2 class="h3" id="guests-title">Who is coming</h2>
+          <p class="text">Only guests who RSVP Yes see this list.</p>
+          <ul class="guests__list">
+            <li><span class="avatar" aria-hidden="true">ME</span><span><span class="ui" style="display:block">Maria Estevez</span><span class="text">CIO · Family office</span></span></li>
+            <li><span class="avatar" aria-hidden="true">DR</span><span><span class="ui" style="display:block">Daniel Roth</span><span class="text">Partner · Corporate venture</span></span></li>
+            <li><span class="avatar" aria-hidden="true">PN</span><span><span class="ui" style="display:block">Priya Nair</span><span class="text">Principal · Family office</span></span></li>
+            <li><span class="avatar" aria-hidden="true">TK</span><span><span class="ui" style="display:block">Thomas Keller</span><span class="text">Partner · Fund of funds</span></span></li>
+          </ul>
+        </section>
       </div>
       <div class="photo ev-confirm__photo"><img class="photo__img" src="assets/event-reception.png" alt="Guests talking at an EPL Group reception"></div>
     </div>

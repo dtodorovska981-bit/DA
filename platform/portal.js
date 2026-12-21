@@ -25,8 +25,10 @@
   if (profile && signedIn && profile.email && profile.email !== signedIn) profile = null;
 
   /* ---------- every page but sign in: require sign in, then the welcome form ---------- */
-  if (!form && signedIn === null) { location.replace('index.html'); return; }
-  if (!form && !welcome && profile === null) { location.replace('welcome.html'); return; }
+  /* A shared link (?share=1) on a shareable page opens without sign in; its details are blurred. */
+  var sharedView = /[?&]share=1(&|$)/.test(location.search) && document.body.hasAttribute('data-share-private');
+  if (!form && !sharedView && signedIn === null) { location.replace('index.html'); return; }
+  if (!form && !sharedView && !welcome && profile === null) { location.replace('welcome.html'); return; }
 
   /* ---------- sign in ---------- */
   if (form) {

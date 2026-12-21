@@ -77,7 +77,7 @@
 
     function reply(kind, button) {
       Array.prototype.forEach.call(actions.querySelectorAll('button'), function (b) { b.disabled = true; });
-      note.textContent = 'Sending your reply…';
+      note.textContent = 'Sending your RSVP…';
       fetch(API + 'luma-rsvp', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
@@ -95,7 +95,7 @@
         }[data.status] || '';
       }).catch(function () {
         draw();
-        note.textContent = 'We could not record your reply. Try again, or tell your EPL partner.';
+        note.textContent = 'We could not record your RSVP. Try again, or tell your EPL partner.';
       });
     }
 
@@ -106,14 +106,14 @@
       var canAccept = event.registration_open && (status === 'none' || status === 'invited' || status === 'declined');
       var canDecline = status === 'invited' || status === 'approved' || status === 'pending_approval' || status === 'waitlist';
       if (canAccept) {
-        var accept = el('button', 'btn btn--coral', status === 'invited' ? 'Accept' : 'Request a seat');
+        var accept = el('button', 'btn btn--coral', status === 'invited' ? 'RSVP Yes' : 'RSVP');
         accept.type = 'button';
         accept.setAttribute('aria-label', accept.textContent + ': ' + event.name);
         accept.addEventListener('click', function () { reply('accept', accept); });
         actions.appendChild(accept);
       }
       if (canDecline) {
-        var decline = el('button', 'btn btn--outline', status === 'invited' ? 'Decline' : 'Cancel my seat');
+        var decline = el('button', 'btn btn--outline', status === 'invited' ? 'RSVP No' : 'Cancel my RSVP');
         decline.type = 'button';
         decline.setAttribute('aria-label', decline.textContent + ': ' + event.name);
         decline.addEventListener('click', function () { reply('decline', decline); });

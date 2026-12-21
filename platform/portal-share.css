@@ -1,0 +1,17 @@
+/* Share with a friend: the link opens the same page with details blurred. */
+.share { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.share__row { display: flex; gap: 10px; width: 100%; }
+.share__link { flex: 1 1 0; min-width: 0; height: 48px; font-size: 14px; }
+.share__row .btn { height: 48px; padding: 0 20px; flex: none; }
+.ev-table--locked { position: relative; overflow: hidden; }
+.ev-table--locked .ev-table__legend { filter: blur(7px); opacity: .7; user-select: none; }
+.ev-table__lock { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 24px; text-align: center; }
+.ev-table__lock .h4 { color: var(--navy); }
+.ev-table__lock .btn { margin-top: 8px; }
+/* shared view */
+.is-shared .share, .is-shared .nav__menu, .is-shared .nav__account { display: none; }
+.is-shared .share-blur { filter: blur(9px); opacity: .75; user-select: none; pointer-events: none; }
+.share-banner { background: var(--blush); color: var(--navy); }
+.share-banner__inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 18px; padding-bottom: 18px; flex-wrap: wrap; }
+.share-banner .lead { color: var(--navy); }
+.is-shared .ev-hero .chip { display: none; }

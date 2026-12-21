@@ -11,8 +11,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="portal.css">
   <link rel="stylesheet" href="portal-events.css">
+  <link rel="stylesheet" href="portal-share.css">
 </head>
-<body class="page">
+<body class="page" data-share-private=".ev-section, .ev-panel--invite, .ev-panel:not(.share):not(.ev-panel--invite)" data-share-keep="#about-title" data-share-kind="event">
 
   <!-- APP NAV -->
   <header class="nav">
@@ -47,6 +48,7 @@
           <span class="chip chip--coral"><img src="assets/dot-white.svg" alt="" width="6" height="6">You are invited</span>
           <h1 class="ev-display">Circle Dinner, Miami</h1>
           <p class="lead ev-pre">Thursday 21 January 2027, 7:00 PM  ·  Miami, FL</p>
+          <p class="mono mono--peach">Theme  ·  After the midterms: what changes for investors</p>
         </div>
       </div>
     </section>
@@ -72,17 +74,20 @@
         <section class="ev-section" aria-labelledby="table-title">
           <div class="ev-section__heading">
             <h2 class="h3" id="table-title">At the table</h2>
-            <p class="lead">Every guest is selected by EPL. Guests appear here only if they choose to be visible.</p>
+            <p class="lead">Every guest is selected by EPL. The guest list opens when you RSVP Yes.</p>
           </div>
-          <div class="ev-table">
-            <ul class="ev-table__legend">
-              <li><img src="assets/dot-14-navy.svg" alt="" width="14" height="14"><span class="lead">Family office CIO</span></li>
-              <li><img src="assets/dot-14-navy.svg" alt="" width="14" height="14"><span class="lead">Corporate VC partner</span></li>
-              <li><img src="assets/dot-14-navy.svg" alt="" width="14" height="14"><span class="lead">Family office principal</span></li>
-              <li><img src="assets/dot-14-navy.svg" alt="" width="14" height="14"><span class="lead">Fund of funds partner</span></li>
-              <li><img src="assets/dot-14-peach.svg" alt="" width="14" height="14"><span class="lead">Other selected guests are not visible</span></li>
-              <li><img src="assets/dot-14-coral.svg" alt="" width="14" height="14"><span class="lead">Your seat, held until you reply</span></li>
+          <div class="ev-table ev-table--locked">
+            <ul class="ev-table__legend" aria-hidden="true">
+              <li><img src="assets/dot-14-navy.svg" alt="" width="14" height="14"><span class="lead">Guest name, role and firm</span></li>
+              <li><img src="assets/dot-14-navy.svg" alt="" width="14" height="14"><span class="lead">Guest name, role and firm</span></li>
+              <li><img src="assets/dot-14-navy.svg" alt="" width="14" height="14"><span class="lead">Guest name, role and firm</span></li>
+              <li><img src="assets/dot-14-navy.svg" alt="" width="14" height="14"><span class="lead">Guest name, role and firm</span></li>
             </ul>
+            <div class="ev-table__lock">
+              <p class="h4">RSVP Yes to see who is coming.</p>
+              <p class="text">Only confirmed guests see the list, and they see you too.</p>
+              <a class="btn btn--coral" href="#reply">RSVP</a>
+            </div>
           </div>
         </section>
       </div>
@@ -92,6 +97,7 @@
           <h2 class="card-title" id="invite-title">Your invitation</h2>
           <dl class="ev-details">
             <div class="ev-details__row"><dt class="text">Date</dt><dd class="lead">Thu 21 Jan 2027, 7:00 PM</dd></div>
+            <div class="ev-details__row"><dt class="text">Theme</dt><dd class="lead">After the midterms: what changes for investors</dd></div>
             <div class="ev-details__row"><dt class="text">Location</dt><dd class="lead">Miami, FL</dd></div>
             <div class="ev-details__row"><dt class="text">Host</dt><dd class="lead">Jerome Davant</dd></div>
             <div class="ev-details__row"><dt class="text">Guests</dt><dd class="lead">Selected investors</dd></div>
@@ -99,18 +105,18 @@
           <p class="text">The venue is shared once your seat is confirmed.</p>
           <div class="ev-reply" data-reply>
             <div class="ev-reply__actions" data-reply-actions>
-              <a class="btn btn--coral" href="seat-confirmed.html" data-reply-accept>Accept</a>
-              <button class="btn btn--outline-light" type="button" data-reply-decline>Decline</button>
+              <a class="btn btn--coral" href="seat-confirmed.html" data-reply-accept>RSVP Yes</a>
+              <button class="btn btn--outline-light" type="button" data-reply-decline>RSVP No</button>
             </div>
             <div class="ev-reply" data-reply-declined role="status" tabindex="-1" hidden>
               <span class="chip chip--white"><img src="assets/dot-navy.svg" alt="" width="6" height="6">Declined</span>
               <p class="text">You have declined this invitation. Your seat has been released.</p>
-              <button class="ev-link" type="button" data-reply-change>Change my reply</button>
+              <button class="ev-link" type="button" data-reply-change>Change my RSVP</button>
             </div>
           </div>
           <hr class="ev-panel__divider">
           <div class="ev-visibility">
-            <p class="text" id="visibility-label">Visible to other confirmed guests</p>
+            <p class="text" id="visibility-label">Show me on the guest list for confirmed guests</p>
             <button class="ev-toggle" type="button" role="switch" aria-checked="true" aria-labelledby="visibility-label" data-visibility-toggle><img src="assets/toggle-on.svg" alt="" width="52" height="30"></button>
           </div>
         </section>
@@ -122,6 +128,13 @@
             <a class="btn btn--navy" href="brief.html">Read the company brief</a>
             <a class="btn btn--outline" href="requests.html">Request an introduction</a>
           </div>
+        </section>
+        <section class="ev-panel share" aria-labelledby="share-title">
+          <h2 class="card-title" id="share-title">Share with a friend</h2>
+          <p class="text">Your friend sees the event name, date and theme. The venue, agenda and guest list stay blurred until EPL invites them.</p>
+          <div class="share__row"><input class="input share__link" type="text" readonly aria-label="Share link" data-share-link><button class="btn btn--navy" type="button" data-share-copy>Copy link</button></div>
+          <p class="text" role="status" data-share-status hidden>Link copied.</p>
+          <a class="link-coral" href="invitation.html?share=1" target="_blank" rel="noopener">See what your friend sees</a>
         </section>
       </aside>
 
@@ -139,5 +152,6 @@
 
   <script src="portal.js"></script>
   <script src="portal-events.js"></script>
+  <script src="portal-share.js"></script>
 </body>
 </html>

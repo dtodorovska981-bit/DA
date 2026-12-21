@@ -69,9 +69,10 @@
         </div>
         <div class="ev-featured__text">
           <h2 class="ev-display" id="featured-title">Circle Dinner, Miami</h2>
+          <p class="mono mono--peach">Theme  ·  After the midterms: what changes for investors</p>
           <p class="lead">A private dinner for selected investors with the founder of a US cybersecurity company raising its Series A.</p>
           <div class="actions">
-            <a class="btn btn--coral" href="invitation.html#reply">Reply to invitation</a>
+            <a class="btn btn--coral" href="invitation.html#reply">RSVP</a>
             <a class="btn btn--outline-light" href="invitation.html" aria-label="View event: Circle Dinner, Miami">View event</a>
           </div>
         </div>
@@ -81,7 +82,7 @@
       <section class="ev-block" aria-labelledby="calendar-title" data-luma-sample>
         <div>
           <h2 class="heading" id="calendar-title">Calendar</h2>
-          <p class="lead" style="margin-top:12px">Pick a date marked in coral to see the event and sign up.</p>
+          <p class="lead" style="margin-top:12px">Pick a date marked in coral to see the event and RSVP.</p>
         </div>
         <div class="cal">
           <div class="cal__month" data-cal-month="2027-01"></div>
@@ -91,7 +92,7 @@
             <h3 class="card-title" style="color:#fff" data-cal-title></h3>
             <p class="lead" style="color:rgba(255,255,255,.82)" data-cal-details></p>
             <div class="actions" style="margin-top:8px">
-              <button class="btn btn--coral" type="button" data-cal-signup>Sign up</button>
+              <button class="btn btn--coral" type="button" data-cal-signup>RSVP</button>
               <a class="btn btn--outline-light" href="invitation.html" data-cal-view>View event</a>
             </div>
             <p class="text" style="color:rgba(255,255,255,.7)" data-cal-note></p>
@@ -212,9 +213,9 @@
   <script>
     (function () {
       var EVENTS = {
-        "2027-01-21": { date: "Thu 21 Jan 2027", title: "Circle Dinner, Miami", details: "Private dinner for selected investors. Miami, FL, 7:00 PM.", note: "You are invited. Signing up holds your seat.", href: "invitation.html" },
-        "2027-02-09": { date: "Tue 9 Feb 2027", title: "Investor Breakfast, Miami", details: "Breakfast briefing in Miami, FL.", note: "Open to all members. Signing up sends your name to the EPL team.", href: "events.html" },
-        "2027-02-24": { date: "Wed 24 Feb 2027", title: "LP Briefing: xpansionIQ", details: "Online briefing, 45 minutes.", note: "Open to all members. You get the link by email after you sign up.", href: "events.html" }
+        "2027-01-21": { date: "Thu 21 Jan 2027", title: "Circle Dinner, Miami", details: "Theme: After the midterms: what changes for investors. Private dinner for selected investors. Miami, FL, 7:00 PM.", note: "You are invited. Your RSVP holds your seat.", href: "invitation.html" },
+        "2027-02-09": { date: "Tue 9 Feb 2027", title: "Investor Breakfast, Miami", details: "Breakfast briefing in Miami, FL.", note: "Open to all members. Your RSVP goes to the EPL team.", href: "events.html" },
+        "2027-02-24": { date: "Wed 24 Feb 2027", title: "LP Briefing: xpansionIQ", details: "Online briefing, 45 minutes.", note: "Open to all members. You get the link by email after you RSVP.", href: "events.html" }
       };
       var NAMES = ["January","February","March","April","May","June","July","August","September","October","November","December"];
       var signed = {}; var current = "2027-01-21";
@@ -223,7 +224,7 @@
         var e = EVENTS[current];
         q("[data-cal-date]").textContent = e.date; q("[data-cal-title]").textContent = e.title; q("[data-cal-details]").textContent = e.details;
         q("[data-cal-view]").setAttribute("href", e.href);
-        var b = q("[data-cal-signup]"); b.textContent = signed[current] ? "You are signed up" : "Sign up"; b.disabled = !!signed[current];
+        var b = q("[data-cal-signup]"); b.textContent = signed[current] ? "RSVP sent" : "RSVP"; b.disabled = !!signed[current];
         q("[data-cal-note]").textContent = signed[current] ? "Preview only: nothing is sent. In the live portal EPL confirms your seat by email." : e.note;
         document.querySelectorAll(".cal__btn").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.date === current ? "true" : "false"); });
       }
