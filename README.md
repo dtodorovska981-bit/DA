@@ -84,3 +84,9 @@ A Cloudflare Worker that serves `platform/` under `/platform` with real sign-in.
 - Sign-in emails go through Resend when the secret `RESEND_API_KEY` is set (`MAIL_FROM` in `wrangler.jsonc` is the sender). This call has not been tested against the real service.
 - Local test: `cd portal-worker && npm install`, put `DEV_SHOW_LINK=1` in `.dev.vars`, add a person with `npx wrangler kv key put --local --binding PORTAL "person:you@example.com" '{"name":"You","level":"internal","active":true}'`, then `npm run dev`. The sign-in page then shows the link instead of emailing it. Never set `DEV_SHOW_LINK` on the live Worker.
 - Deploy: create the namespace (`npx wrangler kv namespace create PORTAL`), put its id in `wrangler.jsonc`, `npm run deploy`, then add the route `eplgroup.co/platform*` to the Worker.
+
+### Live content from Notion (`portal-api/`)
+
+`portal-api/worker.js` is a second Cloudflare Worker, routed at `app.eplgroup.co/api/*` behind the same Cloudflare Access login. It checks the Access token, looks the person up in the Notion People database to get their level, and returns only published entries whose Audience includes that level. `platform/portal-data.js` shows that data on the opportunities, brief, events, updates and members pages; when `/api/data` does not answer, the sample content stays.
+
+The Notion key is the Worker secret `NOTION_TOKEN`; database IDs and the Access team domain and AUD tag are plain variables (listed at the top of `worker.js`). Tested against a mock Notion and mock Access tokens only.

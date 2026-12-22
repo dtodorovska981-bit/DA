@@ -1,0 +1,6 @@
+{
+  // Only needed to test locally. On Cloudflare the code in worker.js is pasted into the dashboard editor.
+  "name": "epl-portal-api",
+  "main": "worker.js",
+  "compatibility_date": "2026-06-01"
+}
