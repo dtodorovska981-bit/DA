@@ -3,6 +3,8 @@
 (function () {
   'use strict';
 
+function start(ACCESS) {
+
   /* Who may enter the portal, and at which access level. Add addresses here, in lower case.
        internal  the EPL team: sees everything, plus the Team page and "View as"
        bizdev    a capital raiser in the EPL network: opportunities, events and their own links
@@ -22,7 +24,7 @@
   }
 
   /* Each returns undefined when storage is unavailable; then nothing is gated. */
-  function read() { if (SERVER) return SESSION ? SESSION.email : null; try { return sessionStorage.getItem(KEY); } catch (e) { return undefined; } }
+  function read() { if (ACCESS) return ACCESS.email; if (SERVER) return SESSION ? SESSION.email : null; try { return sessionStorage.getItem(KEY); } catch (e) { return undefined; } }
   function write(v) { try { sessionStorage.setItem(KEY, v); } catch (e) { /* storage unavailable */ } }
   function readProfile() {
     if (SERVER) return SESSION ? SESSION.profile || null : null;
@@ -45,6 +47,7 @@
   if (!form && !sharedView && !welcome && profile === null) { location.replace('welcome.html'); return; }
 
   /* ---------- sign in ---------- */
+  if (form && ACCESS) { location.replace(profile ? 'overview.html' : 'welcome.html'); return; }
   if (form) {
     var email = byId('email');
     var error = byId('email-error');
@@ -150,7 +153,7 @@
   }
 
   /* ---------- portal pages: access level ---------- */
-  var own = SERVER ? (SESSION && SESSION.level) || 'investor' : (signedIn && LEVELS[signedIn]) || 'investor';
+  var own = ACCESS ? ACCESS.level : SERVER ? (SESSION && SESSION.level) || 'investor' : (signedIn && LEVELS[signedIn]) || 'investor';
   var level = own;
   if (own === 'internal') { try { level = sessionStorage.getItem(VIEW) || 'internal'; } catch (e) { /* keep internal */ } }
   var allows = function (el) { return (' ' + el.getAttribute('data-levels') + ' ').indexOf(' ' + level + ' ') !== -1; };
@@ -226,4 +229,25 @@
       });
     }
   }
+}
+
+  /* Behind Cloudflare Access the login already happened. Ask Cloudflare who is signed in, and find
+     the level by checking which level-only pages this person may open. Asked once per browser tab. */
+  var CACHE = 'epl-access';
+  var cached;
+  try { cached = sessionStorage.getItem(CACHE); } catch (e) { start(null); return; }
+  if (cached) { start(cached === 'none' ? null : JSON.parse(cached)); return; }
+  var may = function (page) {
+    return fetch(page, { method: 'HEAD', credentials: 'same-origin' }).then(function (r) { return r.ok; }, function () { return false; });
+  };
+  fetch('/cdn-cgi/access/get-identity', { credentials: 'same-origin' })
+    .then(function (r) { if (!r.ok) throw new Error('no access'); return r.json(); })
+    .then(function (id) {
+      if (!id || !id.email) throw new Error('no identity');
+      return Promise.all([may('team.html'), may('referrals.html')]).then(function (ok) {
+        return { email: String(id.email).toLowerCase(), level: ok[0] ? 'internal' : ok[1] ? 'bizdev' : 'investor' };
+      });
+    })
+    .then(function (identity) { try { sessionStorage.setItem(CACHE, JSON.stringify(identity)); } catch (e) { /* not cached */ } start(identity); },
+      function () { try { sessionStorage.setItem(CACHE, 'none'); } catch (e) { /* not cached */ } start(null); });
 })();
