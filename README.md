@@ -38,6 +38,8 @@ All data is sample data from the design. Forms, replies, comments and requests
 work in the page only; nothing is sent or stored on a server.
 
 ## Events from Luma (optional)
+
+**Current setup:** the Events page shows Luma's own embed, which works on Luma's free plan with no API key. Put the calendar ID in `platform/portal-config.js` (`lumaCalendar`); while it is empty the sample events stay. The API-based functions described below (`netlify/`) are no longer called by the page.
 `platform/events.html` can show EPL's real events and record replies in Luma.
 It needs a host that runs the two server functions in `netlify/functions/`
 (the Luma API key must never be in the pages themselves).
