@@ -7,7 +7,7 @@
        internal  the EPL team: sees everything, plus the Team page and "View as"
        bizdev    a capital raiser in the EPL network: opportunities, events and their own links
        investor  an invited investor (LP): the portal as designed */
-  var LEVELS = { 'dragana@dnaproplans.com': 'internal' };
+  var LEVELS = { 'dragana@dnaproplans.com': 'internal', 'dragana@eplgroup.co': 'internal' };
   var INVITED = Object.keys(LEVELS);
   var VIEW = 'epl-portal-view-as';    /* the level an internal user is previewing */
   var KEY = 'epl-portal-access';      /* signed-in email, for this browser tab */
