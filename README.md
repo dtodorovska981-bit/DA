@@ -73,3 +73,12 @@ example emailed magic links) before using this with real investors.
 - `investor`: an invited investor. The portal as designed.
 
 Pages and blocks are limited with a `data-levels` attribute. Like the sign-in check, this runs in the browser only and is not security; the tables on the two new pages are sample data.
+
+### Live sign-in (`portal-worker/`)
+
+A Cloudflare Worker that serves `platform/` under `/platform` with real sign-in. Pages are only sent to signed-in people, level-limited pages only to the right level, and shared links have their private parts removed on the server.
+
+- People live in the KV namespace bound as `PORTAL`, one key per person: `person:<email>` with `{"name": "...", "level": "internal|bizdev|investor", "active": true}`. Adding a key invites someone; deleting it or setting `active` to `false` ends their access at once.
+- Sign-in emails go through Resend when the secret `RESEND_API_KEY` is set (`MAIL_FROM` in `wrangler.jsonc` is the sender). This call has not been tested against the real service.
+- Local test: `cd portal-worker && npm install`, put `DEV_SHOW_LINK=1` in `.dev.vars`, add a person with `npx wrangler kv key put --local --binding PORTAL "person:you@example.com" '{"name":"You","level":"internal","active":true}'`, then `npm run dev`. The sign-in page then shows the link instead of emailing it. Never set `DEV_SHOW_LINK` on the live Worker.
+- Deploy: create the namespace (`npx wrangler kv namespace create PORTAL`), put its id in `wrangler.jsonc`, `npm run deploy`, then add the route `eplgroup.co/platform*` to the Worker.

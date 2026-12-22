@@ -13,10 +13,19 @@
   var KEY = 'epl-portal-access';      /* signed-in email, for this browser tab */
   var PROFILE = 'epl-portal-profile'; /* answers from the welcome form, kept in this browser */
 
+  /* On the live site the server checks sign-in and passes the session in; the lists above are then unused. */
+  var SERVER = window.EPL_SERVER === true;
+  var SESSION = window.EPL_SESSION || null;
+  function post(path, data) {
+    return fetch('api/' + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || 'Something went wrong. Try again.'); return j; }); });
+  }
+
   /* Each returns undefined when storage is unavailable; then nothing is gated. */
-  function read() { try { return sessionStorage.getItem(KEY); } catch (e) { return undefined; } }
+  function read() { if (SERVER) return SESSION ? SESSION.email : null; try { return sessionStorage.getItem(KEY); } catch (e) { return undefined; } }
   function write(v) { try { sessionStorage.setItem(KEY, v); } catch (e) { /* storage unavailable */ } }
   function readProfile() {
+    if (SERVER) return SESSION ? SESSION.profile || null : null;
     try { var raw = localStorage.getItem(PROFILE); return raw ? JSON.parse(raw) : null; } catch (e) { return undefined; }
   }
   function writeProfile(p) { try { localStorage.setItem(PROFILE, JSON.stringify(p)); } catch (e) { /* storage unavailable */ } }
@@ -51,11 +60,25 @@
       e.preventDefault();
       var value = email.value.trim().toLowerCase();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) { fail('Enter a valid email address.'); return; }
+      if (SERVER) {
+        var button = form.querySelector('button[type="submit"], .btn-pill');
+        if (button) button.disabled = true;
+        post('signin', { email: value }).then(function (res) {
+          var sent = byId('signin-sent') || document.createElement('p');
+          sent.id = 'signin-sent'; sent.className = 'lead'; sent.setAttribute('role', 'status');
+          sent.textContent = 'If ' + value + ' is on the invitation list, a sign-in link is on its way. It works once and expires in 15 minutes.';
+          if (res.dev_link) { var a = document.createElement('a'); a.href = res.dev_link; a.id = 'dev-link'; a.textContent = ' Open the test link'; sent.appendChild(a); }
+          form.parentNode.insertBefore(sent, form.nextSibling);
+          if (button) button.disabled = false;
+        }, function (err) { if (button) button.disabled = false; fail(err.message); });
+        return;
+      }
       if (INVITED.indexOf(value) === -1) { fail('This address is not on the invitation list. Speak with your EPL partner.'); return; }
       write(value);
       var known = readProfile();
       location.href = known && known.email === value ? 'overview.html' : 'welcome.html';
     });
+    if (/[?&]expired=1/.test(location.search)) fail('That sign-in link has expired or was already used. Ask for a new one.');
     email.addEventListener('input', function () {
       email.removeAttribute('aria-invalid');
       error.hidden = true;
@@ -113,21 +136,21 @@
         if (bad && !first) first = wform.querySelector('[name="' + g[0] + '"]');
       });
       if (first) { first.focus(); return; }
-      writeProfile({
+      var save = SERVER ? function (data) { return post('profile', data); } : function (data) { writeProfile(data); return Promise.resolve(); };
+      save({
         email: signedIn || '',
         name: byId('w-name').value.trim(), firm: byId('w-firm').value.trim(),
         role: byId('w-role').value.trim(), city: byId('w-city').value.trim(),
         phone: byId('w-phone').value.trim(), type: checked('type')[0],
         stages: checked('stages'), sectors: checked('sectors'),
         smallest: byId('w-smallest').value.trim(), largest: byId('w-largest').value.trim()
-      });
-      location.href = 'overview.html';
+      }).then(function () { location.href = 'overview.html'; }, function (err) { setError('w-name', err.message); });
     });
     return;
   }
 
   /* ---------- portal pages: access level ---------- */
-  var own = (signedIn && LEVELS[signedIn]) || 'investor';
+  var own = SERVER ? (SESSION && SESSION.level) || 'investor' : (signedIn && LEVELS[signedIn]) || 'investor';
   var level = own;
   if (own === 'internal') { try { level = sessionStorage.getItem(VIEW) || 'internal'; } catch (e) { /* keep internal */ } }
   var allows = function (el) { return (' ' + el.getAttribute('data-levels') + ' ').indexOf(' ' + level + ' ') !== -1; };

@@ -1,0 +1,10 @@
+{
+  "name": "epl-portal-worker",
+  "private": true,
+  "scripts": {
+    "build": "rm -rf public && mkdir -p public && cp -r ../platform public/platform",
+    "dev": "npm run build && wrangler dev",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "devDependencies": { "wrangler": "^4" }
+}
