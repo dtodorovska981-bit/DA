@@ -45,6 +45,11 @@ function start(ACCESS) {
     input.addEventListener('blur', function () { if (input.value.trim()) input.value = amount(input.value); });
   });
 
+  /* Footer disclosure, from portal-config.js. */
+  var disclosure = window.EPL_CONFIG && String(window.EPL_CONFIG.disclosure || '').trim();
+  var footer = document.querySelector('.footer__inner');
+  if (disclosure && footer) { var dp = document.createElement('p'); dp.className = 'footer__disclosure'; dp.textContent = disclosure; footer.appendChild(dp); }
+
   var form = byId('signin-form');
   var welcome = document.body.hasAttribute('data-onboarding');
   var signedIn = read();
@@ -157,7 +162,14 @@ function start(ACCESS) {
         if (!first) first = byId('w-linkedin');
       }
       if (first) { first.focus(); return; }
-      var save = SERVER ? function (data) { return post('profile', data); } : function (data) { writeProfile(data); return Promise.resolve(); };
+      var save = SERVER ? function (data) { return post('profile', data); } : function (data) {
+        writeProfile(data);
+        if (!ACCESS) return Promise.resolve();
+        /* Behind the live login the answers also go to EPL. If that fails now, the next page tries again. */
+        try { localStorage.setItem('epl-profile-unsent', '1'); } catch (e) { /* not stored */ }
+        return fetch('/api/profile', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+          .then(function (r) { if (r.ok) localStorage.removeItem('epl-profile-unsent'); }).catch(function () { /* retried later */ });
+      };
       save({
         email: signedIn || '',
         name: byId('w-name').value.trim(), firm: byId('w-firm').value.trim(),

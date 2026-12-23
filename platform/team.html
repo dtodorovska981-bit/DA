@@ -52,7 +52,7 @@
         </ul>
       </section>
 
-      <section class="stack" aria-labelledby="req-title">
+      <section class="stack" aria-labelledby="req-title" data-sample>
         <h2 class="h3" id="req-title">Access requests</h2>
         <p class="text">Sample data. People who opened a shared link and asked for access.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-labelledby="req-title">
@@ -69,11 +69,12 @@
 
       <section class="stack" aria-labelledby="people-title">
         <h2 class="h3" id="people-title">People</h2>
-        <p class="text">Sample data, apart from your own row.</p>
+        <p class="text" data-sample>Sample data, apart from your own row.</p>
+        <p class="text" data-live-only hidden>From the People database in Notion. Change a level or a status there.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-labelledby="people-title">
           <table class="table">
-            <thead><tr><th scope="col">Name</th><th scope="col">Level</th><th scope="col">Brought in by</th><th scope="col">Last sign in</th></tr></thead>
-            <tbody>
+            <thead data-people-head><tr><th scope="col">Name</th><th scope="col">Level</th><th scope="col">Brought in by</th><th scope="col">Last sign in</th></tr></thead>
+            <tbody data-people>
               <tr><td id="team-me">You</td><td><span class="chip chip--navy"><img src="assets/dot-white.svg" alt="" width="6" height="6">EPL team</span></td><td>EPL</td><td>Today</td></tr>
               <tr><td>Jerome Davant</td><td><span class="chip chip--navy"><img src="assets/dot-white.svg" alt="" width="6" height="6">EPL team</span></td><td>EPL</td><td>20 Dec 2026</td></tr>
               <tr><td>Lucas Meyer</td><td><span class="chip chip--blush"><img src="assets/dot-coral.svg" alt="" width="6" height="6">Business developer</span></td><td>Jerome Davant</td><td>19 Dec 2026</td></tr>
@@ -94,6 +95,7 @@
     </div>
   </footer>
 
+  <script src="portal-config.js"></script>
   <script src="portal.js"></script>
   <script>
     (function () {
@@ -108,5 +110,6 @@
       if (name && me && name.firstChild) me.textContent = name.firstChild.nodeValue.trim() + ' (you)';
     })();
   </script>
+  <script src="portal-data.js"></script>
 </body>
 </html>

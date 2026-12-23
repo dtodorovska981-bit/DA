@@ -299,6 +299,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--coral); outline
 @media (min-width: 901px) { .nav { position: sticky; top: 0; z-index: 30; } }
 @media (max-width: 900px) { .band__glow { opacity: .45; } }
 
+/* Live content from Notion: sample blocks are hidden. */
+.is-live [data-sample] { display: none !important; }
+.footer__inner { flex-wrap: wrap; }
+.footer__disclosure { flex-basis: 100%; max-width: 900px; font-size: 13px; line-height: 1.6; }
+
 /* ---------- access levels ---------- */
 .viewas { background: var(--deep); color: var(--white); }
 .viewas__inner { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }

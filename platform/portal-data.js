@@ -3,8 +3,17 @@
 (function () {
   'use strict';
   var page = location.pathname.split('/').pop().replace(/\.html$/, '') || 'index';
-  if (['opportunities', 'brief', 'events', 'updates', 'members'].indexOf(page) === -1) return;
   if (/[?&]share=1(&|$)/.test(location.search)) return;
+  /* Pages that only hold sample content go back to their list once the portal is live. */
+  var SAMPLE_ONLY = { invitation: 'events.html', 'seat-confirmed': 'events.html', recap: 'events.html', member: 'members.html' };
+  var LIVE = 'epl-live';
+  var wasLive = false; try { wasLive = sessionStorage.getItem(LIVE) === '1'; } catch (e) { /* not stored */ }
+  if (wasLive) {
+    if (SAMPLE_ONLY[page]) { location.replace(SAMPLE_ONLY[page]); return; }
+    document.documentElement.classList.add('is-live');
+  }
+  var today = new Date().toISOString().slice(0, 10);
+  function upcoming(list) { return list.filter(function (e) { return !e.date || String(e.date).slice(0, 10) >= today; }); }
 
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
   function chip(text, cls, dot) {
@@ -111,7 +120,21 @@
   }
 
   /* ---------- events ---------- */
-  function events(items) {
+  function events(all) {
+    /* Events that have taken place move to the past list. */
+    var past = document.querySelector('[data-past]');
+    var done = all.filter(function (e) { return e.date && String(e.date).slice(0, 10) < today; }).reverse();
+    if (past) {
+      past.hidden = !done.length;
+      var ul = past.querySelector('ul'); ul.textContent = '';
+      done.forEach(function (e) {
+        var li = el('li'); var row = el('div', 'ev-past__row');
+        row.appendChild(el('span', 'lead ev-past__date', day(e.date)));
+        var t = el('span', 'ev-past__text'); t.appendChild(el('span', 'card-title', e.name)); t.appendChild(el('span', 'lead', [e.city, e.format].filter(Boolean).join(' · ')));
+        row.appendChild(t); li.appendChild(row); ul.appendChild(li);
+      });
+    }
+    var items = upcoming(all);
     var list = document.querySelector('[data-luma-list]');
     if (!list) return; /* the Luma calendar embed is in use */
     Array.prototype.forEach.call(document.querySelectorAll('[data-luma-sample]'), function (n) { n.hidden = true; });
@@ -175,15 +198,81 @@
     var empty = document.querySelector('[data-member-empty]'); if (empty) empty.hidden = items.length > 0;
   }
 
+  /* ---------- overview ---------- */
+  function overview(d) {
+    function story(href, title, lead) {
+      var s = document.querySelector('.story[href="' + href + '"]'); if (!s) return;
+      s.querySelector('.h3').textContent = title; if (lead) s.querySelector('.lead').textContent = lead;
+    }
+    var n = d.opportunities.length;
+    story('opportunities.html', n === 0 ? 'No opportunities are open right now.' : n === 1 ? 'One opportunity is open to you.' : n + ' opportunities are open to you.',
+      'Open a one-pager to see the terms and ask for the materials.');
+    var next = upcoming(d.events)[0];
+    story('events.html', next ? 'Next: ' + next.name + '.' : 'No events are scheduled yet.',
+      next ? [day(next.date, true), next.city].filter(Boolean).join(' · ') : 'Dinners, breakfasts and briefings appear here when they open.');
+    var last = d.updates[0];
+    story('updates.html', last ? last.name : 'News from EPL.', last ? 'Posted ' + day(last.date) + '. Read the latest from the EPL team.' : 'Updates from the EPL team appear here.');
+  }
+
+  /* ---------- "Coming up" on the updates page ---------- */
+  function comingUp(all) {
+    var ul = document.querySelector('[data-coming-up]'); if (!ul) return;
+    ul.textContent = '';
+    var items = upcoming(all).slice(0, 3);
+    items.forEach(function (e) {
+      var li = el('li', 'panel__event'); var t = el('time', 'text', day(e.date)); t.setAttribute('datetime', String(e.date).slice(0, 10));
+      var a = el('a', 'h4', e.name); a.href = 'events.html'; li.appendChild(t); li.appendChild(a); ul.appendChild(li);
+    });
+    if (!items.length) ul.appendChild(el('li', 'text', 'No events are scheduled yet.'));
+  }
+
+  /* ---------- team page: the People database ---------- */
+  function team(people) {
+    var body = document.querySelector('[data-people]'), head = document.querySelector('[data-people-head]'); if (!body) return;
+    head.textContent = ''; var hr = el('tr');
+    ['Name', 'Email', 'Level', 'Status', 'Welcome form'].forEach(function (h) { var th = el('th', '', h); th.scope = 'col'; hr.appendChild(th); });
+    head.appendChild(hr); body.textContent = '';
+    people.forEach(function (p) {
+      var tr = el('tr');
+      [p.name || '(no name)', p.email, p.level || 'Not set', p.status || 'Not set', p.onboarded === true ? 'Received' : 'Not yet'].forEach(function (v) { tr.appendChild(el('td', '', v)); });
+      body.appendChild(tr);
+    });
+  }
+
+  function live(d) {
+    try { sessionStorage.setItem(LIVE, '1'); } catch (e) { /* not stored */ }
+    if (SAMPLE_ONLY[page]) { location.replace(SAMPLE_ONLY[page]); return; }
+    document.documentElement.classList.add('is-live');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-live-only]'), function (n) { n.hidden = false; });
+    /* Welcome answers that did not reach EPL earlier are sent again. */
+    try {
+      var saved = localStorage.getItem('epl-portal-profile');
+      if (saved && (localStorage.getItem('epl-profile-unsent') === '1' || !d.me.onboarded && !sessionStorage.getItem('epl-profile-tried'))) {
+        sessionStorage.setItem('epl-profile-tried', '1');
+        fetch('/api/profile', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: saved })
+          .then(function (r) { if (r.ok) localStorage.removeItem('epl-profile-unsent'); }).catch(function () { /* next page tries again */ });
+      }
+    } catch (e) { /* storage unavailable */ }
+    if (page === 'overview') overview(d);
+    if (page === 'updates') comingUp(d.events);
+    if (page === 'team') team(d.team || []);
+  }
+
   fetch('/api/data', { credentials: 'same-origin', headers: { accept: 'application/json' } })
     .then(function (r) { if (!r.ok || !/json/.test(r.headers.get('content-type') || '')) throw new Error('no live data'); return r.json(); })
     .then(function (d) {
       if (!d || !d.me) return;
+      d.opportunities = d.opportunities || []; d.events = d.events || []; d.updates = d.updates || [];
+      live(d);
       if (page === 'opportunities') opportunities(d.opportunities || []);
       if (page === 'brief') brief(d.opportunities || []);
       if (page === 'events') events(d.events || []);
       if (page === 'updates') updates(d.updates || []);
       if (page === 'members') members(d.members || []);
     })
-    .catch(function () { /* sample content stays */ });
+    .catch(function () {
+      /* No live data: the sample content stays, and comes back if it was hidden. */
+      try { sessionStorage.removeItem(LIVE); } catch (e) { /* not stored */ }
+      document.documentElement.classList.remove('is-live');
+    });
 })();

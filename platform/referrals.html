@@ -43,15 +43,15 @@
         <p class="lead" style="max-width:720px">Share an opportunity with your own investor base. Each link carries your name, so every investor who opens it is recorded under you.</p>
       </header>
 
-      <section class="stack" aria-labelledby="links-title">
+      <section class="stack" aria-labelledby="links-title" data-sample>
         <h2 class="h3" id="links-title">Your personal links</h2>
-        <p class="text">An investor who opens a link sees the name and the summary. The figures, terms and materials stay hidden until EPL approves access.</p>
-        <div class="reflink">
+        <p class="text" data-sample>An investor who opens a link sees the name and the summary. The figures, terms and materials stay hidden until EPL approves access.</p>
+        <div class="reflink" data-sample>
           <p class="h4">xpansionIQ Evergreen Fund</p>
           <div class="reflink__row"><input class="input" type="text" readonly aria-label="Your link for xpansionIQ Evergreen Fund" data-ref-link="brief.html"><button class="btn btn--navy" type="button" data-copy>Copy link</button></div>
           <a class="link-coral" href="brief.html">Open the one-pager</a>
         </div>
-        <div class="reflink">
+        <div class="reflink" data-sample>
           <p class="h4">Circle Dinner, Miami</p>
           <div class="reflink__row"><input class="input" type="text" readonly aria-label="Your link for Circle Dinner, Miami" data-ref-link="invitation.html"><button class="btn btn--navy" type="button" data-copy>Copy link</button></div>
           <a class="link-coral" href="invitation.html">Open the event</a>
@@ -59,7 +59,8 @@
         <p class="text" role="status" id="copy-status" hidden>Link copied.</p>
       </section>
 
-      <section class="stack" aria-labelledby="inv-title">
+      <p class="lead" data-live-only hidden>Personal links and the list of your investors are being set up. Until then, send introductions to your EPL partner.</p>
+      <section class="stack" aria-labelledby="inv-title" data-sample>
         <h2 class="h3" id="inv-title">Investors from your links</h2>
         <p class="text">Sample data. You see the investors you brought in, not the rest of the network.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-labelledby="inv-title">
@@ -84,6 +85,7 @@
     </div>
   </footer>
 
+  <script src="portal-config.js"></script>
   <script src="portal.js"></script>
   <script>
     (function () {
@@ -98,5 +100,6 @@
       });
     })();
   </script>
+  <script src="portal-data.js"></script>
 </body>
 </html>
