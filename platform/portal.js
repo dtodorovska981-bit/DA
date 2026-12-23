@@ -33,6 +33,18 @@ function start(ACCESS) {
   function writeProfile(p) { try { localStorage.setItem(PROFILE, JSON.stringify(p)); } catch (e) { /* storage unavailable */ } }
   function byId(id) { return document.getElementById(id); }
 
+  /* Amounts are shown as 250,000. Typing 250k or 1m works too. */
+  function amount(v) {
+    var m = /^\s*\$?\s*([\d.,]+)\s*([km])?/i.exec(String(v || ''));
+    if (!m) return String(v || '').trim();
+    var n = parseFloat(m[1].replace(/,/g, '')) * (m[2] ? (m[2].toLowerCase() === 'k' ? 1e3 : 1e6) : 1);
+    return isFinite(n) && n > 0 ? Math.round(n).toLocaleString('en-US') : String(v || '').trim();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-amount]'), function (input) {
+    if (input.value) input.value = input.defaultValue = amount(input.value);
+    input.addEventListener('blur', function () { if (input.value.trim()) input.value = amount(input.value); });
+  });
+
   var form = byId('signin-form');
   var welcome = document.body.hasAttribute('data-onboarding');
   var signedIn = read();
@@ -117,7 +129,8 @@ function start(ACCESS) {
     var checked = function (name) {
       return Array.prototype.map.call(wform.querySelectorAll('[name="' + name + '"]:checked'), function (i) { return i.value; });
     };
-    var REQUIRED = [['w-name', 'Enter your full name.'], ['w-firm', 'Enter your firm.'], ['w-role', 'Enter your role.'], ['w-city', 'Enter your city.']];
+    var REQUIRED = [['w-name', 'Enter your full name.'], ['w-firm', 'Enter your firm.'], ['w-role', 'Enter your role.'], ['w-city', 'Enter your city.'],
+      ['w-phone', 'Enter your mobile number.'], ['w-linkedin', 'Enter your LinkedIn profile link.'], ['w-smallest', 'Enter your smallest check, for example 250,000.']];
     var GROUPS = [['type', 'w-type', 'Choose how you invest.'], ['stages', 'w-stages', 'Choose at least one stage.'], ['sectors', 'w-sectors', 'Choose at least one sector.']];
 
     wform.addEventListener('input', function (e) {
@@ -138,15 +151,20 @@ function start(ACCESS) {
         setError(g[1], bad ? g[2] : '');
         if (bad && !first) first = wform.querySelector('[name="' + g[0] + '"]');
       });
+      var linkedin = byId('w-linkedin').value.trim();
+      if (linkedin && !/^(https?:\/\/)?([a-z]+\.)?linkedin\.com\/.+/i.test(linkedin)) {
+        setError('w-linkedin', 'Enter a LinkedIn link, for example https://www.linkedin.com/in/your-name.');
+        if (!first) first = byId('w-linkedin');
+      }
       if (first) { first.focus(); return; }
       var save = SERVER ? function (data) { return post('profile', data); } : function (data) { writeProfile(data); return Promise.resolve(); };
       save({
         email: signedIn || '',
         name: byId('w-name').value.trim(), firm: byId('w-firm').value.trim(),
         role: byId('w-role').value.trim(), city: byId('w-city').value.trim(),
-        phone: byId('w-phone').value.trim(), type: checked('type')[0],
+        phone: byId('w-phone').value.trim(), linkedin: byId('w-linkedin').value.trim(), type: checked('type')[0],
         stages: checked('stages'), sectors: checked('sectors'),
-        smallest: byId('w-smallest').value.trim(), largest: byId('w-largest').value.trim()
+        smallest: amount(byId('w-smallest').value), largest: amount(byId('w-largest').value)
       }).then(function () { location.href = 'overview.html'; }, function (err) { setError('w-name', err.message); });
     });
     return;
@@ -219,7 +237,7 @@ function start(ACCESS) {
     if (pform) {
       var fill = function (id, value) { var el = byId(id); if (el && value) { el.value = value; el.defaultValue = value; } };
       fill('full-name', profile.name); fill('firm', profile.firm); fill('role', profile.role); fill('city', profile.city);
-      fill('smallest-check', profile.smallest); fill('largest-check', profile.largest);
+      fill('smallest-check', amount(profile.smallest)); fill('largest-check', amount(profile.largest));
       var card = { 'profile-card-name': profile.name, 'profile-card-role': profile.role, 'profile-card-type': profile.type, 'profile-initials': initials };
       Object.keys(card).forEach(function (id) { var el = byId(id); if (el && card[id]) el.textContent = card[id]; });
       [['stages', profile.stages], ['sectors', profile.sectors]].forEach(function (pair) {

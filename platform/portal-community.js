@@ -174,7 +174,7 @@
 
       var min = parseAmount(field('smallest-check').value);
       var max = parseAmount(field('largest-check').value);
-      check('smallest-check', isNaN(min) || min <= 0 ? 'Enter an amount, for example $300K.' : '');
+      check('smallest-check', isNaN(min) || min <= 0 ? 'Enter an amount, for example 250,000.' : '');
       var maxMessage = '';
       if (isNaN(max) || max <= 0) maxMessage = 'Enter an amount, for example $1M.';
       else if (!isNaN(min) && max < min) maxMessage = 'The largest check must be at least the smallest check.';

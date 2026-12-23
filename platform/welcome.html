@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Welcome | EPL Group investor portal</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#1c2632">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -118,7 +119,7 @@
             <li class="card welcome__item">
               <p class="mono mono--coral">01 / Opportunities</p>
               <h3 class="card-title">See what EPL is investing in.</h3>
-              <p class="lead">Funds, co-investments and direct rounds that are open to you. Open a brief to read the terms and ask for the materials.</p>
+              <p class="lead">Funds, co-investments and direct rounds that are open to you. Open a one-pager to read the terms and ask for the materials.</p>
             </li>
             <li class="card welcome__item">
               <p class="mono mono--coral">02 / Events</p>
@@ -146,7 +147,7 @@
             <h2 class="heading">What this portal is not</h2>
             <ul class="welcome__notes">
               <li class="lead">It is not a public website. Only investors invited by EPL can sign in.</li>
-              <li class="lead">It is not an offer to sell securities. Briefs are for information, and any investment is agreed with EPL directly.</li>
+              <li class="lead">It is not an offer to sell securities. One-pagers are for information, and any investment is agreed with EPL directly.</li>
               <li class="lead">It is not a trading or payment system. No money moves through the portal.</li>
             </ul>
           </div>
@@ -210,8 +211,16 @@
                   <p class="field__error" id="w-city-error" hidden></p>
                 </div>
                 <div class="field">
-                  <label for="w-phone">Phone <span class="is-muted">(optional)</span></label>
-                  <input class="input input--lg" id="w-phone" name="phone" type="tel" autocomplete="tel">
+                  <label for="w-phone">Mobile number</label>
+                  <input class="input input--lg" id="w-phone" name="phone" type="tel" placeholder="+1 305 555 0100" autocomplete="tel" aria-describedby="w-phone-error" required>
+                  <p class="field__error" id="w-phone-error" hidden></p>
+                </div>
+              </div>
+              <div class="pform__row">
+                <div class="field">
+                  <label for="w-linkedin">LinkedIn profile</label>
+                  <input class="input input--lg" id="w-linkedin" name="linkedin" type="url" placeholder="https://www.linkedin.com/in/your-name" autocomplete="url" aria-describedby="w-linkedin-error" required>
+                  <p class="field__error" id="w-linkedin-error" hidden></p>
                 </div>
               </div>
             </div>
@@ -254,12 +263,13 @@
             <div class="pform__check">
               <div class="pform__row">
                 <div class="field">
-                  <label for="w-smallest">Smallest check <span class="is-muted">(optional)</span></label>
-                  <input class="input input--lg" id="w-smallest" name="smallest" type="text" placeholder="$300K" autocomplete="off">
+                  <label for="w-smallest">Smallest check, USD</label>
+                  <input class="input input--lg" id="w-smallest" name="smallest" type="text" inputmode="numeric" placeholder="250,000" autocomplete="off" aria-describedby="w-smallest-error" required data-amount>
+                  <p class="field__error" id="w-smallest-error" hidden></p>
                 </div>
                 <div class="field">
-                  <label for="w-largest">Largest check <span class="is-muted">(optional)</span></label>
-                  <input class="input input--lg" id="w-largest" name="largest" type="text" placeholder="$1M" autocomplete="off">
+                  <label for="w-largest">Largest check, USD <span class="is-muted">(optional)</span></label>
+                  <input class="input input--lg" id="w-largest" name="largest" type="text" inputmode="numeric" placeholder="1,000,000" autocomplete="off" data-amount>
                 </div>
               </div>
               <p class="text">Only the EPL team sees your check size.</p>

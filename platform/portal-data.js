@@ -38,7 +38,7 @@
         if (first.availability) chips.appendChild(chip(first.availability, 'chip--coral', 'dot-white.svg'));
         featured.querySelector('.display').textContent = first.name;
         featured.querySelector('.lead').textContent = first.summary;
-        var view = featured.querySelector('a.btn'); view.href = 'brief.html?id=' + first.id; view.setAttribute('aria-label', 'View brief: ' + first.name);
+        var view = featured.querySelector('a.btn'); view.href = 'brief.html?id=' + first.id; view.setAttribute('aria-label', 'View one-pager: ' + first.name);
         var fig = featured.querySelector('.featured__figures'); fig.textContent = '';
         facts(first).forEach(function (f) {
           var d = el('div', 'figure'); d.appendChild(el('dd', 'figure__value', f[1])); d.appendChild(el('dt', 'figure__label', f[0])); fig.appendChild(d);
@@ -54,7 +54,7 @@
       text.appendChild(chips); text.appendChild(el('h2', 'h3', o.name)); text.appendChild(el('p', 'lead', o.summary));
       var dl = el('dl', 'facts opp-row__facts');
       facts(o).forEach(function (f) { var d = el('div', 'fact'); d.appendChild(el('dd', 'h4', f[1])); d.appendChild(el('dt', 'text', f[0])); dl.appendChild(d); });
-      var link = el('a', 'btn btn--outline', 'View brief'); link.href = 'brief.html?id=' + o.id; link.setAttribute('aria-label', 'View brief: ' + o.name);
+      var link = el('a', 'btn btn--outline', 'View one-pager'); link.href = 'brief.html?id=' + o.id; link.setAttribute('aria-label', 'View one-pager: ' + o.name);
       a.appendChild(text); a.appendChild(dl); a.appendChild(link); list.appendChild(a);
     });
     var title = document.querySelector('.page-head__title .h2-light');
@@ -105,7 +105,7 @@
     if (materials) {
       var deck = https(o.deck_link);
       Array.prototype.slice.call(materials.children).forEach(function (c, i) { if (i > 0) materials.removeChild(c); });
-      if (deck) { var a = el('a', 'btn btn--navy', 'Open the investor deck'); a.href = deck; a.target = '_blank'; a.rel = 'noopener'; materials.appendChild(a); }
+      if (deck) { var a = el('a', 'btn btn--navy', 'Open the one-pager'); a.href = deck; a.target = '_blank'; a.rel = 'noopener'; materials.appendChild(a); }
       else materials.appendChild(el('p', 'text', 'Materials are shared on request. Use "Request materials" above.'));
     }
   }

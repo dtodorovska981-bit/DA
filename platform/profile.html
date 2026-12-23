@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Your profile | EPL Group investor portal</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#1c2632">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -101,13 +102,13 @@
           <div class="pform__check">
             <div class="pform__row">
               <div class="field">
-                <label for="smallest-check">Smallest check</label>
-                <input class="input input--lg" id="smallest-check" name="smallest-check" type="text" value="$300K" autocomplete="off" aria-describedby="smallest-check-error">
+                <label for="smallest-check">Smallest check, USD</label>
+                <input class="input input--lg" id="smallest-check" name="smallest-check" type="text" inputmode="numeric" value="300,000" data-amount autocomplete="off" aria-describedby="smallest-check-error">
                 <p class="field__error" id="smallest-check-error" hidden></p>
               </div>
               <div class="field">
-                <label for="largest-check">Largest check</label>
-                <input class="input input--lg" id="largest-check" name="largest-check" type="text" value="$1M" autocomplete="off" aria-describedby="largest-check-error">
+                <label for="largest-check">Largest check, USD</label>
+                <input class="input input--lg" id="largest-check" name="largest-check" type="text" inputmode="numeric" value="1,000,000" data-amount autocomplete="off" aria-describedby="largest-check-error">
                 <p class="field__error" id="largest-check-error" hidden></p>
               </div>
             </div>

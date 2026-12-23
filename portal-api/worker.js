@@ -77,6 +77,8 @@ async function rows(env, databaseId) {
 function row(page) {
   const out = { id: String(page.id || '').replace(/-/g, '') };
   for (const [name, p] of Object.entries(page.properties || {})) out[name.trim().toLowerCase()] = value(p);
+  /* The one-pager is a tracked Papermark link. Either column name works. */
+  if (!out['deck link'] && out['one-pager link']) out['deck link'] = out['one-pager link'];
   return out;
 }
 const plain = list => (list || []).map(t => t.plain_text || '').join('').trim();
