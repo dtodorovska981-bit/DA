@@ -5,7 +5,7 @@
   var box = document.getElementById('request-access');
   if (!box) return;
   var form = box.querySelector('form'), done = box.querySelector('.ra__done'), status = box.querySelector('.ra__status');
-  var button = form.querySelector('[type="submit"]'), label = button.textContent, opened = Date.now();
+  var button = form.querySelector('[type="submit"]'), text = button.querySelector('span') || button, label = text.textContent, opened = Date.now();
   var REQUIRED = { name: 'Enter your full name.', email: 'Enter your work email, for example name@company.com.', company: 'Enter your company.',
     type: 'Choose your investor type.', ticket: 'Choose your typical ticket size.', platform: 'Choose a platform of interest.', consent: 'Tick the box to continue.' };
 
@@ -52,7 +52,7 @@
     if (!v.consent) errors.consent = REQUIRED.consent;
     if (!show(errors)) return;
 
-    button.disabled = true; button.textContent = 'Sending…';
+    button.disabled = true; text.textContent = 'Sending…';
     var failed = 'We could not send your request. Check your connection and try again, or write to us directly.';
     fetch(box.getAttribute('data-endpoint') || '/api/request-access', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(v) })
       .then(function (r) {
@@ -71,6 +71,6 @@
         if (window.turnstile) { try { window.turnstile.reset(); } catch (err) { /* no widget */ } }
       })
       .catch(function () { say(failed); })
-      .then(function () { button.disabled = false; button.textContent = label; });
+      .then(function () { button.disabled = false; text.textContent = label; });
   });
 })();

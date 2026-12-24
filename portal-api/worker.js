@@ -185,7 +185,7 @@ async function saveProfile(request, env, email) {
 const REQUEST = {
   type: ['Family office', 'Fund of funds', 'Corporate venture', 'Institutional investor', 'Individual investor', 'Other'],
   ticket: ['Under 100,000', '100,000 to 250,000', '250,000 to 1,000,000', '1,000,000 to 5,000,000', 'Over 5,000,000'],
-  platform: ['Permanent capital', 'Venture capital', 'Co-investments', 'Not sure yet']
+  platform: ['xPL Ventures', 'xpansionIQ', 'Permanent Capital Platform', 'GP Stackers', 'Not sure yet']
 };
 const REQUEST_COLUMNS = { name: ['name'], company: ['firm', 'company'], type: ['type', 'investor type'], ticket: ['ticket size', 'typical ticket size'],
   platform: ['platform of interest', 'platform'], message: ['message'] };
