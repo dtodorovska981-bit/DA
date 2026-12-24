@@ -92,3 +92,7 @@ A Cloudflare Worker that serves `platform/` under `/platform` with real sign-in.
 The Notion key is the Worker secret `NOTION_TOKEN`; database IDs and the Access team domain and AUD tag are plain variables (listed at the top of `worker.js`). Tested against a mock Notion and mock Access tokens only.
 
 The same Worker saves the welcome form: `POST /api/profile` writes the answers to the person's row in People (or adds a `Draft` row), using only the columns that exist there. Level and Status are never taken from the form. Once `/api/data` answers, sample blocks marked `data-sample` are hidden and the sample-only pages (invitation, seat confirmed, recap, member) go back to their list. The footer disclosure text is set in `platform/portal-config.js`.
+
+### Request access form on the website (`epl-website-request-access/`)
+
+A form block for `investors.html` on eplgroup.co. It posts to `/api/request-access`, the one address of `portal-api/worker.js` that needs no sign-in, which adds a People row with Status `Requested`. Optional Worker settings for the Turnstile check and the automatic reply email are listed at the top of `worker.js`.
