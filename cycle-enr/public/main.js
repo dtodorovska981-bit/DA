@@ -85,9 +85,18 @@
     items.forEach(function (el) { io.observe(el); });
   }
 
-  /* Formulaire d'invitation */
-  var form = document.querySelector('[data-form]');
-  if (form) {
+  /* Fenêtre « Devenir partenaire » */
+  document.querySelectorAll('[data-open-dialog]').forEach(function (btn) {
+    var dialog = document.getElementById(btn.getAttribute('data-open-dialog'));
+    if (!dialog || !dialog.showModal) return;
+    btn.addEventListener('click', function () { dialog.showModal(); });
+    dialog.addEventListener('click', function (e) {
+      if (e.target === dialog || e.target.closest('[data-close-dialog]')) dialog.close();
+    });
+  });
+
+  /* Formulaires : invitation et partenariat */
+  document.querySelectorAll('[data-form]').forEach(function (form) {
     var status = form.querySelector('.form__status');
     var button = form.querySelector('button[type="submit"]');
     function say(text, kind) {
@@ -103,12 +112,12 @@
         .then(function (res) {
           if (!res.ok) throw new Error(String(res.status));
           form.reset();
-          say('Merci. Votre demande est bien enregistrée, vous recevrez la prochaine invitation par email.', 'is-ok');
+          say(form.getAttribute('data-success'), 'is-ok');
         })
         .catch(function () {
           say('L’envoi n’a pas abouti. Merci de réessayer dans un instant.', 'is-error');
         })
         .then(function () { button.disabled = false; });
     });
-  }
+  });
 })();

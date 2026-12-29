@@ -34,7 +34,7 @@
 
   <header class="header" data-header>
     <div class="header__bar">
-      <a class="brand" href="#top" aria-label="Institut Walden, Cycle EnR : haut de page"><img src="assets/logo-walden.png" alt="Institut Walden" width="168" height="64"><span class="brand__sep" aria-hidden="true"></span><span class="brand__name">Cycle EnR</span></a>
+      <a class="brand" href="#top" aria-label="Institut Walden, Cycle EnR : haut de page"><img src="assets/logo-walden.png" alt="Institut Walden" width="168" height="64"><span class="brand__sep" aria-hidden="true"></span><span class="brand__name" translate="no">Cycle EnR</span></a>
       <button class="header__toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu"><span></span><span></span></button>
       <nav class="nav" id="nav" aria-label="Navigation principale">
         <a href="#calendrier">Calendrier 2027</a>
@@ -176,7 +176,7 @@
           <img src="assets/partner-samfi.jpg" alt="Samfi-Invest" width="250" height="56" loading="lazy">
         </div>
       </div>
-      <a class="btn btn--ghost-dark" href="#invitation">Devenir partenaire</a>
+      <button class="btn btn--ghost-dark" type="button" data-open-dialog="partenaire-dialog">Devenir partenaire</button>
     </section>
 
     <!-- 6. Qui est dans la salle -->
@@ -387,7 +387,8 @@
         <h2 class="invitation__title">Demandez votre invitation</h2>
         <p>Les petits-déjeuners sont gratuits et sur invitation. Laissez vos coordonnées pour recevoir la prochaine invitation, avec le thème, les intervenants et le lien de réservation.</p>
       </div>
-      <form class="form" action="/api/invitation" method="post" data-form data-reveal>
+      <form class="form" action="/api/invitation" method="post" data-form data-success="Merci. Votre demande est bien enregistrée, vous recevrez la prochaine invitation par email." data-reveal>
+        <input type="hidden" name="type" value="invitation">
         <h3 class="form__title">Recevoir l’invitation</h3>
         <div class="form__row">
           <label class="field"><span>Prénom</span><input type="text" name="prenom" placeholder="Camille" autocomplete="given-name" required></label>
@@ -405,7 +406,7 @@
   <footer class="footer">
     <div class="footer__cols">
       <div class="footer__brand">
-        <a class="brand" href="#top" aria-label="Institut Walden, Cycle EnR : haut de page"><img src="assets/logo-walden.png" alt="Institut Walden" width="168" height="64"><span class="brand__sep" aria-hidden="true"></span><span class="brand__name">Cycle EnR</span></a>
+        <a class="brand" href="#top" aria-label="Institut Walden, Cycle EnR : haut de page"><img src="assets/logo-walden.png" alt="Institut Walden" width="168" height="64"><span class="brand__sep" aria-hidden="true"></span><span class="brand__name" translate="no">Cycle EnR</span></a>
         <address translate="no">La Galerie Bourbon<br>79 bis avenue Marceau, 75116 Paris</address>
       </div>
       <div class="footer__links">
@@ -427,6 +428,25 @@
       <p><a href="#">Mentions légales</a><a href="#">Confidentialité</a></p>
     </div>
   </footer>
+
+  <dialog class="dialog" id="partenaire-dialog" aria-labelledby="partenaire-title">
+    <form class="form" action="/api/invitation" method="post" data-form data-success="Merci. Nous revenons vers vous rapidement au sujet du partenariat.">
+      <button class="dialog__close" type="button" data-close-dialog aria-label="Fermer"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button>
+      <input type="hidden" name="type" value="partenaire">
+      <h2 class="form__title" id="partenaire-title">Devenir partenaire</h2>
+      <p class="form__intro">Présentez-vous en quelques lignes : nous vous recontactons pour échanger sur l’édition 2027.</p>
+      <div class="form__row">
+        <label class="field"><span>Prénom</span><input type="text" name="prenom" autocomplete="given-name" required></label>
+        <label class="field"><span>Nom</span><input type="text" name="nom" autocomplete="family-name" required></label>
+      </div>
+      <label class="field"><span>Email professionnel</span><input type="email" name="email" autocomplete="email" required></label>
+      <label class="field"><span>Société</span><input type="text" name="societe" autocomplete="organization" required></label>
+      <label class="field"><span>Votre message</span><textarea name="message" rows="3"></textarea></label>
+      <label class="form__hp" aria-hidden="true">Site web<input type="text" name="site" tabindex="-1" autocomplete="off"></label>
+      <button class="btn btn--blue" type="submit">Envoyer ma demande</button>
+      <p class="form__status" role="status" aria-live="polite" hidden></p>
+    </form>
+  </dialog>
 
   <script src="main.js" defer></script>
 </body>
