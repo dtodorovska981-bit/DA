@@ -107,12 +107,19 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var data = Object.fromEntries(new FormData(form).entries());
+      var kind = data.Demande;
       button.disabled = true;
-      fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
-        .then(function (res) {
-          if (!res.ok) throw new Error(String(res.status));
+      fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(data)
+      })
+        .then(function (res) { return res.ok ? res.json() : Promise.reject(new Error(String(res.status))); })
+        .then(function (body) {
+          if (String(body.success) !== 'true') throw new Error('refused');
           form.reset();
           say(form.getAttribute('data-success'), 'is-ok');
+          (window.dataLayer = window.dataLayer || []).push({ event: 'form_submit', form_type: kind });
         })
         .catch(function () {
           say('L’envoi n’a pas abouti. Merci de réessayer dans un instant.', 'is-error');

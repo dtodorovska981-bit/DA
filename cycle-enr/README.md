@@ -14,9 +14,16 @@ Dashboard: Workers & Pages → Create → Pages → connect this repository, the
 
 Or from a terminal inside `cycle-enr/`: `npx wrangler pages deploy`
 
-## Invitation form
+## Forms
 
-The form posts to `/api/invitation`. Until a destination is configured it answers 503.
-Set one of these in the Pages project settings:
-- KV namespace binding `INVITATIONS` (requests are stored there), or
-- environment variable `FORM_WEBHOOK_URL` (requests are forwarded as JSON, e.g. to Make, Zapier or n8n)
+Both forms ("Recevoir l'invitation" and "Devenir partenaire") are emailed to
+contact@institutwalden.org through FormSubmit (formsubmit.co). No server is needed.
+The first submission triggers a one-time activation email to that address: the
+link in it must be clicked before requests are delivered.
+
+`functions/api/invitation.js` is an unused alternative receiver (Cloudflare KV or webhook).
+
+## Analytics
+
+Google Tag Manager container GTM-W9FRNXC4 is installed in `public/index.html`.
+A `form_submit` event (with `form_type`) is pushed to the dataLayer on each successful form.

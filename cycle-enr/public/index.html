@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-W9FRNXC4');</script>
+  <!-- End Google Tag Manager -->
   <title>Cycle EnR | Petits-déjeuners conférences énergies renouvelables</title>
   <meta name="description" content="Cycle de conférences professionnelles de l’Institut Walden pour les décideurs des énergies renouvelables : cinq petits-déjeuners par an à Paris. Sur invitation.">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -30,6 +33,9 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W9FRNXC4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <a class="skip" href="#main">Aller au contenu</a>
 
   <header class="header" data-header>
@@ -387,16 +393,18 @@
         <h2 class="invitation__title">Demandez votre invitation</h2>
         <p>Les petits-déjeuners sont gratuits et sur invitation. Laissez vos coordonnées pour recevoir la prochaine invitation, avec le thème, les intervenants et le lien de réservation.</p>
       </div>
-      <form class="form" action="/api/invitation" method="post" data-form data-success="Merci. Votre demande est bien enregistrée, vous recevrez la prochaine invitation par email." data-reveal>
-        <input type="hidden" name="type" value="invitation">
+      <form class="form" action="https://formsubmit.co/contact@institutwalden.org" method="post" data-form data-success="Merci. Votre demande est bien enregistrée, vous recevrez la prochaine invitation par email." data-reveal>
+        <input type="hidden" name="_subject" value="Cycle EnR : demande d’invitation">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="Demande" value="Invitation">
         <h3 class="form__title">Recevoir l’invitation</h3>
         <div class="form__row">
-          <label class="field"><span>Prénom</span><input type="text" name="prenom" placeholder="Camille" autocomplete="given-name" required></label>
-          <label class="field"><span>Nom</span><input type="text" name="nom" placeholder="Martin" autocomplete="family-name" required></label>
+          <label class="field"><span>Prénom</span><input type="text" name="Prénom" placeholder="Camille" autocomplete="given-name" required></label>
+          <label class="field"><span>Nom</span><input type="text" name="Nom" placeholder="Martin" autocomplete="family-name" required></label>
         </div>
         <label class="field"><span>Email professionnel</span><input type="email" name="email" placeholder="camille.martin@societe.fr" autocomplete="email" required></label>
-        <label class="field"><span>Votre profil LinkedIn</span><input type="text" name="linkedin" placeholder="linkedin.com/in/camille-martin" inputmode="url"></label>
-        <label class="form__hp" aria-hidden="true">Site web<input type="text" name="site" tabindex="-1" autocomplete="off"></label>
+        <label class="field"><span>Votre profil LinkedIn</span><input type="text" name="LinkedIn" placeholder="linkedin.com/in/camille-martin" inputmode="url"></label>
+        <label class="form__hp" aria-hidden="true">Site web<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
         <button class="btn btn--blue" type="submit">Demander une invitation</button>
         <p class="form__status" role="status" aria-live="polite" hidden></p>
       </form>
@@ -430,19 +438,21 @@
   </footer>
 
   <dialog class="dialog" id="partenaire-dialog" aria-labelledby="partenaire-title">
-    <form class="form" action="/api/invitation" method="post" data-form data-success="Merci. Nous revenons vers vous rapidement au sujet du partenariat.">
+    <form class="form" action="https://formsubmit.co/contact@institutwalden.org" method="post" data-form data-success="Merci. Nous revenons vers vous rapidement au sujet du partenariat.">
       <button class="dialog__close" type="button" data-close-dialog aria-label="Fermer"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button>
-      <input type="hidden" name="type" value="partenaire">
+      <input type="hidden" name="_subject" value="Cycle EnR : demande de partenariat">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="Demande" value="Partenariat">
       <h2 class="form__title" id="partenaire-title">Devenir partenaire</h2>
       <p class="form__intro">Présentez-vous en quelques lignes : nous vous recontactons pour échanger sur l’édition 2027.</p>
       <div class="form__row">
-        <label class="field"><span>Prénom</span><input type="text" name="prenom" autocomplete="given-name" required></label>
-        <label class="field"><span>Nom</span><input type="text" name="nom" autocomplete="family-name" required></label>
+        <label class="field"><span>Prénom</span><input type="text" name="Prénom" autocomplete="given-name" required></label>
+        <label class="field"><span>Nom</span><input type="text" name="Nom" autocomplete="family-name" required></label>
       </div>
       <label class="field"><span>Email professionnel</span><input type="email" name="email" autocomplete="email" required></label>
-      <label class="field"><span>Société</span><input type="text" name="societe" autocomplete="organization" required></label>
-      <label class="field"><span>Votre message</span><textarea name="message" rows="3"></textarea></label>
-      <label class="form__hp" aria-hidden="true">Site web<input type="text" name="site" tabindex="-1" autocomplete="off"></label>
+      <label class="field"><span>Société</span><input type="text" name="Société" autocomplete="organization" required></label>
+      <label class="field"><span>Votre message</span><textarea name="Message" rows="3"></textarea></label>
+      <label class="form__hp" aria-hidden="true">Site web<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
       <button class="btn btn--blue" type="submit">Envoyer ma demande</button>
       <p class="form__status" role="status" aria-live="polite" hidden></p>
     </form>
